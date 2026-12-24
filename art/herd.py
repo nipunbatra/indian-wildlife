@@ -203,7 +203,7 @@ fur_dark=palette('Hairs • dusk','64361f 39271a 77512b 80522f',0,.65)
 fur_tan=palette('Hairs • fawn','b9784c 9e673d 7c3e22 c89b5c',0,.65)
 milk=mat('Cream spots','ead2ae',.05,.56,.06)
 muzzle=mat('Sienna','62311d',0,.65)
-antler=mat('Antler','774729',.12,.56,0,25)
+antler=mat('Antler','856848',.01,.77,0,87)
 def deer(loc,size,ang,stag=True):
     root=rig('Stag' if stag else 'Hind',loc)
     root.scale=(size,)*3
@@ -220,14 +220,18 @@ def deer(loc,size,ang,stag=True):
             else:
                 tube([(-.469,y,1.266),(-.463,y,.985),(-.466+dx*.32,y,.741),(-.491+dx*.53,y,.506),(-.494+dx*.57,y,.456),(-.483+dx,y,.15),(-.508+dx,y,.086)],[.125,.112,.052,.033,.042,.027,.034],coat,20,5,1.08,Y)
     body_obj=sculpt('Dappled coat',root,.0075)
-    body_obj.data.materials[0]=pelage
-    deer_coat(body_obj)
+    guard=deer_coat(body_obj)
     flex(body_obj,'Breathing',lambda x,y,z:(0,.059*y*np.exp(-11*x**2-8*(z-1.08)**2),.009*np.exp(-9*x**2-11*(z-1.16)**2)),
          [(i*.44,cos(i*1.49+ang*19)) for i in range(75)])
     # White rump flash
 
     tube([(.52,0,1.34),(.683,0,1.269),(.762,-.01,1.118),(.781,-.022,1.027)],[.061,.071,.047,.005],milk,14,5)
     tube([(.513,0,1.359),(.694,0,1.308),(.792,-.005,1.137),(.787,-.022,1.051)],[.045,.061,.034,.003],muzzle,14,4)
+    for k in range(490):
+        j=R(0,2*pi)
+        p=V((.714+.041*sin(j),.053*cos(j),1.228+R(-.061,.028)))
+        d=V((R(.041,.094),.021*cos(j),R(-.212,-.084)))
+        ribbon([p,p+d*.57+X*.012,p+d],[X*.0017,X*.0011,X*.00004],milk if sin(j)<0 else pick(fur_dark))
     flag=anchored('Tail • flash',root,(.55,0,1.331))
     for h in [-1,1]:
         for f in [-1,1]:
@@ -238,74 +242,95 @@ def deer(loc,size,ang,stag=True):
     anchor=V((-.505,0,1.132))
     throat=rig('Cervical hinge',anchor,root)
     path=[(-.419,0,1.059),(-.544,0,1.207),(-.61,0,1.377),(-.718,0,1.588),(-.795,0,1.804)]
-    radii=[.205,.191,.154,.123,.118]
+    radii=[.114,.167,.156,.122,.115]
     tube(path,radii,coat.copy(),80,34,1.11,Y)
     shaft=finish('Neck • guard coat',throat,origin=anchor)
-    deer_coat(shaft)
+    deer_coat(shaft,True)
     pivot=V((-.776,0,1.712))
     neck=rig('Listening',pivot-anchor,throat)
-    snout=[(-1.194,0,1.664,.041,.037),(-1.118,0,1.683,.071,.063),(-.992,0,1.751,.093,.089),(-.873,0,1.795,.147,.145),(-.755,0,1.813,.125,.133),(-.649,0,1.817,.004,.016)]
-    def markings(i,j):
-        if j in (9,10,11,12,13,14) and i<16:return muzzle
-        if 25<j<38 and i<15:return milk
-        if j>29 and i>16:return muzzle
-        return coat
-    profile(snout,markings,40,6,'x')
-    ball((-1.186,0,1.679),(.047,.063,.041),black,28)
+    facecoat=pigmented('Chital • short facial fur','profiles.png',.69,.79,.00168,0,.91)
+    chin=pigmented('Chital • chin','profiles.png',.72,.82,.0012)
+    bridge=[(-1.214,1.673,1.681,.011,60,1032,1061),
+            (-1.201,1.643,1.711,.052,111,975,1124),
+            (-1.173,1.638,1.726,.066,180,948,1127),
+            (-1.106,1.651,1.766,.071,345,846,1110),
+            (-1.029,1.671,1.819,.083,498,765,1091),
+            (-.978,1.662,1.863,.106,666,641,1154),
+            (-.93,1.655,1.902,.127,823,608,1184),
+            (-.858,1.667,1.945,.142,996,612,1222),
+            (-.775,1.694,1.936,.127,1130,623,1226),
+            (-.706,1.734,1.912,.088,1205,645,1195),
+            (-.648,1.813,1.82,.002,1248,794,842)]
+    # Raise the orbit relative to the muzzle, retaining the white tear duct.
+    contour_skin('Chital • cheeks, poll and muzzle',bridge,pivot,neck,facecoat,17800)
+    jaw=contour_skin('Chital • working jaw',[
+        (-1.19,1.631,1.641,.025,166,1131,1153),
+        (-1.159,1.609,1.643,.054,221,1133,1173),
+        (-1.11,1.604,1.651,.062,324,1122,1199),
+        (-1.041,1.624,1.678,.076,457,1098,1196),
+        (-.96,1.633,1.694,.093,676,1118,1193),
+        (-.897,1.679,1.704,.071,741,1100,1201),
+        (-.868,1.706,1.714,.002,803,1111,1201)],pivot,neck,chin,2400)
+    hinge=V((-.898,0,1.698))
+    jaw.data.transform(Matrix.Translation(-hinge));jaw.location=hinge-pivot
     for h in [-1,1]:
-        ball((-1.209,.047*h,1.697),(.02,.009,.009),ink,14,(0,-.41,0))
-        tube([(-1.185,.059*h,1.645),(-1.111,.068*h,1.652),(-1.042,.075*h,1.672)],[.001,.004,.0003],muzzle,7,4)
-    finish('Bridge and muzzle',neck,origin=pivot)
-    ball((-1.075,0,1.668),(.124,.063,.034),milk,26,(0,-.288,0))
-    jaw=anchored('Jaw • chewing',neck,(-.979,0,1.697),pivot)
-    for h in [-1,1]:
-        ball((-.956,h*.112,1.792),(.064,.019,.027),milk,20,(0,-.067,0))
-        ball((-.938,h*.123,1.809),(.053,.018,.037),muzzle,24)
-        ball((-.94,h*.133,1.807),(.033,.015,.023),ink,28)
-        ball((-.95,h*.149,1.818),(.005,.003,.003),catch,10)
-        for j in range(13):
-            a=j*pi/12
-            q=V((-.943+.042*cos(a),.14*h,1.811+.026*sin(a)))
-            ribbon([q,q+V((.011,h*.014,.009))],[X*.00146,X*.00017],black)
-        finish('Eye • dark orbital line',neck,origin=pivot)
-        ball((-.939,h*.137,1.806),(.04,.016,.029),muzzle,24)
-        blinks(anchored('Chital • blink',neck,(-.94,h*.137,1.806),pivot),
-               [5,9.748,12.127,22.46,29.9] if stag else [2,8,10.69,12.68,16,23.16,31])
+        centre=V((-.931,h*.106,1.845))
+        radius=(.0327,.0098,.0201)
+        globe('Chital',neck,pivot,centre,radius,h,.014,.002)
+        orbit('Chital',neck,pivot,centre,h,radius,.014,muzzle,orbital,
+               [5,9.748,12.127,22.46,29.9] if stag else [2,8,10.69,12.68,16,23.16,31],.002)
+        q=V((-1.195,h*.053,1.675))
+        ball(q,(.011,.002,.005),orbital,16,(0,-.38,0))
+        finish('Chital • nostril',neck,origin=pivot)
         ear=V((-.786,h*.077,1.872))
         side=V((.67,h*.253,-.673)).normalized()
-        axis=V((.115,h*.263,.213))
+        axis=V((.114,h*.216,.173))
         normal=side.cross(axis).normalized()*h
         strips=[]
         for i in range(23):
             t=i/22
-            w=.078*max(.012,sin(pi*t))**.735
+            w=.073*max(.012,sin(pi*t))**.735
             strips.append([ear+axis*t+side*w*a+normal*(w*(a*a-.6)+.036*t*t) for a in np.linspace(-1,1,11)])
-        rings(strips,lambda i,j:coat if j in (0,9) else (muzzle if j<3 or j>7 or i<8 else milk),False,False)
-        for j in range(147):
-            p=pick(pick(strips[3:20]))
-            end=p+axis*R(.04,.18)-Y*R(.004,.017)
-            ribbon([p,end],[X*.0017,X*.00007],pick([milk,coat,muzzle]))
+        lining=pigmented('Chital • velvet ears','profiles.png',.72,.78,.0012,0,.71)
+        rings(strips,lining,False,False)
+        uv=[];dye=[]
+        for i in range(23):
+            for j in range(11):
+                f=i/22;v=(j-5)/5
+                uv.append((339+145*f,944+72*v))
+                cream=max(0,1-abs(v)**2.6)*min(1,f*2.25)
+                q=.37+cream**2*1.06
+                dye.append((q,q+cream*.62,q+cream*1.19,1))
+        for j in range(1440):
+            a=random.randrange(2,22);b=random.randrange(11)
+            q=strips[a][b].lerp(strips[a+1][b],rand())
+            d=axis*R(.022,.16)+normal*R(-.004,.017)+side*R(-.006,.006)
+            c=pick([milk,milk,fur_tan[1]]) if 1<b<9 and a>4 else pick(fur_dark+fur_tan)
+            ribbon([q,q+d*.72+normal*.002,q+d],[side*.00093,side*.0006,side*.00004],c)
         pin=anchored('Ear • swivel',neck,ear,pivot)
+        count=len(pin.data.vertices)-len(uv)
+        attach_uv(pin,uv+[(410,944)]*count)
+        tone(pin,lining,dye+[(1,1,1,1)]*count)
         for i in range(24):
             t=i*1.38+.38+h*.22+(0 if stag else .57)
             flick=R(-.46,.43)
             for dt,turn in [(-.24,.14),(-.07,1),(.04,1.13),(.32,-.18),(.6,0)]:
                 key(pin,'rotation_euler',t+dt,(-.29*h+.18*h*turn,.11+flick*turn,h*(turn*.48-.17)))
-        for j in range(17):
-            q=V((-1.084,h*.074,1.698+R(-.024,.023)))
-            end=q+V((R(-.131,-.03),R(-.084,-.046),R(-.062,.037)))
-            ribbon([q,end],[Z*.0009,Z*.00005],pick([milk,muzzle]))
-        tube([(-1.157,h*.041,1.671),(-1.089,h*.075,1.663),(-1.04,h*.067,1.676)],[.002,.004,.0003],muzzle,6,5)
+        for j in range(25):
+            q=V((-1.102,h*.07,1.688+R(-.024,.023)))
+            end=q+V((R(-.079,-.021),h*R(.046,.084),R(-.062,.037)))
+            ribbon([q,end],[Z*.00044,Z*.00004],pick([milk,muzzle]))
+        finish('Whiskers',neck,origin=pivot)
         if stag:
             def tine(pts,r):
                 tube([(x+(h*.068*(z-1.95)),h*y*1.18,z+.035*h*(z-1.95)) for x,y,z in pts],r,antler,16,6)
                 for k in range(8):
                     a=2*pi*k/8
-                    tube([(x+h*.068*(z-1.95)+cos(a)*rr*.92,h*y*1.18+sin(a)*rr*.92,z+.035*h*(z-1.95)) for (x,y,z),rr in zip(pts,r)],[ri*.12 for ri in r],pick([muzzle,antler]),4,5)
+                    tube([(x+h*.068*(z-1.95)+cos(a)*rr*.92,h*y*1.18+sin(a)*rr*.92,z+.035*h*(z-1.95)) for (x,y,z),rr in zip(pts,r)],[ri*.12 for ri in r],pick([antler,fur_dark[1]]),4,5)
             tine([(-.85,.063,1.909),(-.785,.125,2.058),(-.589,.205,2.26),(-.466,.258,2.489),(-.534,.321,2.719),(-.674,.359,2.874)],[.044,.036,.034,.027,.017,.001])
             tine([(-.767,.131,2.074),(-.865,.18,2.154),(-.973,.208,2.398)],[.032,.019,.001])
             tine([(-.484,.247,2.424),(-.327,.25,2.586),(-.287,.284,2.786)],[.026,.017,.001])
-    finish('Velvet • ears • muzzle',neck,origin=pivot)
+            finish('Antler • tines',neck,origin=pivot)
     # The neck turns from the shoulder. Yaw and pitch of the muzzle are
     # independent, so the head levels as the doe looks up from grazing.
     if stag:
@@ -334,6 +359,6 @@ def deer(loc,size,ang,stag=True):
             key(flag,'rotation_euler',t+dt,(v*(.58 if stag else -.92),-.84*v,.13*v))
     for i in range(89):
         t=.37*i
-        key(jaw,'rotation_euler',t,(0,.015*sin(i),.07*(sin(i*2.56) if not stag else 0)))
+        key(jaw,'rotation_euler',t,(0,.015*sin(i),.039*(sin(i*2.56) if not stag else 0)))
 deer((4.967,6.695,.066),.965,.245)
 deer((5.995,5.73,.067),.793,.272,False)

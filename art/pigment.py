@@ -80,7 +80,7 @@ def orbit(name,root,origin,centre,h,radii,curve,lid_mat,rim,blink_times,brow=0):
     # travel along its surface, closing on a seam below the centre.
     w,deep,tall=radii
     def at(u,v,f):
-        return centre+V((w*u,h*(deep*f+curve*u),tall*v+brow*u))
+        return centre+V((w*u,h*(deep*f+curve*u-(.665*tall*v if name=="Chital" else 0)),tall*v+brow*u))
     for edge in [-1,1]:
         line=[]
         for u in np.linspace(-1,1,45):
@@ -130,7 +130,7 @@ def globe(name,parent,origin,point,radii,h,curve,brow):
         for j in range(64):
             theta=2*pi*j/64
             a,b=cos(theta)*f,sin(theta)*f
-            q=point+V((w*a,h*(curve*a+d*(.81-.78*f*f)),t*b+brow*a))
+            q=point+V((w*a,h*(curve*a+d*(.81-.78*f*f)-(.665*t*b if name=="Chital" else 0)),t*b+brow*a))
             row.append(q)
             pixels.append((u+r*a,v-s*b))
         rows.append(row)

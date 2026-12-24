@@ -49,61 +49,64 @@ def weathered(m):
     connect(tint.outputs[0],p.inputs[0])
 
 
-def deer_coat(obj):
-    # Cream markings are pigment on the remeshed surface, so they wrap around
-    # the ribs and stay flush at grazing angles.
+def deer_coat(obj,is_neck=False):
+    # A separate UV channel places the spots across the flanks. A wash
+    # blends the two channels below the belly, along the spine and at the legs.
+    xyz=vertex_array(obj)
+    x,y,z=xyz.T
+    m=pigmented('Chital • undercoat','profiles.png',.79,.857,.00183,0,.853)
+    obj.data.materials[0]=m
+    tissue=x+.14*np.cos(4.5*z)+y*.42
+    attach_uv(obj,np.stack([361+136*mirror(8.1*tissue-z*2.43+.137*np.cos(55*z)),
+                            874+143*mirror(z*10.8+x*1.65+.11*np.sin(x*53+y*35))],axis=1))
     mesh=obj.data
-    ab=np.empty(len(mesh.vertices)*3,np.float32)
-    mesh.vertices.foreach_get('co',ab)
-    x,y,z=ab.reshape(-1,3).T
-    y=np.abs(y)
+    nt=m.node_tree
+    nt.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value=.081
+    back=ease((z-1.17)/.26)
+    rump=np.clip((x-.41)*6,0,1)
+    cream=ease((.981-z+.018*np.sin(13*x))/.091)*ease((.41-np.abs(x))/.125)
+    if is_neck:
+        cream=ease((.106-np.abs(y))/.083)*ease((-x-.53)/.12)
+        back=ease((x+.73)/.17)
+    else:
+        u=mirror((x-.407)*1.786+.044*np.cos(13*z+4*x)+y*.237+.022*np.sin(19*x+15*z))
+        v=mirror((z-.91)*1.972-.054*np.sin(x*6)-.121*y+.031*np.cos(17*x+.9))
+        hand=np.stack([633+615*u,805+442*v],axis=1)
+        order=np.empty(len(mesh.loops),np.int32);mesh.loops.foreach_get('vertex_index',order)
+        coords=hand[order]/1254.
+        coords[:,1]=1-coords[:,1]
+        mesh.uv_layers.new(name='Dapple').data.foreach_set('uv',coords.astype(np.float32).ravel())
+        mesh.uv_layers[0].active_render=True
+        mask=ease((z-.929-.027*np.sin(x*11))/.093)*ease((x+.732)/.13)*ease((.663-x)/.076)
+        edge=mesh.color_attributes.new(name='Belly',type='FLOAT_COLOR',domain='POINT')
+        edge.data.foreach_set('color',np.repeat(mask.astype(np.float32),4))
+        uv=nt.nodes.new('ShaderNodeUVMap');uv.uv_map='Dapple';uv.location=(-1260,725)
+        col=nt.nodes.new('ShaderNodeVertexColor');col.layer_name='Belly';col.location=(-1280,423)
+        dapples=nt.nodes.new('ShaderNodeTexImage');dapples.image=atlas('hide.png');dapples.location=(-964,682)
+        mix=nt.nodes.new('ShaderNodeMixRGB');mix.location=(-716,505)
+        base=nt.nodes['Image Texture']
+        for link in list(base.outputs[0].links):
+            nt.links.new(mix.outputs[0],link.to_socket)
+        nt.links.new(uv.outputs[0],dapples.inputs[0]);nt.links.new(col.outputs[0],mix.inputs[0])
+        nt.links.new(base.outputs[0],mix.inputs[1]);nt.links.new(dapples.outputs[0],mix.inputs[2])
+        cream=np.maximum(cream,.77*rump*ease((.163-np.abs(y))/.087))
+    tonelevel=(.79-.61*back-.25*ease((.69-z)/.61))*(1-.4*ease((.22-z)/.126))
+    wash=np.stack([tonelevel+cream*1.02,tonelevel+cream*2.16,tonelevel+cream*3.45,
+                   np.ones_like(x)],axis=1)
+    tone(obj,m,wash)
+    # Lay a separate coat of real strands along the contour. Thin these
+    # over the flanks so the short spotted undercoat remains visible.
+    nc=np.empty_like(xyz);mesh.vertices.foreach_get('normal',nc.ravel())
     rng=np.random.default_rng(178)
-    def soft(v):return np.clip(.5+v,0,1)
-    c=np.ones((len(x),4),np.float32)
-    def tint(hexcode,a):
-        c[:,:3]+=(np.array(rgb(hexcode)[:3])-c[:,:3])*a[:,None]
-    tint('ac683e',np.ones_like(x))
-    tint('60361f',.86*soft((z-1.2)*4))
-    tint('452716',soft((z-1.302)*15)*soft((.047-y)*45)*soft((x+.55)*12))
-    tint('733a20',soft((-.33-x)*6)*.68)
-    tan=soft((.93-z+np.sin(x*4)*.023)*18)
-    tint('e5c596',tan*soft((.293-np.abs(x))*37))
-    tint('e1bf96',soft((.128-y)*21)*soft((z-1.13)*6)*soft((-.642-x)*21))
-    tint('77523a',.7*soft((.69-z)*3))
-    tint('38281b',soft((.206-z)*11))
-    tint('f1d7af',.87*soft((z-.133)*13)*soft((.239-z)*15))
-    spots=np.zeros_like(x)
-    for j in range(7):
-        for p in np.arange(-.57,.615,.092+j*.006):
-            a=p+R(-.02,.023)+.022*(j%2)
-            b=.945+j*.064+.039*sin(4*a+.8)+.054*abs(a)+R(-.012,.012)
-            if j==6:b-=.023
-            if rng.random()<.085:continue
-            xwidth=R(.009,.027);zwidth=R(.009,.02)
-            if j==5 or j==6:xwidth*=.73;zwidth*=.8
-            mask=(abs(x-a)<xwidth*1.3)&(abs(z-b)<zwidth*1.4)&(y>.084)
-            r=((x[mask]-a)/xwidth)**2+((z[mask]-b)/zwidth)**2
-            spots[mask]=np.maximum(spots[mask],soft((1-r)*1.65))
-    tint('e7ce9f',spots)
-    c[:,:3]*=rng.uniform(.84,1.16,size=(len(x),1))
-    att=mesh.color_attributes.new(name='Pelage',type='FLOAT_COLOR',domain='POINT')
-    att.data.foreach_set('color',c.ravel())
-    nt=mesh.materials[0].node_tree
-    p=nt.nodes.get('Principled BSDF')
-    p.inputs['Sheen Weight'].default_value=.14
-    vc=nt.nodes.new('ShaderNodeVertexColor');vc.layer_name='Pelage';vc.location=(-720,350)
-    mix=nt.nodes.get('Mix');mix=mix or next(n for n in nt.nodes if n.bl_idname=='ShaderNodeMixRGB')
-    mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.68
-    nt.links.new(vc.outputs[0],mix.inputs[1])
-    nt.links.new(nt.nodes.get('Noise Texture').outputs[0],mix.inputs[2])
-    # Directional guard hairs
-    nc=np.empty(len(x)*3,np.float32);mesh.vertices.foreach_get('normal',nc)
-    for k in rng.choice(len(x),size=min(55000,len(x)),replace=False):
-        n=V(nc[k*3:k*3+3]);o=V(ab[k*3:k*3+3])
-        if n.y>.42 or o.z<.17:continue
-        tangent=V((.78,0,-.57)) if o.z>.88 else -Z
+    for k in rng.choice(len(x),size=min(39000,len(x)),replace=False):
+        n=V(nc[k]);o=V(xyz[k])
+        if n.y>.42 or o.z<.17 or (abs(n.y)>.68 and rng.random()<.83):continue
+        tangent=V((.78,0,-.51)) if o.z>.88 else -Z
         u=tangent.cross(n).normalized()
-        d=(tangent-n*tangent.dot(n))*R(.012,.033)
-        col=milk if spots[k]>.5 or c[k,0]>.6 else (pick(fur_dark) if c[k,0]<.21 else pick(fur_tan))
-        ribbon([o-n*.001,o+.65*d+n*.003,o+d+n*R(.002,.0065)],[u*.0009,u*.0007,u*.00002],col)
-    finish('Directional guard hairs',obj.parent).location=obj.location.copy()
+        d=(tangent-n*tangent.dot(n))*R(.01,.027)
+        col=milk if cream[k]>.6 else (pick(fur_dark) if tonelevel[k]<.48 else pick(fur_tan))
+        ribbon([o-n*.001,o+.65*d+n*.003,o+d+n*R(.002,.0065)],
+               [u*.00066,u*.00048,u*.00002],col)
+    hairs=finish('Directional guard hairs',obj.parent)
+    hairs.location=obj.location.copy()
+    return hairs
