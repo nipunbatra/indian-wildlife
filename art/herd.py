@@ -9,13 +9,14 @@ def sculpt(name,parent,res):
     obj.data.polygons.foreach_set('use_smooth',np.ones(len(obj.data.polygons),dtype=bool))
     return obj
 source('surfaces')
+source('dermis')
 random.seed(374)
 group('04   /   Elephants • western shallows')
 hide=mat('Warm slate','54514e',0,.72,0,78)
 bead=mat('Water on trunk','c6cfcd',.22,.13,.11,0,0,.43)
 earmat=mat('Folded ears','59504a',0,.7,0,49)
 fold=mat('Wrinkles','473638',0,.74)
-nail=mat('Toenails','aa8261',.08,.46)
+nail=mat('Toenails','6f6054',.02,.71,0,68)
 weathered(hide);weathered(earmat)
 mottle=palette('Mottling','ad8571 856452 947561 755850',0,.77)
 def elephant(loc,size,ang,baby=False):
@@ -34,9 +35,13 @@ def elephant(loc,size,ang,baby=False):
     ball((.995,0,1.865),(.543,.462,.513),hide,32)
     ball((1.27,0,1.865),(.367,.379,.438),hide,32)
     for h in [-1,1]:
-        ball((1.099,.138*h,2.204),(.287,.195,.258),hide,24)
+        ball((1.099,.138*h,2.204),(.304,.204,.242),hide,24)
         ball((1.4,.289*h,1.974),(.147,.103,.066),hide,20)
         ball((1.385,.203*h,1.65),(.235,.16,.191),hide,24)
+    # Bridge of the nose flows into the thicker root of the proboscis.
+    tube([(1.312,0,2.109),(1.478,0,1.998),(1.554,-.003,1.834),
+          (1.608,-.011,1.624),(1.621,-.018,1.532)],
+         [.221,.204,.211,.155,.121],hide,36,6)
     skin=sculpt('Hide • calf' if baby else 'Hide • cow',root,.0115)
     # Creases along the limbs, shoulder, throat and haunch
     norms=[v.normal.copy() for v in skin.data.vertices]
@@ -50,6 +55,7 @@ def elephant(loc,size,ang,baby=False):
             depth=.006*(.5+.5*a)**4*(.27+.66*abs(x))+.0016*b
         v.co+=norm*(-depth*(.51 if baby else 1))
     skin.data.update()
+    stained_skin(skin,baby)
     # Ribcage motion diminishes before it reaches either foot.
     def inhale(x,y,z):
         chest=np.exp(-3.7*(x+.21)**2-2.6*(z-1.42)**2)
@@ -68,19 +74,17 @@ def elephant(loc,size,ang,baby=False):
         ribbon([pt0-n*.002,pt0+d*.61+n*.006,pt0+d],[Y*.0011,Y*.0009,Y*.00007],pick([fold,hide,black]))
     finish('Sparse dorsal bristles',root)
     for h in [-1,1]:
-        ball((1.433,h*.38,1.895),(.055,.026,.034),fold,18)
-        ball((1.447,h*.4,1.901),(.027,.015,.021),ink,16)
-        ball((1.459,h*.415,1.91),.0038,catch,10)
         for end in (-1,1):
             for a in [-1.31,-.65,.01,.65,1.31]:
                 x=.81*end-.07+h*(.10 if end==1 else -.056)
-                ball((x+.192*cos(a),h*.32+.176*sin(a),.054),(.025,.044,.048),nail,12,(0,0,a))
-        for k in range(4):
-            tube([(1.356,h*.39,1.925-.012*k),(1.406,h*.397,1.942-.015*k),(1.46,h*.395,1.944-.017*k),(1.49,h*.361,1.925-.014*k)],[.0003,.0032,.0025,.0001],hide if k==0 else fold,6,4)
-        finish('Feet and brow',root)
-        ball((1.447,h*.404,1.901),(.031,.016,.023),hide,18)
-        blinks(anchored('Elephant • blink',root,(1.447,h*.404,1.901)),
-               [3.26,4.78,7.85,14.67,18.6,23.68,29.82] if baby else [1.23,5.51,8.41,15.33,21.55,28.08])
+                ball((x+.192*cos(a),h*.32+.176*sin(a),.054),(.019,.043,.045),nail,12,(0,0,a))
+        finish('Feet • nail beds',root)
+        centre=V((1.447,h*.378,1.901))
+        radius=(.038,.01,.0215)
+        globe('Elephant',root,V((0,0,0)),centre,radius,h,-.014,-.003)
+        orbit('Elephant',root,V((0,0,0)),centre,h,radius,-.014,hide,orbital,
+              [3.26,4.78,7.85,14.67,18.6,23.68,29.82] if baby else
+              [1.23,5.51,8.41,15.33,21.55,28.08],-.003)
         # lobed, furled ear
         rows=[]
         pts=[(1.255,.314,2.197),(1.07,.447,2.324),(.78,.602,2.285),(.545,.676,2.125),(.584,.716,1.992),(.634,.731,1.95),(.608,.723,1.904),(.684,.705,1.802),(.744,.69,1.614),(.837,.684,1.438),(.952,.55,1.411),(1.078,.548,1.675),(1.205,.486,1.83),(1.254,.426,2.022)]
@@ -94,15 +98,14 @@ def elephant(loc,size,ang,baby=False):
                 row.append(v)
             rows.append(row)
         rings(rows,earmat,True,False)
-        tube(rows[0]+rows[0][:1],.009,hide,6)
-        for j in range(240 if not baby else 45):
-            q=pick(rows[random.randrange(4)])+V((R(-.012,.012),h*.005,R(-.02,.02)))
-            r=R(.001,.0055)
-            ball(q,(r,r*.45,r*R(.73,1.21)),pick(mottle),6)
-        for i in range(8):
-            line=[rows[k][8+i*5]-Y*h*.002 for k in range(1,10)]
-            tube(line,[.001,.003,.004,.004,.004,.003,.002,.001,.0001],fold,4)
+        tube(rows[0]+rows[0][:1],.0028,hide,5)
+        # Thick turned-back upper rim with fine, light-catching hair.
+        tube(rows[0][:19],[.001+.006*sin(k*pi/18) for k in range(19)],hide,8,3)
+        for j in range(164):
+            q=pick(rows[0])
+            ribbon([q,q-X*R(.002,.012)-Z*R(.003,.021)],[Y*.00081,Y*.00004],fold)
         pinna=finish('Ear • folding rim',root)
+        ear_pigment(pinna,len(outline),baby)
         pulses=[1.61,4.83,5.54,8.55,13.65,16.36,20.31,24.6,28.14,31.23] if baby else [2.22,5.95,7.18,12.1,15.66,18.74,22.46,27.04,27.81,30.33]
         curve=[(0,0)]
         for i,t in enumerate(pulses):
@@ -124,22 +127,19 @@ def elephant(loc,size,ang,baby=False):
         key(tail,'rotation_euler',i*.618,(.22*sin(i*1.46+size*8),.051+.081*sin(i*1.28),0))
     pt=V((1.46,0,1.71))
     trunk=rig('Trunk',pt,root)
-    path=[(1.344,0,1.96,.241),(1.525,0,1.78,.202),(1.634,-.019,1.485,.149),
+    path=[(1.344,0,1.96,.241),(1.518,0,1.78,.196),(1.634,-.019,1.485,.149),
           (1.674,-.054,1.14,.127),(1.699,-.085,.777,.105),(1.744,-.098,.447,.091),
           (1.805,-.15,.189,.077),(1.847,-.162,.041,.068),(1.849,-.168,-.022,.056)]
     if baby:path=path[:4]+[(1.71,-.126,.784,.106),(1.697,-.169,.511,.091),
                            (1.641,-.201,.242,.077),(1.643,-.22,.063,.064),(1.664,-.228,-.035,.062)]
-    p=smooth(path,15)
-    tube([q.xyz for q in p],[q.w*(1+.022*sin(i*2.9)) for i,q in enumerate(p)],hide,28)
-    for i,t in enumerate(p[14:-2:2]):
-        tangent=(p[15+i*2]-p[13+i*2]).xyz.normalized()
-        axis=tangent.cross(Y).normalized()
-        tube([t.xyz+(axis*cos(a)+Y*sin(a))*t.w for a in np.linspace(-1.52,.83,15)],[.0045*sin(pi*k/14)+.0002 for k in range(15)],pick([fold,earmat]),5)
-    for j in range(720 if not baby else 20):
-        q=pick(p[18:]);a=R(-2.47,.16)
-        pos=q.xyz+V((cos(a),sin(a),0))*(q.w-.001)
-        ball(pos,R(.0014,.006),pick(mottle),6)
+    p=smooth(path,28)
+    def fold_depth(j):
+        # Vary both interval and depth as the trunk narrows toward the tip.
+        angle=1.47*j+1.7*sin(.217*j)+.049*j*sin(.083*j)
+        return .032*(.5+.5*sin(angle))**4
+    tube([q.xyz for q in p],[q.w*(1-fold_depth(j)) for j,q in enumerate(p)],hide,44)
     organ=finish('Trunk • ridges',trunk,origin=pt)
+    nose_pigment(organ,p,baby)
     # The elephant hangs the trunk into the water, then rolls it upwards
     # progressively from the tip. Rotate the segments of a centreline rather
     # than pushing out the tip, so the arc keeps its length at the key poses.
