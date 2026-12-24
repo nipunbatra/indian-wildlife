@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091714">
+<title>First Light — Wild India</title>
+<meta name="description" content="A 32-second Blender miniature of an Indian peacock, elephants and chital at dawn. Watch the film, explore the lake and compare six renders.">
+<meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/social.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5Q6 2 7.4 2.9L21 11.1Q22.5 12 21 12.9L7.4 21.1Q6 22 6 20.5Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="m5 19 14-14M6 5h13v13"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6M15 5h6v14h-6"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 17v4h18v-4"/></symbol>
+</defs></svg>
+<main>
+<section class="hero" id="top">
+<picture><source media="(max-width:760px)" srcset="media/small.webp"><img src="media/cover.webp" alt="A blue peacock displays its fan between elephants and spotted deer on the shores of a lotus pond at sunrise." fetchpriority="high"></picture>
+<header><a class="brand" href="#top"><img width="37" height="43" src="mark.svg" alt="">Wild India</a>
+<nav><button data-mode="view">Explore<span> scene</span></button><button data-mode="compare">Compare</button><a href="#studio">Studio</a></nav></header>
+<div class="title"><div><div class="eyebrow"><i></i> A Blender short</div>
+<h1>First <em>Light</em></h1></div>
+<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Play film <small>00:32</small></span></button>
+<button class="open" data-mode="view" aria-label="Explore the scene"><svg><use href="#expand"/></svg></button></div>
+</div>
+</section>
+<section id="studio" class="section">
+<div class="eyebrow">The camera roll</div>
+<div class="sectiontitle"><h2>On the <em>lake</em></h2><p>Choose a frame to look closer. In the wide shot, move the camera to see around the peacock’s fan.</p></div>
+<div class="roll" id="roll"></div>
+</section>
+<section class="section log">
+<div class="eyebrow">Changelog</div><div class="sectiontitle"><h2>Six <em>iterations</em></h2>
+<button class="line" data-mode="compare"><svg><use href="#split"/></svg> Compare versions</button></div>
+<div class="versions" id="versions"></div>
+</section>
+<section class="section finals">
+<div><div class="eyebrow">From the studio</div><h2>Take it <em>home</em></h2>
+<p>Open the scene in Blender to change the light, move a camera or switch between the two scores. The vector print is a separate drawing of the same gathering at night.</p>
+<div class="files">
+<a href="media/first-light-8k.jpg" download>Sunrise at the lake <small>8K JPG</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light-4K.mp4">First Light <small>4K MP4</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light.blend">Animated scene <small>BLEND</small></a>
+<a href="media/blue-hour.svg" download>The Blue Hour <small>SVG</small></a>
+</div></div>
+<a class="print" href="media/blue-hour.svg" target="_blank" rel="noopener"><img loading="lazy" alt="The Blue Hour, a vector print with a peacock, two elephants, lotus borders and a starry arch" src="media/blue-hour.svg"></a>
+</section>
+</main>
+<footer><a class="brand" href="#top"><img width="32" height="38" src="mark.svg" alt="">Wild India</a><a class="line" href="https://github.com/nipunbatra/indian-wildlife">Source on GitHub <svg><use href="#arrow"/></svg></a></footer>
+<dialog id="film" aria-label="First Light film">
+<div class="player">
+<div class="bar"><h3>First <em>Light</em></h3><button class="close" aria-label="Close film"><svg><use href="#cross"/></svg></button></div>
+<video controls playsinline preload="none" poster="media/cover.webp" src="media/first-light.mp4" aria-label="First Light, a silent-story wildlife film with instrumental music"></video>
+<div class="scores"><span class="eyebrow">Score</span><button data-score="first-light" aria-pressed="true">Ripples</button><button data-score="dawn" aria-pressed="false">Still water</button>
+<button id="quiet" aria-pressed="false">Mute</button></div>
+<p class="notice" role="status"></p>
+</div></dialog>
+<dialog id="viewer" aria-label="Explore and compare">
+<div class="bench" data-compare="false">
+<div class="bar"><div class="tabs"><button data-mode="view" aria-pressed="true">Explore</button><button data-mode="compare" aria-pressed="false">Compare</button></div>
+<div class="tools"><button aria-label="Zoom out" id="minus">−</button><button id="reset" title="Reset the view">100%</button><button aria-label="Zoom in" id="plus">+</button></div>
+<button class="close" aria-label="Close viewer"><svg><use href="#cross"/></svg></button></div>
+<div class="mat"><div class="stage" tabindex="0" aria-label="Drag to pan when zoomed. Use plus and minus to zoom.">
+<div class="pane"><img draggable="false" id="after" alt="Selected artwork"></div>
+<div class="pane compareOnly" id="clip"><img draggable="false" id="before" alt="Earlier artwork"></div>
+<div id="divider" class="compareOnly" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Comparison split"><b>‹ ›</b></div>
+<output id="loading" role="status"></output>
+</div></div>
+<div class="exploreOnly viewbar">
+<div class="angle"><span class="eyebrow">Angle</span><input id="angle" aria-label="Camera angle in degrees" type="range" min="-9" max="9" step="1" value="0"><output id="deg">0°</output></div>
+<div class="choices"></div>
+<a id="original" href="media/first-light-8k.jpg" download class="line" aria-label="Download this view"><svg><use href="#save"/></svg><span>8K</span></a>
+</div>
+<div class="compareOnly comparing"><label>Left<select id="left" aria-label="Left version"></select></label>
+<button id="swap" aria-label="Swap sides">⇄</button><label>Right<select id="right" aria-label="Right version"></select></label></div>
+<div class="compareOnly details"><span id="leftNote"></span><span id="rightNote"></span></div>
+</div>
+</dialog>
+</body></html>
