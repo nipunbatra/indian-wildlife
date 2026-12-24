@@ -157,6 +157,14 @@ def feather(theta,L,level,k):
         t0=t+delay if 16.4<t<25 else t
         wobble=.004*sin(k*2+t*6) if t>=23.68 else 0
         key(o,'rotation_euler',t0,(.018*sin(k+.9*t)*(1-f),theta*f+wobble,twist*(1-.7*f)))
+    # The train rattles in short pulses. A travelling phase delay keeps
+    # the outer quills from moving like a single panel.
+    for frame in range(612,725,2):
+        t=(frame-1)/24
+        energy=exp(-((t-26.38)/.45)**2)+.64*exp(-((t-27.29)/.245)**2)+.73*exp(-((t-29.24)/.347)**2)
+        phase=t*2*pi*4.4+theta*2.21-level*.74+twine*.28
+        a=energy*(1+level*.09)
+        key(o,'rotation_euler',t,(a*.024*sin(phase),theta+a*.0063*cos(phase)+.0018*sin(k*4+t*3),twist*.3+.087*a*cos(phase)))
     return o
 # Staggered rows and a scalloped perimeter
 for level,(number,length,spread) in enumerate([(31,3.11,95),(28,2.75,96),(25,2.4,97),(21,2.029,98),(18,1.691,98),(15,1.36,99),(11,1.042,101),(8,.76,100)]):

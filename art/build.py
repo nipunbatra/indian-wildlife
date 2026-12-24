@@ -210,6 +210,7 @@ catch=mat('Catchlight','fffce5',0,.3,2)
 def source(name):
     p=Path(__file__).resolve().with_name(name+'.py')
     exec(compile(p.read_text(),str(p),'exec'),globals())
+source('motion')
 source('peacock')
 source('herd')
 source('lake')
