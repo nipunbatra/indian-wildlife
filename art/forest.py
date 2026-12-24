@@ -57,10 +57,10 @@ finish('Cassia • blossom clusters')
 group('10   /   Pollen')
 pollen=glow('Amber dust','ffbc38',4.2)
 for i in range(6):
-    for j in range(48):
+    for j in range(19):
         x=R(-6.1,6.1);y=R(-1.4,6)
         if abs(x)<1.3 and y<1:continue
-        ball((x,y,R(.33,4.61)),R(.0018,.0095),pollen,7)
+        ball((x,y,R(.33,4.61)),R(.001,.0065),pollen,7)
     drift=finish('Drift %02d'%i)
     for k in range(10):
         key(drift,'location',k*4,(.2*sin(k+i),.15*cos(k+i),.13*k+.08*sin(2*k+i)))
