@@ -9,43 +9,9 @@ vane=palette('Vanes • green','174b2d 295735 4e7042 496124 616c2d 116341 1b6852
 tips=palette('Filaments • light','81984b 70a34e 4d8b43 52936c 6d9540 067b64 b6aa65 6e8a36',.43,.48,.009,0,319)
 hair=palette('Awns','775e31 94723a 508145 6e6c2f 6e843e 877a3e',.35,.48,.02)
 def eye_pigment():
-    # The fibre coordinates come from the same curve that lays down the mesh.
-    # Store linear pigment values in the packed texture. Each feather samples
-    # this field in its own local coordinate system, including during a shake.
-    n=1536
-    y,x=np.mgrid[-1.48:1.48:complex(n),-1.48:1.48:complex(n)].astype(np.float32)
-    u=np.abs(x)
-    seed=np.random.default_rng(183)
-    intercept=y-.39*u-.45*u*u
-    r=intercept*159+np.sin(19*intercept+u*.84)*1.1+.49*np.sin(4*x+34*y)
-    lines=.5*np.sin(r)+.27*np.sin(2*r)+.23*np.cos(.49*r+5*y)
-    silk=seed.standard_normal(x.shape).astype(np.float32)
-    fibre=lines*.034+silk*.004
-    dist=np.hypot(x/(1+.275*y),y-.06)+fibre
-    color=np.empty((n,n,4),np.float32)
-    color[:]=rgb('374c24')
-    def band(d,r,c,w=.04):
-        f=np.clip(.5+(r-d)/w,0,1)[:,:,None]
-        color[:,:,:3]+=f*(np.array(rgb(c)[:3])-color[:,:,:3])
-    for radius,col,edge in [(1.22,'5e7533',.25),(1.11,'96a849',.17),(1.02,'0e775a',.085),
-                           (.966,'273f26',.044),(.924,'999333',.06),(.847,'b47a37',.18),
-                           (.743,'875627',.16),(.685,'56361f',.051),(.648,'1c2e14',.029)]:
-        band(dist,radius,col,edge)
-    # Deep indigo centres have a cleft rising from the base. Blue throat
-    # widens above them, while the copper band widens towards the crown.
-    blue=np.hypot(x*.91,(y+.047)*1.08)+fibre*.65
-    for radius,col,edge in [(.585,'009355',.06),(.537,'029985',.066),(.492,'008bcd',.051),(.425,'004ec5',.072)]:
-        band(blue,radius,col,edge)
-    notch=np.clip((-y-.08)*7,0,1)*.091*np.exp(-(u/.088)**4)
-    inner=np.hypot(x*.9,(y+.103)-notch*1.18)+fibre*.37
-    band(inner,.365,'0d2067',.029)
-    band(inner,.32,'05081b',.056)
-    band(inner,.255,'080c1e',.115)
-    color[:,:,:3]*=np.clip(.94+.51*lines+.099*silk+.17*np.sin(6*x+2*y),.25,1.61)[:,:,None]
-    img=bpy.data.images.new('Ocellus • pigment field',width=n,height=n,float_buffer=False,alpha=False)
-    img.colorspace_settings.name='Non-Color'
-    img.pixels.foreach_set(color.ravel());img.update();img.pack()
-    m=mat('Ocellus • interference','225f39',.32,.445,.007,0,0)
+    img=atlas('ocellus.png')
+    img.name='Ocellus • pigment field'
+    m=mat('Ocellus • interference','225f39',.3,.405,.017,0,0)
     nt=m.node_tree; shader=nt.nodes.get('Principled BSDF')
     shader.inputs['Specular IOR Level'].default_value=.18
     shader.inputs['Anisotropic'].default_value=.64
@@ -53,10 +19,16 @@ def eye_pigment():
     fres=nt.nodes.new('ShaderNodeLayerWeight');fres.location=(-1130,-100)
     fres.inputs['Blend'].default_value=.41
     offset=nt.nodes.new('ShaderNodeMath');offset.operation='MULTIPLY_ADD';offset.location=(-825,-95)
-    nt.links.new(fres.outputs['Facing'],offset.inputs[0]);offset.inputs[1].default_value=.072;offset.inputs[2].default_value=.513
+    nt.links.new(fres.outputs['Facing'],offset.inputs[0]);offset.inputs[1].default_value=.028;offset.inputs[2].default_value=.502
     hue=nt.nodes.new('ShaderNodeHueSaturation');hue.location=(-545,219)
     nt.links.new(offset.outputs[0],hue.inputs['Hue'])
     nt.links.new(image.outputs[0],hue.inputs['Color'])
+    hue.inputs['Saturation'].default_value=.936
+    groove=nt.nodes.new('ShaderNodeBump');groove.location=(-347,-150)
+    groove.inputs['Strength'].default_value=.23
+    groove.inputs['Distance'].default_value=.00164
+    nt.links.new(image.outputs['Color'],groove.inputs['Height'])
+    nt.links.new(groove.outputs['Normal'],shader.inputs['Normal'])
     for ch in ('Base Color','Emission Color'):nt.links.new(hue.outputs[0],shader.inputs[ch])
     return m
 
@@ -117,7 +89,7 @@ def feather(theta,L,level,k):
     # light through narrow gaps at the tips. The central webs overlap.
     if not (abs(theta)<.157 and 1.08<L<1.91):
         for h in (-1,1):
-            count=88
+            count=112
             pace=2.65/count
             drift=R(-.048,.045)
             for j in range(count):
@@ -148,7 +120,9 @@ def feather(theta,L,level,k):
     mesh=o.data
     xyz=np.empty(len(mesh.vertices)*3,np.float32);mesh.vertices.foreach_get('co',xyz)
     local=xyz.reshape(-1,3)[:,[0,2]]
-    uv=(local-np.array([center.x,center.z]))/np.array([2.96*W,2.96*H])+.5
+    uv=(local-np.array([center.x,center.z]))/np.array([2.53*W,2.32*H])+.5
+    uv[:,0]+=.011*np.sin(twine+11*uv[:,1])
+    uv[:,1]+=.058*cos(twine)*uv[:,0]-.027
     indices=np.empty(len(mesh.loops),np.int32);mesh.loops.foreach_get('vertex_index',indices)
     mesh.uv_layers.new(name='Pigment').data.foreach_set('uv',uv[indices].astype(np.float32).ravel())
     delay=.107*level+R(-.19,.19)+.143*side
@@ -162,9 +136,18 @@ def feather(theta,L,level,k):
     for frame in range(612,725,2):
         t=(frame-1)/24
         energy=exp(-((t-26.38)/.45)**2)+.64*exp(-((t-27.29)/.245)**2)+.73*exp(-((t-29.24)/.347)**2)
-        phase=t*2*pi*4.4+theta*2.21-level*.74+twine*.28
+        phase=2*pi*(t-25.4)*(4.15+.32*cos(twine))+theta*2.71-level*.77+twine*.41
         a=energy*(1+level*.09)
         key(o,'rotation_euler',t,(a*.024*sin(phase),theta+a*.0063*cos(phase)+.0018*sin(k*4+t*3),twist*.3+.087*a*cos(phase)))
+    # Shafts sag as the bird raises the train. Inertia carries the tips
+    # beyond the rest pose before the damped oscillation dies away.
+    direction=math.copysign(1,theta)
+    def spring(x,y,z):
+        v=np.clip(z/L,0,1)
+        return direction*v**2*L*.048,-.084*v**2*L,-.019*v**3*L
+    flex(o,'Shaft flex',spring,[(t+delay*.29,b) for t,b in
+         [(0,.55),(16.3,.55),(17.28,.76),(18.8,-.19),(19.54,.11),(20.6,-.064),
+          (21.84,-.147),(23.42,-.032),(23.86,.114),(24.18,-.052),(24.58,.026),(25,0)]])
     return o
 # Staggered rows and a scalloped perimeter
 for level,(number,length,spread) in enumerate([(31,3.11,95),(28,2.75,96),(25,2.4,97),(21,2.029,98),(18,1.691,98),(15,1.36,99),(11,1.042,101),(8,.76,100)]):

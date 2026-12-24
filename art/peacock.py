@@ -59,10 +59,17 @@ throat=finish('Breast • overlapping vanes and down')
 # Follow the down along the curved neck, keeping the UVs fixed as it bends.
 blue=pigmented('Neck • lapis down','profiles.png',.52,.91,.0016,.23)
 tx,ty,tz=vertex_array(throat).T
-def triangle(q):
-    return np.abs(np.mod(q,2)-1)
-attach_uv(throat,np.stack([12+186*triangle(7.1*tx+4.7*ty-2*tz),
-                           311+275*triangle(6*tz+1.6*tx)],axis=1))
+# Give each vane its own patch and align the grain with the downward sweep.
+start=len(tx)-((len(tx)-len(smooth(contour,6))*64)//109)*109
+swatches=np.zeros((len(tx),2),np.float32)
+patch_rng=np.random.default_rng(1919)
+for at in range(start,len(tx),109):
+    span=slice(at,at+109)
+    y=(tz[span]-tz[span].mean())
+    radial=tx[span]+.38*ty[span]
+    swatches[span,0]=np.clip(patch_rng.uniform(79,134)-2350*y,13,195)
+    swatches[span,1]=np.clip(patch_rng.uniform(383,501)-1800*(radial-radial.mean())-1150*y,299,562)
+attach_uv(throat,swatches)
 for i,m in enumerate(throat.data.materials):
     if m in breast+flank:throat.data.materials[i]=blue
 for h in (-1,1):
