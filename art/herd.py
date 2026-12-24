@@ -10,6 +10,7 @@ def sculpt(name,parent,res):
     return obj
 source('surfaces')
 source('dermis')
+source('pacing')
 random.seed(374)
 group('04   /   Elephants • western shallows')
 hide=mat('Warm slate','54514e',0,.72,0,78)
@@ -60,11 +61,15 @@ def elephant(loc,size,ang,baby=False):
     def inhale(x,y,z):
         chest=np.exp(-3.7*(x+.21)**2-2.6*(z-1.42)**2)
         return .008*chest,.052*chest*y,.027*chest*(z-1.9)
-    flex(skin,'Ribcage',inhale,[(i*.55,math.sin(i*(1.32 if baby else .86)+size)) for i in range(60)])
+    breath=[(i*.55,sin(i*(1.32 if baby else .86)+size+.29*sin(.52*i))) for i in range(60)]
+    flex(skin,'Ribcage',inhale,breath)
     def load(x,y,z):
         a=ease((z-.14)/.97)*ease((.93-x)/.78)
         return -.038*a,.045*a,-.023*a
-    flex(skin,'Shift weight',load,[(0,0),(4,-.41),(5,.62),(7.5,-.74),(9.35,.6),(16,0),(21,-.48),(26,.7),(32,.15)])
+    pressure=([(0,.2),(4,-.12),(4.47,.89),(5.03,-.81),(5.52,-.44),(6.41,-.82),
+               (7.37,-.7),(8.22,.36),(10,0),(18,.53),(21.9,-.38),(27,.42),(32,-.34)] if baby else
+              [(0,0),(4,-.41),(5.91,-.37),(7.5,.74),(9.35,.6),(16,0),(21,-.48),(26,.7),(32,.15)])
+    flex(skin,'Shift weight',load,pressure)
     # Sparse tapered bristles across the calf’s head, back and shoulders.
     rng=np.random.default_rng(401)
     for i in rng.choice(len(skin.data.vertices),size=10400 if baby else 5900,replace=False):
@@ -72,7 +77,9 @@ def elephant(loc,size,ang,baby=False):
         if pt0.z<1.61 or n.z<.26:continue
         d=(n*.63-X*.93)*R(.012,.047 if baby else .034)
         ribbon([pt0-n*.002,pt0+d*.61+n*.006,pt0+d],[Y*.0011,Y*.0009,Y*.00007],pick([fold,hide,black]))
-    finish('Sparse dorsal bristles',root)
+    bristles=finish('Sparse dorsal bristles',root)
+    flex(bristles,'Breath',inhale,breath)
+    flex(bristles,'Lean',load,pressure)
     for h in [-1,1]:
         for end in (-1,1):
             for a in [-1.31,-.65,.01,.65,1.31]:
@@ -151,7 +158,9 @@ def elephant(loc,size,ang,baby=False):
                          for chunk in np.array_split(co,60)])
     def roll(x,y,z,f):
         dist=np.linspace(0,1,len(p))
-        angle=(2.88 if baby else 2.94)*f*ease((dist-.36)/.72)
+        # A curl starts at the distal tip. The heavier base follows later.
+        angle=(3.4 if baby else 3.56)*f*ease((dist-.47+.146*f)/.708)
+        angle+=.33*sin(f*pi)*ease((dist-.749)/.245)
         a=angle[1:];c=np.cos(a);si=np.sin(a)
         dx,dy,dz=np.diff(pts,axis=0).T
         travel=np.stack([c*dx-si*dz,dy,si*dx+c*dz],axis=-1)
@@ -160,10 +169,10 @@ def elephant(loc,size,ang,baby=False):
         dx,dy,dz=(co-pts[near]).T
         bx,by,bz=bends[near].T
         return bx+dx*c-dz*si-x,by+dy-y-.135*dist[near]**2*f,bz+dx*si+dz*c-z
-    cycle=([(0,.72),(3.94,.71),(4.85,.86),(5.49,.46),(6.28,0),(7.14,0),(7.65,.18),(8.56,.78),(9.27,.69),
+    cycle=([(0,.72),(3.94,.45),(4.49,.625),(4.91,.67),(5.49,.32),(6.28,0),(7.14,0),(7.65,.18),(8.56,.78),(9.27,.69),
             (11,.36),(13,0),(15,.66),(19,.61),(21.37,.12),(22,0),(24.23,.84),(28.6,.47),(31.78,.93),(32,.9)]
            if baby else
-           [(0,.27),(3.65,.19),(4.42,0),(5.41,0),(5.89,.16),(6.53,.61),(7.56,.96),(8.21,.82),(9.44,.04),
+           [(0,.27),(3.65,.19),(4.42,0),(5.41,0),(5.89,.16),(6.53,.61),(7.42,.97),(7.73,1.),(8.04,.978),(8.27,.92),(9.44,.04),
             (13,.1),(16.22,.85),(17.8,.93),(20.65,0),(22.85,.05),(25.48,.8),(26.1,.9),(28.87,0),(32,.14)])
     expanded=[]
     for (t0,v0),(t1,v1) in zip(cycle,cycle[1:]):
@@ -171,18 +180,19 @@ def elephant(loc,size,ang,baby=False):
             expanded.append((t0+(t1-t0)*u,v0+(v1-v0)*u*u*(3-2*u)))
     expanded.append(cycle[-1])
     tipindex=int(np.argmin(np.sum((co-pts[-1])**2,axis=1)))
-    for index,f in enumerate([.3333,.6667,1.]):
+    for index,f in enumerate([.2,.4,.6,.8,1.]):
         flex(organ,'Roll %d'%(index+1),lambda x,y,z:roll(x,y,z,f),
-             [(t,max(0,1-abs(3*v-(index+1)))) for t,v in expanded])
+             [(t,max(0,1-abs(5*v-(index+1)))) for t,v in expanded])
     for t,val in cycle:
         key(trunk,'rotation_euler',t,(-.049*val,.072*val,(-.19 if baby else .24)*val))
+    drinking_posture(root,skin,bristles,baby)
     # Little water beads detach as the trunk clears the surface.
     for i in range(12):
         start=(7.56 if baby else 5.79)+i*.041
         S.frame_set(round(start*24)+1)
         point=V(p[-1].xyz)
         for k,v in enumerate(organ.data.shape_keys.key_blocks[1:]):
-            point+=V(tuple(arr[tipindex] for arr in roll(*co.T,(k+1)/3)))*v.value
+            point+=V(tuple(arr[tipindex] for arr in roll(*co.T,(k+1)/5)))*v.value
         point=organ.matrix_world@point
         point.z-=size*.038
         if point.z<.02:continue
@@ -221,8 +231,9 @@ def deer(loc,size,ang,stag=True):
                 tube([(-.469,y,1.266),(-.463,y,.985),(-.466+dx*.32,y,.741),(-.491+dx*.53,y,.506),(-.494+dx*.57,y,.456),(-.483+dx,y,.15),(-.508+dx,y,.086)],[.125,.112,.052,.033,.042,.027,.034],coat,20,5,1.08,Y)
     body_obj=sculpt('Dappled coat',root,.0075)
     guard=deer_coat(body_obj)
-    flex(body_obj,'Breathing',lambda x,y,z:(0,.059*y*np.exp(-11*x**2-8*(z-1.08)**2),.009*np.exp(-9*x**2-11*(z-1.16)**2)),
-         [(i*.44,cos(i*1.49+ang*19)) for i in range(75)])
+    for part in (body_obj,guard):
+        flex(part,'Breathing',lambda x,y,z:(0,.059*y*np.exp(-11*x**2-8*(z-1.08)**2),
+             .009*np.exp(-9*x**2-11*(z-1.16)**2)),[(i*.44,cos(i*1.49+ang*19+.21*sin(.9*i))) for i in range(75)])
     # White rump flash
 
     tube([(.52,0,1.34),(.683,0,1.269),(.762,-.01,1.118),(.781,-.022,1.027)],[.061,.071,.047,.005],milk,14,5)
@@ -237,10 +248,22 @@ def deer(loc,size,ang,stag=True):
         for f in [-1,1]:
             x=f*.51+h*(.115 if f>0 else -.088)
             tube([(x+.026,h*.135,.117),(x-.009,h*.135,.069),(x-.039,h*.135,.008)],[.024,.036,.044],black,12,3,1.31,Y)
-    finish('Cloven hooves',root)
+    hooves=finish('Cloven hooves',root)
+    if not stag:
+        for part in (body_obj,guard,hooves):tentative_step(part,False)
+    # The sternum follows the raised neck. Keep the hooves on the bank.
+    load=([(0,0),(9,.19),(9.63,.13),(10.17,-.52),(10.61,-.36),(11.6,-.21),
+           (12.46,.13),(23,.24),(28,-.22),(32,-.09)] if stag else
+          [(0,0),(8.6,.22),(10.23,.61),(10.57,.98),(10.83,.25),(11.38,-.42),
+           (11.9,-.27),(13,-.36),(19,.09),(21,.71),(24.1,.44),(25.57,-.25),(32,.03)])
+    def shoulders(x,y,z):
+        w=ease((.42-x)/.74)*ease((z-.17)/.72)
+        return -.039*w,.026*w,-.032*w
+    for part in (body_obj,guard):flex(part,'Balance',shoulders,load)
     # Low shoulder hinge keeps the lower end of the neck inside the chest.
     anchor=V((-.505,0,1.132))
     throat=rig('Cervical hinge',anchor,root)
+    for t,val in load:key(throat,'location',t,anchor+V((-.039,.026,-.032))*val)
     path=[(-.419,0,1.059),(-.544,0,1.207),(-.61,0,1.377),(-.718,0,1.588),(-.795,0,1.804)]
     radii=[.114,.167,.156,.122,.115]
     tube(path,radii,coat.copy(),80,34,1.11,Y)
@@ -304,18 +327,21 @@ def deer(loc,size,ang,stag=True):
         for j in range(1440):
             a=random.randrange(2,22);b=random.randrange(11)
             q=strips[a][b].lerp(strips[a+1][b],rand())
-            d=axis*R(.022,.16)+normal*R(-.004,.017)+side*R(-.006,.006)
+            d=axis*R(.018,.093)+normal*R(-.004,.012)+side*R(-.006,.006)
             c=pick([milk,milk,fur_tan[1]]) if 1<b<9 and a>4 else pick(fur_dark+fur_tan)
             ribbon([q,q+d*.72+normal*.002,q+d],[side*.00093,side*.0006,side*.00004],c)
         pin=anchored('Ear • swivel',neck,ear,pivot)
         count=len(pin.data.vertices)-len(uv)
         attach_uv(pin,uv+[(410,944)]*count)
         tone(pin,lining,dye+[(1,1,1,1)]*count)
-        for i in range(24):
-            t=i*1.38+.38+h*.22+(0 if stag else .57)
-            flick=R(-.46,.43)
+        listens=([.87,2.1,6.2,8.66,9.48,10.27,12.65,15,17.9,22.61,24.42,29.8,31.2]
+                 if stag else [1.34,5.9,7.62,9.67,10.57,11.89,12.36,14.2,20.37,23.6,27.1,30.19])
+        for i,beat in enumerate(listens):
+            t=beat+h*(.092+.08*sin(i*1.84))
+            flick=R(-.53,.57)*(.41 if i%4==1 and h==1 else 1)
             for dt,turn in [(-.24,.14),(-.07,1),(.04,1.13),(.32,-.18),(.6,0)]:
-                key(pin,'rotation_euler',t+dt,(-.29*h+.18*h*turn,.11+flick*turn,h*(turn*.48-.17)))
+                key(pin,'rotation_euler',t+dt,(-.182*h+.214*h*turn,.08+flick*turn,
+                    h*(turn*.492-.27)+.21*sin(i*1.89)))
         for j in range(25):
             q=V((-1.102,h*.07,1.688+R(-.024,.023)))
             end=q+V((R(-.079,-.021),h*R(.046,.084),R(-.062,.037)))
@@ -353,12 +379,18 @@ def deer(loc,size,ang,stag=True):
     for t,lean,tilt,az in scan:
         key(throat,'rotation_euler',t,(0,lean,.14*az))
         key(neck,'rotation_euler',t,(.045*sin(2*t),tilt-lean,az*.86))
-    for i in range(17):
-        t=i*1.94+.2
-        for dt,v in [(-.13,0),(0,.86),(.13,.29),(.265,.73),(.46,0)]:
-            key(flag,'rotation_euler',t+dt,(v*(.58 if stag else -.92),-.84*v,.13*v))
-    for i in range(89):
-        t=.37*i
-        key(jaw,'rotation_euler',t,(0,.015*sin(i),.039*(sin(i*2.56) if not stag else 0)))
+    for t in ([1.42,6.31,10.87,15.73,19.18,21.66,27.31,30.8] if stag else
+              [2.11,4.63,8.46,9.55,12.61,17.12,21.7,25.22,28.45,31.65]):
+        for dt,v in [(-.18,0),(0,.86),(.17,.19),(.31,.62),(.58,0)]:
+            key(flag,'rotation_euler',t+dt,(v*(.52 if stag else -.76),-.61*v,.117*v))
+    # The lower jaw travels in small lateral arcs. A chewing bout ends when
+    # the animal listens, then starts again after the pause.
+    for i in range(289):
+        t=i/9
+        phase=2*pi*(1.36*t+.11*sin(3*t))
+        a=.42 if stag else 1
+        if stag and 9.57<t<12.37:a=0
+        if not stag and 10.65<t<11.81:a=.055
+        key(jaw,'rotation_euler',t,(0,-.022*a*(1+cos(phase)),.035*a*sin(phase+.37)))
 deer((4.967,6.695,.066),.965,.245)
 deer((5.995,5.73,.067),.793,.272,False)
