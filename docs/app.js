@@ -184,8 +184,12 @@ all('[data-score]').forEach(b=>b.onclick=()=>{
   video.muted=false;
   if(b.getAttribute('aria-pressed')==='true')return;
   const resume=!video.paused, t=video.ended?0:video.currentTime;
+  video.onloadedmetadata=()=>{
+    video.onloadedmetadata=null;
+    if(t>0 && film.open)video.currentTime=t;
+  };
+  video.preload='auto';
   video.src='media/'+b.dataset.score+'.mp4';
-  video.currentTime=t;
   pressed('[data-score]',el=>el===b);
   if(resume)playFilm();
 });
@@ -219,3 +223,15 @@ film.addEventListener('close',()=>setRoute(''));
 $('#watch').addEventListener('click',()=>setRoute('film'));
 window.addEventListener('hashchange',followLink);
 followLink();
+
+const starts=[0,5,11,16,22];
+for(const [i,[,name]] of frames.entries()){
+  const jump=document.createElement('button');
+  jump.innerHTML='<small>00:'+fmt(starts[i])+'</small>'+name;
+  jump.onclick=()=>{video.currentTime=starts[i];playFilm()};
+  $('.chapters').append(jump);
+}
+video.ontimeupdate=()=>{
+  const index=starts.findLastIndex(t=>video.currentTime>=t);
+  all('.chapters button').forEach((b,i)=>b.classList.toggle('playing',i===index));
+};

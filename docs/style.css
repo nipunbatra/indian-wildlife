@@ -107,3 +107,10 @@ button:disabled{opacity:.4;cursor:default}
   .mat:has(.zoomin) .stage{height:100%;width:100%}
   .zoomin .pane img{object-fit:contain}
 }
+.chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;border-top:1px solid var(--stroke);padding-top:13px}
+.chapters button{text-align:left;font-size:14px;color:var(--muted);padding-block:4px;line-height:1.5}
+.chapters small{letter-spacing:.07em;display:block;color:inherit;font-size:11px}
+.chapters .playing,.chapters button:hover{color:var(--gold)}
+@media(min-height:650px){.player .bar,.scores,video,.chapters{width:min(92vw,calc((100dvh - 238px) * 16 / 9))}}
+@media(max-width:650px){.chapters{gap:3px;grid-template-columns:1fr 1.32fr 1fr 1.2fr 1fr}.chapters button{font-size:12px}.chapters small{font-size:10px}}
+@media(max-height:649px){.chapters{display:none}}

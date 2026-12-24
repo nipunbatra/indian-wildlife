@@ -7,8 +7,8 @@
 <title>First Light — Wild India</title>
 <meta name="description" content="A 32-second Blender miniature of an Indian peacock, elephants and chital at dawn. Watch the film, explore the lake and compare six renders.">
 <meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/social.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2">
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -56,9 +56,10 @@
 <dialog id="film" aria-label="First Light film">
 <div class="player">
 <div class="bar"><h3>First <em>Light</em></h3><button class="close" aria-label="Close film"><svg><use href="#cross"/></svg></button></div>
-<video controls playsinline preload="none" poster="media/cover.webp" src="media/first-light.mp4" aria-label="First Light, a silent-story wildlife film with instrumental music"></video>
+<video controls playsinline preload="none" poster="media/cover.webp" src="media/first-light.mp4" aria-label="First Light, a wildlife film with instrumental music"></video>
 <div class="scores"><span class="eyebrow">Score</span><button data-score="first-light" aria-pressed="true">Ripples</button><button data-score="dawn" aria-pressed="false">Still water</button>
 <button id="quiet" aria-pressed="false">Mute</button></div>
+<div class="chapters" aria-label="Jump to shot"></div>
 <p class="notice" role="status"></p>
 </div></dialog>
 <dialog id="viewer" aria-label="Explore and compare">
