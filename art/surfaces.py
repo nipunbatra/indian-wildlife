@@ -68,7 +68,7 @@ def deer_coat(obj):
     tint('733a20',soft((-.33-x)*6)*.68)
     tan=soft((.93-z+np.sin(x*4)*.023)*18)
     tint('e5c596',tan*soft((.293-np.abs(x))*37))
-    tint('e1bf96',soft((.094-y)*21)*soft((z-1.12)*5)*soft((-.65-x)*19))
+    tint('e1bf96',soft((.128-y)*21)*soft((z-1.13)*6)*soft((-.642-x)*21))
     tint('77523a',.7*soft((.69-z)*3))
     tint('38281b',soft((.206-z)*11))
     tint('f1d7af',.87*soft((z-.133)*13)*soft((.239-z)*15))
@@ -79,12 +79,12 @@ def deer_coat(obj):
             b=.945+j*.064+.039*sin(4*a+.8)+.054*abs(a)+R(-.012,.012)
             if j==6:b-=.023
             if rng.random()<.085:continue
-            xwidth=R(.016,.032);zwidth=R(.012,.023)
+            xwidth=R(.009,.027);zwidth=R(.009,.02)
             if j==5 or j==6:xwidth*=.73;zwidth*=.8
             mask=(abs(x-a)<xwidth*1.3)&(abs(z-b)<zwidth*1.4)&(y>.084)
             r=((x[mask]-a)/xwidth)**2+((z[mask]-b)/zwidth)**2
             spots[mask]=np.maximum(spots[mask],soft((1-r)*1.65))
-    tint('f5e2bb',spots)
+    tint('e7ce9f',spots)
     c[:,:3]*=rng.uniform(.84,1.16,size=(len(x),1))
     att=mesh.color_attributes.new(name='Pelage',type='FLOAT_COLOR',domain='POINT')
     att.data.foreach_set('color',c.ravel())
@@ -98,12 +98,12 @@ def deer_coat(obj):
     nt.links.new(nt.nodes.get('Noise Texture').outputs[0],mix.inputs[2])
     # Directional guard hairs
     nc=np.empty(len(x)*3,np.float32);mesh.vertices.foreach_get('normal',nc)
-    for k in rng.choice(len(x),size=min(30000,len(x)),replace=False):
+    for k in rng.choice(len(x),size=min(55000,len(x)),replace=False):
         n=V(nc[k*3:k*3+3]);o=V(ab[k*3:k*3+3])
         if n.y>.42 or o.z<.17:continue
         tangent=V((.78,0,-.57)) if o.z>.88 else -Z
         u=tangent.cross(n).normalized()
-        d=(tangent-n*tangent.dot(n))*R(.009,.022)
+        d=(tangent-n*tangent.dot(n))*R(.012,.033)
         col=milk if spots[k]>.5 or c[k,0]>.6 else (pick(fur_dark) if c[k,0]<.21 else pick(fur_tan))
         ribbon([o-n*.001,o+.65*d+n*.003,o+d+n*R(.002,.0065)],[u*.0009,u*.0007,u*.00002],col)
-    finish('Directional guard hairs',obj.parent)
+    finish('Directional guard hairs',obj.parent).location=obj.location.copy()

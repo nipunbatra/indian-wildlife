@@ -197,11 +197,11 @@ def elephant(loc,size,ang,baby=False):
 elephant((-5.62,7.12,0),.794,-.42)
 elephant((-5.39,6.03,.014),.421,-.34,True)
 group('05   /   Chital • eastern bank')
-coat=mat('Chestnut','915133',0,.63,0,189)
-pelage=mat('Pigmented coat','915133',0,.65,0,211)
+coat=mat('Chestnut','844932',0,.63,0,189)
+pelage=mat('Pigmented coat','844932',0,.65,0,211)
 fur_dark=palette('Hairs • dusk','64361f 39271a 77512b 80522f',0,.65)
 fur_tan=palette('Hairs • fawn','b9784c 9e673d 7c3e22 c89b5c',0,.65)
-milk=mat('Cream spots','ffe4ae',.05,.56,.06)
+milk=mat('Cream spots','ead2ae',.05,.56,.06)
 muzzle=mat('Sienna','62311d',0,.65)
 antler=mat('Antler','774729',.12,.56,0,25)
 def deer(loc,size,ang,stag=True):
@@ -210,7 +210,6 @@ def deer(loc,size,ang,stag=True):
     root.rotation_euler.z=ang
     body=[(-.739,0,1.046,.058,.10),(-.577,0,1.092,.216,.306),(-.34,0,1.116,.246,.313),(.09,0,1.115,.233,.272),(.417,0,1.131,.274,.332),(.568,0,1.14,.204,.259),(.65,0,1.127,.106,.159),(.676,0,1.153,.002,.01)]
     profile(body,coat,40,6,'x')
-    tube([(-.453,0,.988),(-.596,0,1.295),(-.731,0,1.594),(-.792,0,1.816)],[.217,.183,.127,.107],coat,22,6,1.14,Y)
     for h in [-1,1]:
         y=h*.135
         for f in [-1,1]:
@@ -223,34 +222,75 @@ def deer(loc,size,ang,stag=True):
     body_obj=sculpt('Dappled coat',root,.0075)
     body_obj.data.materials[0]=pelage
     deer_coat(body_obj)
-    # cream belly and short flashing tail
+    flex(body_obj,'Breathing',lambda x,y,z:(0,.059*y*np.exp(-11*x**2-8*(z-1.08)**2),.009*np.exp(-9*x**2-11*(z-1.16)**2)),
+         [(i*.44,cos(i*1.49+ang*19)) for i in range(75)])
+    # White rump flash
 
     tube([(.52,0,1.34),(.683,0,1.269),(.762,-.01,1.118),(.781,-.022,1.027)],[.061,.071,.047,.005],milk,14,5)
     tube([(.513,0,1.359),(.694,0,1.308),(.792,-.005,1.137),(.787,-.022,1.051)],[.045,.061,.034,.003],muzzle,14,4)
+    flag=anchored('Tail • flash',root,(.55,0,1.331))
     for h in [-1,1]:
         for f in [-1,1]:
             x=f*.51+h*(.115 if f>0 else -.088)
             tube([(x+.026,h*.135,.117),(x-.009,h*.135,.069),(x-.039,h*.135,.008)],[.024,.036,.044],black,12,3,1.31,Y)
-    finish('Tail and hooves',root)
+    finish('Cloven hooves',root)
+    # Low shoulder hinge keeps the lower end of the neck inside the chest.
+    anchor=V((-.505,0,1.132))
+    throat=rig('Cervical hinge',anchor,root)
+    path=[(-.419,0,1.059),(-.544,0,1.207),(-.61,0,1.377),(-.718,0,1.588),(-.795,0,1.804)]
+    radii=[.205,.191,.154,.123,.118]
+    tube(path,radii,coat.copy(),80,34,1.11,Y)
+    shaft=finish('Neck • guard coat',throat,origin=anchor)
+    deer_coat(shaft)
     pivot=V((-.776,0,1.712))
-    neck=rig('Listening',pivot,root)
-    profile([(-1.167,0,1.678,.05,.033),(-1.087,0,1.701,.081,.076),(-.964,0,1.771,.117,.102),(-.85,0,1.793,.154,.156),(-.745,0,1.811,.124,.129),(-.647,0,1.821,.001,.002)],coat,28,4,'x')
-    ball((-1.145,0,1.698),(.052,.065,.044),black,16)
-    ball((-1.041,0,1.688),(.119,.066,.045),milk,16,(0,.29,0))
+    neck=rig('Listening',pivot-anchor,throat)
+    snout=[(-1.194,0,1.664,.041,.037),(-1.118,0,1.683,.071,.063),(-.992,0,1.751,.093,.089),(-.873,0,1.795,.147,.145),(-.755,0,1.813,.125,.133),(-.649,0,1.817,.004,.016)]
+    def markings(i,j):
+        if j in (9,10,11,12,13,14) and i<16:return muzzle
+        if 25<j<38 and i<15:return milk
+        if j>29 and i>16:return muzzle
+        return coat
+    profile(snout,markings,40,6,'x')
+    ball((-1.186,0,1.679),(.047,.063,.041),black,28)
     for h in [-1,1]:
-        ball((-.956,h*.11,1.788),(.063,.022,.03),milk,20,(0,.24,0))
-        ball((-.936,h*.126,1.812),(.043,.022,.033),muzzle,20)
-        ball((-.937,h*.142,1.815),(.03,.016,.023),ink,16)
-        ball((-.951,h*.153,1.821),.004,catch,8)
-        tip=V((-.63,h*.317,2.055))
-        ear=V((-.79,h*.069,1.862))
-        leaf(ear,tip-ear,(.72,-h*.2,-.51),.079,V((0,h*.032,0)),coat,detail=14,flute=.5)
-        leaf(ear-Y*.016,(tip-ear)*.876,(.72,-h*.2,-.51),.043,V((0,h*.032,0)),milk,detail=14,flute=.43)
-        for k in range(30):
-            f=R(.1,.88)
-            q=ear.lerp(tip,f)-Y*.018
-            end=q+V((R(-.031,.03),R(-.042,.026),R(.006,.039)))
-            ribbon([q,end],[X*.001,X*.0001],pick([milk,coat,muzzle]))
+        ball((-1.209,.047*h,1.697),(.02,.009,.009),ink,14,(0,-.41,0))
+        tube([(-1.185,.059*h,1.645),(-1.111,.068*h,1.652),(-1.042,.075*h,1.672)],[.001,.004,.0003],muzzle,7,4)
+    finish('Bridge and muzzle',neck,origin=pivot)
+    ball((-1.075,0,1.668),(.124,.063,.034),milk,26,(0,-.288,0))
+    jaw=anchored('Jaw • chewing',neck,(-.979,0,1.697),pivot)
+    for h in [-1,1]:
+        ball((-.956,h*.112,1.792),(.064,.019,.027),milk,20,(0,-.067,0))
+        ball((-.938,h*.123,1.809),(.053,.018,.037),muzzle,24)
+        ball((-.94,h*.133,1.807),(.033,.015,.023),ink,28)
+        ball((-.95,h*.149,1.818),(.005,.003,.003),catch,10)
+        for j in range(13):
+            a=j*pi/12
+            q=V((-.943+.042*cos(a),.14*h,1.811+.026*sin(a)))
+            ribbon([q,q+V((.011,h*.014,.009))],[X*.00146,X*.00017],black)
+        finish('Eye • dark orbital line',neck,origin=pivot)
+        ball((-.939,h*.137,1.806),(.04,.016,.029),muzzle,24)
+        blinks(anchored('Chital • blink',neck,(-.94,h*.137,1.806),pivot),
+               [5,9.748,12.127,22.46,29.9] if stag else [2,8,10.69,12.68,16,23.16,31])
+        ear=V((-.786,h*.077,1.872))
+        side=V((.67,h*.253,-.673)).normalized()
+        axis=V((.115,h*.263,.213))
+        normal=side.cross(axis).normalized()*h
+        strips=[]
+        for i in range(23):
+            t=i/22
+            w=.078*max(.012,sin(pi*t))**.735
+            strips.append([ear+axis*t+side*w*a+normal*(w*(a*a-.6)+.036*t*t) for a in np.linspace(-1,1,11)])
+        rings(strips,lambda i,j:coat if j in (0,9) else (muzzle if j<3 or j>7 or i<8 else milk),False,False)
+        for j in range(147):
+            p=pick(pick(strips[3:20]))
+            end=p+axis*R(.04,.18)-Y*R(.004,.017)
+            ribbon([p,end],[X*.0017,X*.00007],pick([milk,coat,muzzle]))
+        pin=anchored('Ear • swivel',neck,ear,pivot)
+        for i in range(24):
+            t=i*1.38+.38+h*.22+(0 if stag else .57)
+            flick=R(-.46,.43)
+            for dt,turn in [(-.24,.14),(-.07,1),(.04,1.13),(.32,-.18),(.6,0)]:
+                key(pin,'rotation_euler',t+dt,(-.29*h+.18*h*turn,.11+flick*turn,h*(turn*.48-.17)))
         for j in range(17):
             q=V((-1.084,h*.074,1.698+R(-.024,.023)))
             end=q+V((R(-.131,-.03),R(-.084,-.046),R(-.062,.037)))
@@ -266,7 +306,34 @@ def deer(loc,size,ang,stag=True):
             tine([(-.767,.131,2.074),(-.865,.18,2.154),(-.973,.208,2.398)],[.032,.019,.001])
             tine([(-.484,.247,2.424),(-.327,.25,2.586),(-.287,.284,2.786)],[.026,.017,.001])
     finish('Velvet • ears • muzzle',neck,origin=pivot)
-    for t,z in [(0,-.11),(8,.14),(9.7,.03),(10.53,.48),(11.15,.42),(12.44,-.15),(13.72,.13),(16,.44),(17,.46),(19,.12),(26,-.21),(32,-.11)]:
-        key(neck,'rotation_euler',t,(.05*z,z*(.41 if stag else -.29),z*(1 if stag else -.7)))
-deer((5.18,6.7,.066),.985,.315)
-deer((5.83,5.45,.067),.763,.45,False)
+    # The neck turns from the shoulder. Yaw and pitch of the muzzle are
+    # independent, so the head levels as the doe looks up from grazing.
+    if stag:
+        scan=[(0,-.06,-.05,.14),(8.75,-.18,-.04,.26),(9.72,-.19,-.03,.24),
+              (10.04,.013,.04,.619),(10.29,.034,.012,.573),(11.51,.022,.02,.53),
+              (11.97,-.042,.019,.412),(12.23,-.07,-.065,-.054),(12.75,-.063,-.027,-.12),
+              (15,-.11,.02,.22),(18,-.31,-.18,.06),(21,-.09,-.02,.4),
+              (22,.012,.018,.52),(24.88,-.013,-.03,.45),(25.26,-.085,-.05,.03),
+              (28,-.129,.02,.16),(29.6,-.049,-.03,.57),(32,-.066,-.031,.04)]
+    else:
+        scan=[(0,-.081,-.02,.16),(5,-.34,-.23,.12),(8.41,-1.941,-1.17,.14),
+              (9.2,-1.976,-1.16,.05),(9.56,-1.91,-1.13,.12),(9.83,-1.963,-1.18,.14),
+              (10.16,-1.914,-1.13,.144),(10.47,-1.794,-1.01,.126),(10.92,-.67,-.1,.059),
+              (11.39,-.066,-.096,.318),(11.61,-.14,-.169,.315),(12.24,-.133,-.1,.352),
+              (12.62,-.105,.007,.516),(13.24,-.074,-.014,.547),(15,-.115,-.09,.29),
+              (19.4,-1.932,-1.08,.09),(21,-1.951,-1.16,.103),(22.95,-1.913,-1.143,.15),
+              (24.6,-.62,-.213,.12),(25.25,-.026,.02,.37),(25.66,-.14,-.11,.481),
+              (28,-.22,-.098,.429),(29.67,-.17,-.044,-.08),(32,-.193,-.084,.22)]
+    # Sample the curved path of the atlas joint, not just its endpoints.
+    for t,lean,tilt,az in scan:
+        key(throat,'rotation_euler',t,(0,lean,.14*az))
+        key(neck,'rotation_euler',t,(.045*sin(2*t),tilt-lean,az*.86))
+    for i in range(17):
+        t=i*1.94+.2
+        for dt,v in [(-.13,0),(0,.86),(.13,.29),(.265,.73),(.46,0)]:
+            key(flag,'rotation_euler',t+dt,(v*(.58 if stag else -.92),-.84*v,.13*v))
+    for i in range(89):
+        t=.37*i
+        key(jaw,'rotation_euler',t,(0,.015*sin(i),.07*(sin(i*2.56) if not stag else 0)))
+deer((4.967,6.695,.066),.965,.245)
+deer((5.995,5.73,.067),.793,.272,False)
