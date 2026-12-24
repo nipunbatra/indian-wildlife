@@ -1,0 +1,144 @@
+"""Material and surface helpers shared by the three portrait rigs.
+Coordinates in the swatch tables are measured in pixels from top left.
+Blender stores the final UVs on the undeformed, bilateral meshes.
+"""
+sheet_dir=Path(__file__).resolve().parents[1]/'images'
+def atlas(filename):
+    return bpy.data.images.load(str(sheet_dir/filename),check_existing=True)
+
+def pigmented(label,sheet,rough=.63,gain=.82,relief=.001,metal=0,sat=1):
+    m=mat(label,'756756',metal,rough)
+    nodes=m.node_tree.nodes
+    link=m.node_tree.links.new
+    shader=nodes['Principled BSDF']
+    shader.inputs['Specular IOR Level'].default_value=.2
+    texture=nodes.new('ShaderNodeTexImage')
+    texture.image=atlas(sheet)
+    texture.extension='EXTEND'
+    texture.location=(-880,180)
+    adjust=nodes.new('ShaderNodeHueSaturation')
+    adjust.inputs['Value'].default_value=gain
+    adjust.inputs['Saturation'].default_value=sat
+    adjust.location=(-520,230)
+    link(texture.outputs['Color'],adjust.inputs['Color'])
+    link(adjust.outputs['Color'],shader.inputs['Base Color'])
+    if relief:
+        bump=nodes.new('ShaderNodeBump')
+        bump.location=(-390,-83)
+        bump.inputs['Distance'].default_value=relief
+        bump.inputs['Strength'].default_value=.36
+        link(texture.outputs[0],bump.inputs['Height'])
+        link(bump.outputs[0],shader.inputs['Normal'])
+    return m
+
+def vertex_array(obj):
+    xyz=np.empty((len(obj.data.vertices),3),np.float32)
+    obj.data.vertices.foreach_get('co',xyz.ravel())
+    return xyz
+
+def attach_uv(obj,pixels):
+    mesh=obj.data
+    order=np.empty(len(mesh.loops),np.int32)
+    mesh.loops.foreach_get('vertex_index',order)
+    uv=np.asarray(pixels,np.float32)[order]/1254.
+    uv[:,1]=1-uv[:,1]
+    mesh.uv_layers.new(name='Pigment').data.foreach_set('uv',uv.ravel())
+    mesh.update()
+    return obj
+
+def contour_skin(name,sections,origin,parent,m,filaments=0):
+    # x, lower and upper z, cheek breadth, pigment x and two y coordinates.
+    # Pole caps and bridge are fitted separately from the side of the skull.
+    table=smooth(sections,12)
+    rows=[];pixels=[]
+    for x,b,t,r,u,top,bot in table:
+        row=[]
+        for j in range(112):
+            a=2*pi*j/112
+            d=sin(a)
+            row.append(V((x,origin.y+max(.00004,r)*cos(a),.5*(b+t+(t-b)*d))))
+            pixels.append((u,top+(bot-top)*(.5-.5*d)))
+        rows.append(row)
+    rings(rows,m)
+    if filaments:
+        for k in range(filaments):
+            i=random.randrange(4,len(rows)-6)
+            j=random.randrange(112)
+            n=V((0,cos(2*pi*j/112),sin(2*pi*j/112)))
+            q=rows[i][j].lerp(rows[i][(j+1)%112],rand())
+            if n.y>.35:continue
+            backwards=-1 if origin.y<-.1 else 1
+            d=(backwards*X+V((0,R(-.22,.22),R(-.49,.19))))*R(.002,.0068)
+            side=X.cross(n)*R(.00021,.00072)
+            ribbon([q+n*.0003,q+d*.56+n*.0022,q+d+n*.0027],
+                   [side,side*.82,side*.04],m)
+            pixels.extend([pixels[i*112+j]]*6)
+    return attach_uv(finish(name,parent,origin=origin),pixels)
+
+def orbit(name,root,origin,centre,h,radii,curve,lid_mat,rim,blink_times,brow=0):
+    # The opening follows two arcs over a convex, wet cornea. Both lids
+    # travel along its surface, closing on a seam below the centre.
+    w,deep,tall=radii
+    def at(u,v,f):
+        return centre+V((w*u,h*(deep*f+curve*u),tall*v+brow*u))
+    for edge in [-1,1]:
+        line=[]
+        for u in np.linspace(-1,1,45):
+            a=sqrt(max(0,1-u*u))
+            line.append(at(u,a*edge,.11*a))
+        tube(line,[.00019+tall*.087*sin(pi*j/44) for j in range(45)],rim,6)
+        if edge==1:
+            for j in range(32):
+                q=pick(line[3:-3])
+                end=q+V((R(-.003,.004),h*R(.002,.009),R(.002,.01)))
+                tube([q,end],[.00048,.00004],rim,4)
+        finish(name+' • lash line',root,origin=origin)
+        rows=[];closed=[]
+        for k in range(12):
+            f=k/11
+            row=[]
+            for u in np.linspace(-1,1,43):
+                a=sqrt(max(0,1-u*u))
+                theta=f*(1.43 if edge>0 else 1.711)
+                row.append(at(u,edge*a*(1.067-.07*f),.07*a))
+                closed.append(at(u,edge*a*cos(theta),.093*a+a*sin(theta)))
+            rows.append(row)
+        rings(rows,lid_mat,False,False)
+        lid=finish(name+' • sliding lid',root,origin=origin)
+        delta=np.asarray(closed)-vertex_array(lid)
+        close=[]
+        for t in blink_times:
+            close.extend([(t-.087,0),(t-.037,.43),(t,1),(t+.042,.98),(t+.131,0)])
+        flex(lid,'Blink',lambda x,y,z:delta.T,close)
+    return at
+
+orbital=mat('Waterline • pigment','221c15',0,.38,grain=260)
+def globe(name,parent,origin,point,radii,h,curve,brow):
+    # The corneal cap has its own highlights and iris pigment. A small
+    # saccade moves the cap under the independent lids.
+    w,d,t=radii
+    sheet,u,v,r,s={
+        'Peafowl':('profiles.png',535,244,75,51),
+        'Chital':('profiles.png',823,735,70,46),
+        'Elephant':('hide.png',853,398,30,20)
+    }[name]
+    m=pigmented(name+' • iris',sheet,.188,1.15,0,.03)
+    m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.085
+    rows=[];pixels=[]
+    for f in np.linspace(.001,1.115,27):
+        row=[]
+        for j in range(64):
+            theta=2*pi*j/64
+            a,b=cos(theta)*f,sin(theta)*f
+            q=point+V((w*a,h*(curve*a+d*(.81-.78*f*f)),t*b+brow*a))
+            row.append(q)
+            pixels.append((u+r*a,v-s*b))
+        rows.append(row)
+    rings(rows,m,True,False)
+    eye=anchored(name+' • cornea',parent,point,origin)
+    attach_uv(eye,pixels)
+    for time,turn in [(0,0),(4.7,0),(4.81,.065),(6.39,.074),(6.5,-.035),(9.56,-.025),
+                      (9.64,.065),(10.39,.068),(10.52,-.031),(12.1,-.025),(12.25,0),
+                      (13.4,.008),(13.51,.096),(13.66,.013),(14.52,.011),(14.65,-.094),
+                      (14.81,0),(16,0),(24,.045),(24.25,-.013),(32,0)]:
+        key(eye,'location',time,point-origin+X*w*turn)

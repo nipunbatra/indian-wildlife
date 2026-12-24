@@ -213,6 +213,7 @@ def source(name):
     p=Path(__file__).resolve().with_name(name+'.py')
     exec(compile(p.read_text(),str(p),'exec'),globals())
 source('motion')
+source('pigment')
 source('peacock')
 source('herd')
 source('lake')

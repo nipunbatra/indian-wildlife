@@ -56,6 +56,15 @@ for i in range(74):
             tip=rows[1][int(v)].lerp(rows[1][int(v)+1],v%1)-Z*R(.004,.021)+n*.004
             ribbon([rows[3][2]+n*.002,rows[2][2].lerp(tip,.55)+n*.002,tip],[u*.00036,u*.00063,u*.00001],c)
 throat=finish('Breast • overlapping vanes and down')
+# Follow the down along the curved neck, keeping the UVs fixed as it bends.
+blue=pigmented('Neck • lapis down','profiles.png',.52,.91,.0016,.23)
+tx,ty,tz=vertex_array(throat).T
+def triangle(q):
+    return np.abs(np.mod(q,2)-1)
+attach_uv(throat,np.stack([12+186*triangle(7.1*tx+4.7*ty-2*tz),
+                           311+275*triangle(6*tz+1.6*tx)],axis=1))
+for i,m in enumerate(throat.data.materials):
+    if m in breast+flank:throat.data.materials[i]=blue
 for h in (-1,1):
     ball((h*.253,.006,1.157),(.132,.436,.319),barring[0],36,(.19,h*.08,h*.18))
     for i in range(19):
@@ -108,56 +117,54 @@ for direction,index,label in [(lean,3,'Look across'),(nod,4,'Lower head')]:
 flex(throat,'Breathing',lambda x,y,z:(.02*x*np.exp(-12*(z-1.26)**2),-.012*ease((-y-.37)/.19)*np.exp(-12*(z-1.26)**2),0),
      [(i*.42,sin(1.37*i+.3*sin(i))) for i in range(78)])
 def headpart(name):finish(name,head,origin=pivot)
-mask=mat('Mask • black','080f14',0,.7,0,160)
-white=mat('Facial skin','e8e3ce',0,.69,.054,210)
-iris=mat('Dark chestnut','512d16',.05,.28)
-slate=mat('Keratin','686154',0,.48,0,170)
-bill=mat('Bill tip','9e917c',0,.46,0,110)
-skull=[(-.029,-.55,2.38,.003,.002),(-.002,-.55,2.379,.062,.072),(.083,-.55,2.378,.107,.113),(.16,-.55,2.384,.115,.116),(.233,-.55,2.386,.099,.099),(.291,-.55,2.37,.068,.058),(.337,-.55,2.359,.029,.018),(.366,-.55,2.342,.001,.002)]
-ss=smooth(skull,22)
-def face_color(x,z):
-    k=(x-.185)/.102
-    if .002<x<.31 and abs(z-2.402+.017*k)<.014+.015*(1-k*k):return mask
-    if abs(k)<1.1 and 2.411+.026*(1-k*k)-.02*k<z<2.417+.043*(1-k*k)-.02*k:return white
-    if -.141<x-.174<.089 and 2.316+.042*((x-.136)/.12)**2<z<2.38-.016*((x-.144)/.078)**2+.026*(x-.17):return white
-    if .023<x<.294 and 2.34<z<2.426:return mask
-    if x>.248 and z<2.406:return mask
-    return pick(breast if z>2.345 else indigo)
-rows=[]
-for i,(x,y,z,r,d) in enumerate(ss):
-    rows.append([V((x,y+r*cos(a),z+d*sin(a))) for a in np.linspace(0,2*pi,144,endpoint=False)])
-rings(rows,lambda i,j:face_color(rows[min(i,len(ss)-1)][j].x,rows[min(i,len(ss)-1)][j].z))
-for i in range(10600):
-    j=random.randrange(3,len(ss)-29);a=R(0,2*pi)
-    x,y,z,r,d=ss[j]
-    n=V((0,cos(a),sin(a)))
-    q=V((x,y+r*cos(a),z+d*sin(a)))
-    c=face_color(x,q.z)
-    if c==white and rand()<.58:continue
-    t=V((0,-sin(a),cos(a)))*.00082
-    ribbon([q,q-X*.004+n*.0018,q-X*R(.005,.016)+n*R(.001,.004)],[t,t,t*.05],c)
-profile([(.257,-.55,2.361,.069,.035),(.318,-.55,2.358,.052,.034),(.379,-.55,2.343,.032,.024),(.429,-.55,2.321,.015,.013),(.444,-.55,2.296,.0005,.001)],lambda i,j:slate if i<12 else bill,32,6,'x')
-profile([(.236,-.55,2.322,.054,.024),(.303,-.55,2.319,.049,.017),(.399,-.55,2.314,.021,.011),(.435,-.55,2.306,.001,.001)],bill,32,6,'x')
-headpart('Face • crown and beak')
-lid=mat('Orbital rim','483936',0,.61,0,284)
-for h in [-1,1]:
-    def pt(x,y,z):return V((x,-.55+h*y,z))
-    tube([pt(.26,.063,2.329),pt(.317,.051,2.329),pt(.374,.034,2.323),pt(.432,.012,2.308)],[.0038,.0031,.002,.0002],mask,7,4)
-    ball(pt(.333,.047,2.363),(.018,.004,.005),mask,16,(0,.24,0))
-    for r,dep,c in [(.033,.107,mask),(.027,.115,iris),(.019,.122,ink)]:
-        ball(pt(.205,dep,2.40),(r,r*.45,r*.95),c,36)
-    ball(pt(.215,.131,2.411),(.0037,.0014,.0021),catch,12)
-    for upper in [-1,1]:
-        pts=[pt(.205+.031*cos(a),.116+.004*sin(a),2.4+upper*.026*sin(a)) for a in np.linspace(0,pi,26)]
-        tube(pts,[.0016+.0018*sin(i*pi/25) for i in range(26)],lid,6)
-    for k in range(23):
-        a=pi*k/22
-        q=pt(.204+.031*cos(a),.119,2.401+.029*sin(a))
-        tube([q,q+V((.004*cos(a),h*.006,.007*sin(a)))],[.00073,.0001],mask,4)
-headpart('Face • eye rims, nostrils and lashes')
-for h in [-1,1]:
-    ball((.205,-.55+h*.123,2.4),(.030,.0126,.026),lid,32)
-    blinks(anchored('Peafowl • blink',head,(.205,-.55+h*.123,2.4),pivot),[2.4,9.68,13.546,15.565,17.87,21.08,24.31,30.05])
+mask=mat('Lores','0a1c23',0,.78,grain=224)
+soft=mat('Lid • feather edge','453e30',0,.71,grain=296)
+plume=pigmented('Peafowl • contour plumage','profiles.png',.48,.68,.0022,.135,.946)
+bill=pigmented('Culmen • keratin','profiles.png',.53,.74,.00086,0,.84)
+# Tapered skull with a deeper cheek and a flatter crown.
+cheek=V((pivot.x,-.55,pivot.z))
+cranium=[(-.04,2.362,2.37,.002,118,322,352),
+         (-.014,2.301,2.445,.062,126,142,489),
+         (.046,2.261,2.484,.094,161,95,573),
+         (.097,2.266,2.496,.11,304,38,581),
+         (.135,2.271,2.496,.114,427,13,570),
+         (.172,2.283,2.493,.113,532,15,536),
+         (.217,2.314,2.478,.097,653,31,491),
+         (.258,2.338,2.44,.072,767,132,434),
+         (.285,2.345,2.413,.056,821,200,406),
+         (.312,2.366,2.382,.004,834,303,351)]
+def bird_skin(name,table,m,num=0):
+    o=contour_skin(name,table,cheek,head,m,num)
+    o.location=-pivot
+    return o
+bird_skin('Face • folded blue and bare cheek',cranium,plume,17050)
+bird_skin('Culmen • nostrils and hook',[
+    (.24,2.35,2.386,.058,784,280,368),(.281,2.353,2.405,.053,854,223,355),
+    (.321,2.356,2.391,.054,945,254,352),(.367,2.351,2.376,.037,1051,303,369),
+    (.401,2.339,2.361,.024,1131,338,393),(.425,2.322,2.341,.013,1190,399,439),
+    (.444,2.307,2.309,.0008,1231,479,484)],bill)
+jaw=bird_skin('Bill • mandible',[
+    (.244,2.328,2.352,.053,807,375,411),(.297,2.331,2.355,.051,891,365,415),
+    (.35,2.332,2.355,.039,1030,367,415),(.404,2.325,2.342,.019,1135,399,438),
+    (.432,2.32,2.321,.001,1180,441,443)],bill)
+hinge=V((.24,-.55,2.343))
+jaw.data.transform(Matrix.Translation(-hinge));jaw.location=hinge-pivot
+for t,d in [(0,0),(13,.007),(13.61,0),(14.12,.031),(14.44,.008),(15.2,0),
+            (16.19,.024),(17,0),(22,.014),(29,0),(32,.005)]:
+    key(jaw,'rotation_euler',t,(0,d,0))
+for h in (-1,1):
+    c=V((.171,-.55+h*.112,2.401))
+    r=(.0264,.0097,.0207)
+    globe('Peafowl',head,pivot,c,r,h,-.0043,-.0021)
+    orbit('Peafowl',head,pivot,c,h,r,-.0043,soft,orbital,
+          [2.4,9.68,13.546,15.565,17.87,21.08,24.31,30.05],-.0021)
+    q=V((.319,-.55+h*.047,2.374))
+    ball(q,(.013,.0021,.0036),mask,24,(0,.26,0))
+    tube([(.266,-.55+h*.058,2.352),(.305,-.55+h*.054,2.358),
+          (.365,-.55+h*.035,2.355),(.424,-.55+h*.012,2.325)],
+         [.002,.0017,.00135,.0004],orbital,8,5)
+    headpart('Bill • gape and nares')
+
 for i in range(25):
     a=-1.052+.936*i/24
     v=V((sin(a),R(-.24,.24),cos(a)))
