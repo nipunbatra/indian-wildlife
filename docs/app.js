@@ -314,7 +314,8 @@ const cut=$('#cut');
 const chapters={
   6:[[0,'Lotus'],[5,'Elephants'],[11,'Chital'],[16,'Peacock'],[22,'Full lake']],
   12:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25,'Full fan']],
-  18:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']]
+  18:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']],
+  24:[[0,'First blink'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']]
 };
 let score='first-light', cue=null;
 function playFilm(){
@@ -344,8 +345,8 @@ function seek(t){
 function loadCut(version,time,resume){
   cut.value=version;
   const prefix=media[version];
-  $('[data-score="first-light"]').textContent=version===18?'Field mix':'Ripples';
-  $('[data-score="dawn"]').textContent=version===18?'Pond only':'Still water';
+  $('[data-score="first-light"]').textContent=version>=18?'Field mix':'Ripples';
+  $('[data-score="dawn"]').textContent=version>=18?'Pond only':'Still water';
   const source=prefix+score+'.mp4';
   $('.notice').textContent='';
   $('.chapters').replaceChildren();
@@ -366,7 +367,7 @@ function loadCut(version,time,resume){
   if(resume)playFilm();
   else video.pause();
 }
-function openFilm(version=18,time=0,autoplay=true){
+function openFilm(version=latest,time=0,autoplay=true){
   stopPair();fanStop();
   if(!film.open)film.showModal();
   loadCut(version,time,autoplay);
@@ -384,7 +385,7 @@ video.ontimeupdate=highlightShot;
 video.onplaying=()=>$('.notice').textContent='';
 video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.';
 $('#watch').onclick=()=>openFilm();
-$('#in-film').onclick=()=>openFilm(18,16);
+$('#in-film').onclick=()=>openFilm(latest,16);
 cut.onchange=()=>switchCut(+cut.value);
 film.onclose=()=>{video.pause();cue=null;setRoute('')};
 all('[data-score]').forEach(b=>b.onclick=()=>{
@@ -408,14 +409,14 @@ function updateLink(){
   setRoute(compare?'compare='+left.value+'-'+right.value+(detail==='wide'?'':','+detail):'view='+shot+(+angle.value?','+angle.value:''));
 }
 function followLink(){
-  const pairLink=location.hash.match(/^#movement=(blink|elephants|chital|peacock|feathers)(,12-18)?$/);
+  const pairLink=location.hash.match(/^#movement=(blink|elephants|chital|peacock|feathers)(,12-18)?(?:,([1-9][0-9]{0,2}))?$/);
   if(pairLink){
     $('#pairset').value=pairLink[2]?'18':'24';
-    setPair(pairLink[1]);
+    setPair(pairLink[1],Number(pairLink[3]||1)-1);
     $('#movement').scrollIntoView();
     return;
   }
-  const f=location.hash.match(/^#film(?:=(6|12|18)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
+  const f=location.hash.match(/^#film(?:=(6|12|18|24)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
   const c=location.hash.match(/^#compare(?:=([1-9]|1[0-9]|2[0-4])-([1-9]|1[0-9]|2[0-4])(?:,((?:peacock|elephants|chital)(?:-face)?|feathers))?)?$/);
   const v=location.hash.match(/^#view=([a-z]+)(?:,(-?[0-9]))?$/);
   if(c){
@@ -426,7 +427,7 @@ function followLink(){
   }else if(v&&frames.some(([name])=>name===v[1])){
     shot=v[1];openView('view');angle.value=v[2]||0;show();
   }else if(f){
-    openFilm(+(f[1]||18),+(f[2]||0),false);
+    openFilm(+(f[1]||latest),+(f[2]||0),false);
   }
 }
 viewer.onclose=()=>{
@@ -571,7 +572,15 @@ const clips={
   feathers:[72,'Look at the copper rims. The quills twist at slightly different rates as the shiver crosses the train.']
 };
 const pairset=$('#pairset');
-const pairRoute=()=>setRoute('movement='+subject+(pairset.value==='18'?',12-18':''));
+const stillFrame=$('#still-frame');
+function pairRoute(frame=0){
+  setRoute('movement='+subject+(pairset.value==='18'?',12-18':'')+(frame?','+(frame+1):''));
+}
+function pausedFrame(){
+  const n=+sequence.value;
+  stillFrame.hidden=!duet.paused||!n;
+  stillFrame.textContent=sequence.title;
+}
 const narrow=matchMedia('(max-width:660px)');
 let subject='elephants',tick,seekWhenReady=0;
 function pairTime(frame){
@@ -582,12 +591,14 @@ function pairTime(frame){
   const seconds=Math.floor(n/24);
   $('#elapsed').textContent='00:'+fmt(seconds);
   sequence.setAttribute('aria-valuetext',sequence.title);
+  if(duet.paused)pausedFrame();
 }
 function stopPair(){
   duet.pause();
   cancelAnimationFrame(tick);
   both.innerHTML=icon('play');
   both.setAttribute('aria-label','Play both versions');
+  pausedFrame();
 }
 function trackPair(){
   if(duet.paused)return;
@@ -604,6 +615,7 @@ function setPair(name,at=0){
   $('.tag-old').textContent=last-6;
   $('.tag-new').textContent=last;
   const [frames,caption]=(last===18?archiveClips:clips)[subject];
+  at=clamp(at,0,frames-1);
   pressed('[data-behaviour]',b=>b.dataset.behaviour===subject);
   $('#cue').textContent=caption;
   $('.duetstatus').textContent='';
@@ -635,6 +647,8 @@ speed.onclick=()=>{
   speed.setAttribute('aria-label','Playback speed, '+rate+'×');
 };
 duet.onplay=()=>{
+  stillFrame.hidden=true;
+  pairRoute();
   both.setAttribute('aria-label','Pause both versions');
   both.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg>';
   cancelAnimationFrame(tick);
@@ -644,8 +658,14 @@ duet.onloadedmetadata=()=>{
   if(seekWhenReady)duet.currentTime=seekWhenReady;
   seekWhenReady=0;
 };
-duet.onended=()=>{stopPair();pairTime(+sequence.max)};
-both.onclick=duet.onclick=()=>duet.paused?playPair():stopPair();
+duet.onended=()=>{stopPair();pairTime(+sequence.max);pairRoute(+sequence.max)};
+both.onclick=duet.onclick=()=>{
+  if(duet.paused)return playPair();
+  stopPair();
+  pairTime(Math.floor(duet.currentTime*24));
+  pairRoute(+sequence.value);
+};
+sequence.onchange=()=>pairRoute(+sequence.value);
 sequence.oninput=()=>{
   stopPair();
   const n=+sequence.value;
@@ -657,7 +677,7 @@ sequence.oninput=()=>{
     duet.preload='auto';
   }
 };
-$('#restart').onclick=()=>{sequence.value=0;sequence.oninput()};
+$('#restart').onclick=()=>{sequence.value=0;sequence.oninput();pairRoute()};
 $('#playpair').onclick=()=>{
   viewer.close();
   pairset.value=Math.max(+left.value,+right.value);

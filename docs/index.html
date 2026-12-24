@@ -7,8 +7,8 @@
 <title>First Light — Wild India</title>
 <meta name="description" content="An Indian peacock opens its train at a lotus pond with elephants and chital. Watch the 32-second Blender film, move the feathers and compare twenty-four studies.">
 <meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/iv/social.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=7">
-<script src="app.js?v=7" defer></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=8">
+<script src="app.js?v=8" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -26,7 +26,7 @@
 <nav><button data-mode="view">Explore<span> scene</span></button><button data-mode="compare">Compare</button><a href="#changelog">Changelog</a><a href="#movement">Motion</a></nav></header>
 <div class="title"><div><div class="eyebrow"><i></i> Blender wildlife film &nbsp; / &nbsp; Edition IV</div>
 <h1>First <em>Light</em></h1></div>
-<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Film 18 <small>00:32</small></span></button>
+<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Play film <small>00:32</small></span></button>
 <a class="trainlink" href="#display"><img src="mark.svg" width="21" height="24" alt="">Open the fan</a></div>
 </div>
 </section>
@@ -44,7 +44,7 @@
 <select id="pairset" aria-label="Motion comparison versions">
 <option value="24">18 and 24</option><option value="18">12 and 18</option>
 </select></div>
-<div class="sectiontitle"><h2>In <em>motion</em></h2><p>Two versions, the same camera and timing. Slow down to a quarter speed or drag the timeline to inspect a single frame.</p></div>
+<div class="sectiontitle"><h2>In <em>motion</em></h2><p>Two versions, the same camera and timing. Slow down to quarter speed or drag the timeline. Pause to share the exact frame using the page address.</p></div>
 <div class="subjects" role="group" aria-label="Movement to compare">
 <button data-behaviour="blink">Blink</button>
 <button data-behaviour="elephants" aria-pressed="true">Elephants</button>
@@ -55,6 +55,7 @@
 <div class="paired">
 <video id="duet" playsinline muted preload="none" aria-label="Elephant movement in versions 18 and 24" aria-describedby="cue"></video>
 <span class="tag-old">18</span><span class="tag-new">24</span>
+<span id="still-frame" aria-hidden="true" hidden></span>
 <span class="duetstatus" role="status"></span>
 </div>
 <div class="transport">
@@ -101,9 +102,10 @@
 <p>Open the scene in Blender to change the light, adjust the camera paths or listen to the pond on its own. The vector print is a separate drawing of the same gathering at night.</p>
 <div class="files">
 <a href="media/iv/first-light-8k.jpg" download>Full spread <small>8K JPG</small></a>
-<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v3.0/First-Light-III-4K.mp4">At the waterline <small>4K MP4</small></a>
-<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v3.0/First-Light-III.blend">Edition III scene <small>BLEND</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v4.0/First-Light-IV-4K.mp4">A closer look <small>4K MP4</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v4.0/First-Light-IV.blend">Edition IV scene <small>BLEND</small></a>
 <a href="media/blue-hour.svg" download>The Blue Hour <small>SVG</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/tag/v3.0" class="prior">At the waterline <small>Version 18</small></a>
 <a href="https://github.com/nipunbatra/indian-wildlife/releases/tag/v2.0" class="prior">The opening <small>Version 12</small></a>
 <a href="https://github.com/nipunbatra/indian-wildlife/releases/tag/v1.0" class="prior">Original edition <small>Version 06</small></a>
 </div></div>
@@ -115,12 +117,13 @@
 <div class="player">
 <div class="bar"><h3>First <em>Light</em></h3>
 <select id="cut" aria-label="Film version">
+<option value="24">24 · A closer look</option>
 <option value="18">18 · Waterline</option>
 <option value="12">12 · The opening</option>
 <option value="6">06 · Original</option>
 </select>
 <button class="close" aria-label="Close film"><svg><use href="#cross"/></svg></button></div>
-<video controls playsinline preload="none" poster="media/iii/cover.webp" src="media/iii/first-light.mp4" aria-label="First Light, a Blender wildlife film"></video>
+<video controls playsinline preload="none" poster="media/iv/cover.webp" src="media/iv/first-light.mp4" aria-label="First Light, a Blender wildlife film"></video>
 <div class="scores"><span class="eyebrow">Sound</span><button data-score="first-light" aria-pressed="true">Field mix</button><button data-score="dawn" aria-pressed="false">Pond only</button>
 <button id="quiet" aria-pressed="false">Mute</button></div>
 <div class="chapters" aria-label="Jump to shot"></div>

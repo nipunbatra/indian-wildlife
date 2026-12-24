@@ -2,6 +2,16 @@
 
 [Compare the lake in versions 18 and 24](https://nipunbatra.github.io/indian-wildlife/#compare=18-24) · [Open the portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Play the matched motion studies](https://nipunbatra.github.io/indian-wildlife/#movement)
 
+## Release 4.0 · A closer look
+
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film=24) · [4K film, 8K still and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v4.0)
+
+- The film opens with a [close-up of an elephant](https://nipunbatra.github.io/indian-wildlife/#film=24). Follow the [calf’s step](https://nipunbatra.github.io/indian-wildlife/#film=24,4), the [doe looking up](https://nipunbatra.github.io/indian-wildlife/#film=24,9) and the [peacock’s turn](https://nipunbatra.github.io/indian-wildlife/#film=24,13).
+- Watch the [train rise and open](https://nipunbatra.github.io/indian-wildlife/#film=24,16) in a continuous shot. A [macro view](https://nipunbatra.github.io/indian-wildlife/#film=24,25.5) catches the quills twisting before the camera returns to the [pond](https://nipunbatra.github.io/indian-wildlife/#film=24,28.5).
+- Rendered all 768 frames at 3840 × 2160 and 24 fps. The player streams 1080p and keeps the playhead in place when you switch between 06, 12, 18 and 24.
+- Kept the **Field mix** and **Pond only** tracks from edition III. Packed the original Sound tracks and three ImageGen texture sheets in the Blender file.
+- Pause the motion comparison to link to an individual frame, such as [the blink at frame 31](https://nipunbatra.github.io/indian-wildlife/#movement=blink,31).
+
 ## Studies 19–24 · A closer look
 
 | Study | What changed | Compare |
