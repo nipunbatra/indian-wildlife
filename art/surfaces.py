@@ -29,6 +29,25 @@ def weathered(m):
     connect(nt.nodes.get('Bump').outputs[0],b.inputs['Normal'])
     connect(b.outputs[0],p.inputs['Normal'])
     p.inputs['Sheen Weight'].default_value=.039
+    # Large patches of dry mud interrupt the fine cellular pattern.
+    tint=node('ShaderNodeMixRGB',(-160,355))
+    tint.blend_type='MULTIPLY'
+    tint.inputs[0].default_value=.68
+    ramp=node('ShaderNodeValToRGB',(-610,538))
+    ramp.color_ramp.elements[0].position=.31
+    ramp.color_ramp.elements[0].color=(.21,.235,.261,1)
+    ramp.color_ramp.elements[1].position=.69
+    ramp.color_ramp.elements[1].color=(1.71,1.39,1.12,1)
+    spot=node('ShaderNodeTexNoise',(-990,482))
+    spot.inputs['Scale'].default_value=3.5
+    spot.inputs['Detail'].default_value=6.5
+    spot.inputs['Roughness'].default_value=.648
+    connect(pos,spot.inputs[0])
+    connect(spot.outputs[0],ramp.inputs[0])
+    connect(p.inputs[0].links[0].from_socket,tint.inputs[1])
+    connect(ramp.outputs[0],tint.inputs[2])
+    connect(tint.outputs[0],p.inputs[0])
+
 
 def deer_coat(obj):
     # Cream markings are pigment on the remeshed surface, so they wrap around

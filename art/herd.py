@@ -11,8 +11,9 @@ def sculpt(name,parent,res):
 source('surfaces')
 random.seed(374)
 group('04   /   Elephants • western shallows')
-hide=mat('Warm slate','615b52',0,.685,0,56)
-earmat=mat('Folded ears','6b5a50',0,.7,0,49)
+hide=mat('Warm slate','54514e',0,.72,0,78)
+bead=mat('Water on trunk','c6cfcd',.22,.13,.11,0,0,.43)
+earmat=mat('Folded ears','59504a',0,.7,0,49)
 fold=mat('Wrinkles','473638',0,.74)
 nail=mat('Toenails','aa8261',.08,.46)
 weathered(hide);weathered(earmat)
@@ -21,7 +22,7 @@ def elephant(loc,size,ang,baby=False):
     root=rig('Calf' if baby else 'Mother',loc)
     root.scale=(size,)*3
     root.rotation_euler.z=ang
-    profile([(-1.27,0,1.47,.01,.04),(-1.18,0,1.54,.36,.51),(-.88,0,1.52,.56,.72),(-.45,0,1.55,.624,.754),(.1,0,1.55,.647,.779),(.5,0,1.57,.58,.672),(.8,0,1.61,.416,.57),(.94,0,1.62,.15,.23)],hide,32,5,'x')
+    profile([(-1.32,0,1.39,.01,.04),(-1.23,0,1.5,.39,.53),(-.9,0,1.55,.55,.71),(-.45,0,1.55,.644,.802),(.1,0,1.54,.649,.745),(.5,0,1.58,.58,.644),(.8,0,1.6,.466,.57),(.94,0,1.62,.15,.23)],hide,32,5,'x')
     for h in (-1,1):
         for end in (-1,1):
             x=.81*end-.07
@@ -33,10 +34,10 @@ def elephant(loc,size,ang,baby=False):
     ball((.995,0,1.865),(.543,.462,.513),hide,32)
     ball((1.27,0,1.865),(.367,.379,.438),hide,32)
     for h in [-1,1]:
-        ball((1.099,.138*h,2.204),(.284,.207,.236),hide,24)
+        ball((1.099,.138*h,2.204),(.287,.195,.258),hide,24)
         ball((1.4,.289*h,1.974),(.147,.103,.066),hide,20)
         ball((1.385,.203*h,1.65),(.235,.16,.191),hide,24)
-    skin=sculpt('Hide • calf' if baby else 'Hide • cow',root,.014)
+    skin=sculpt('Hide • calf' if baby else 'Hide • cow',root,.0115)
     # Creases along the limbs, shoulder, throat and haunch
     norms=[v.normal.copy() for v in skin.data.vertices]
     for v,norm in zip(skin.data.vertices,norms):
@@ -49,6 +50,23 @@ def elephant(loc,size,ang,baby=False):
             depth=.006*(.5+.5*a)**4*(.27+.66*abs(x))+.0016*b
         v.co+=norm*(-depth*(.51 if baby else 1))
     skin.data.update()
+    # Ribcage motion diminishes before it reaches either foot.
+    def inhale(x,y,z):
+        chest=np.exp(-3.7*(x+.21)**2-2.6*(z-1.42)**2)
+        return .008*chest,.052*chest*y,.027*chest*(z-1.9)
+    flex(skin,'Ribcage',inhale,[(i*.55,math.sin(i*(1.32 if baby else .86)+size)) for i in range(60)])
+    def load(x,y,z):
+        a=ease((z-.14)/.97)*ease((.93-x)/.78)
+        return -.038*a,.045*a,-.023*a
+    flex(skin,'Shift weight',load,[(0,0),(4,-.41),(5,.62),(7.5,-.74),(9.35,.6),(16,0),(21,-.48),(26,.7),(32,.15)])
+    # Sparse tapered bristles across the calf’s head, back and shoulders.
+    rng=np.random.default_rng(401)
+    for i in rng.choice(len(skin.data.vertices),size=10400 if baby else 5900,replace=False):
+        v=skin.data.vertices[i];n=v.normal;pt0=v.co
+        if pt0.z<1.61 or n.z<.26:continue
+        d=(n*.63-X*.93)*R(.012,.047 if baby else .034)
+        ribbon([pt0-n*.002,pt0+d*.61+n*.006,pt0+d],[Y*.0011,Y*.0009,Y*.00007],pick([fold,hide,black]))
+    finish('Sparse dorsal bristles',root)
     for h in [-1,1]:
         ball((1.433,h*.38,1.895),(.055,.026,.034),fold,18)
         ball((1.447,h*.4,1.901),(.027,.015,.021),ink,16)
@@ -59,9 +77,13 @@ def elephant(loc,size,ang,baby=False):
                 ball((x+.192*cos(a),h*.32+.176*sin(a),.054),(.025,.044,.048),nail,12,(0,0,a))
         for k in range(4):
             tube([(1.356,h*.39,1.925-.012*k),(1.406,h*.397,1.942-.015*k),(1.46,h*.395,1.944-.017*k),(1.49,h*.361,1.925-.014*k)],[.0003,.0032,.0025,.0001],hide if k==0 else fold,6,4)
+        finish('Feet and brow',root)
+        ball((1.447,h*.404,1.901),(.031,.016,.023),hide,18)
+        blinks(anchored('Elephant • blink',root,(1.447,h*.404,1.901)),
+               [3.26,4.78,7.85,14.67,18.6,23.68,29.82] if baby else [1.23,5.51,8.41,15.33,21.55,28.08])
         # lobed, furled ear
         rows=[]
-        pts=[(1.255,.314,2.197),(1.07,.447,2.324),(.78,.602,2.285),(.592,.692,2.136),(.608,.719,1.991),(.634,.731,1.95),(.608,.723,1.904),(.684,.705,1.802),(.731,.726,1.637),(.837,.684,1.438),(.938,.574,1.414),(1.078,.548,1.675),(1.205,.486,1.83),(1.254,.426,2.022)]
+        pts=[(1.255,.314,2.197),(1.07,.447,2.324),(.78,.602,2.285),(.545,.676,2.125),(.584,.716,1.992),(.634,.731,1.95),(.608,.723,1.904),(.684,.705,1.802),(.744,.69,1.614),(.837,.684,1.438),(.952,.55,1.411),(1.078,.548,1.675),(1.205,.486,1.83),(1.254,.426,2.022)]
         outline=smooth(pts[-1:]+pts+pts[:2],5)[5:-6]
         for i in range(13):
             f=1-i/12.01
@@ -77,19 +99,36 @@ def elephant(loc,size,ang,baby=False):
             q=pick(rows[random.randrange(4)])+V((R(-.012,.012),h*.005,R(-.02,.02)))
             r=R(.001,.0055)
             ball(q,(r,r*.45,r*R(.73,1.21)),pick(mottle),6)
-        for k in range(21):
-            q=V((-1.457,-.201,.52))
-            tube([q,q+V((R(-.067,.01),R(-.02,.02),-.134)),q+V((R(-.14,-.056),R(-.077,.047),R(-.28,-.14)))],[.003,.002,.0001],black,4,2)
         for i in range(8):
             line=[rows[k][8+i*5]-Y*h*.002 for k in range(1,10)]
             tube(line,[.001,.003,.004,.004,.004,.003,.002,.001,.0001],fold,4)
+        pinna=finish('Ear • folding rim',root)
+        pulses=[1.61,4.83,5.54,8.55,13.65,16.36,20.31,24.6,28.14,31.23] if baby else [2.22,5.95,7.18,12.1,15.66,18.74,22.46,27.04,27.81,30.33]
+        curve=[(0,0)]
+        for i,t in enumerate(pulses):
+            strength=.59+.36*cos(i*4.81+h)
+            curve.extend((t+.05*h+dt,val*strength) for dt,val in [(-.27,.01),(-.073,.84),(.023,1),(.273,-.12),(.39,0)])
+        def wave(x,y,z):
+            w=ease((1.238-x)/.75)
+            return .252*w,.383*w*h,.06*w*(z-1.36)
+        flex(pinna,'Flare',wave,curve)
+        flex(pinna,'Trailing lobe',lambda x,y,z:(.129*ease((1.977-z)/.61),.098*h*ease((1.915-z)/.52),.075*ease((1.944-z)/.43)),
+             [(t+.097,v) for t,v in curve])
+    for k in range(36):
+        q=V((-1.478,-.214,.476))
+        tube([q,q+V((R(-.067,.01),R(-.02,.02),-.134)),q+V((R(-.14,.052),R(-.077,.047),R(-.28,-.14)))],[.004,.002,.0001],black,4,2)
     tube([(-1.15,0,1.823),(-1.326,-.025,1.287),(-1.374,-.108,.783),(-1.49,-.22,.486)],[.04,.024,.021,.011],hide,9,6)
     tube([(-1.42,-.177,.656),(-1.49,-.22,.486),(-1.53,-.232,.316)],[.008,.045,.005],black,9,5)
-    finish('Eyes • ears • feet',root)
+    tail=anchored('Tail • swish',root,(-1.15,0,1.823))
+    for i in range(54):
+        key(tail,'rotation_euler',i*.618,(.22*sin(i*1.46+size*8),.051+.081*sin(i*1.28),0))
     pt=V((1.46,0,1.71))
     trunk=rig('Trunk',pt,root)
-    path=[(1.344,0,1.96,.235),(1.525,0,1.78,.205),(1.644,-.018,1.485,.156),(1.691,-.054,1.14,.131),(1.745,-.105,.777,.109),(1.793,-.105,.447,.088),(1.901,-.15,.159,.074),(2.02,-.17,.079,.066),(2.115,-.212,.093,.061)]
-    if baby:path=path[:4]+[(1.683,-.13,.816,.115),(1.58,-.19,.522,.105),(1.415,-.201,.455,.084),(1.35,-.236,.561,.072)]
+    path=[(1.344,0,1.96,.241),(1.525,0,1.78,.202),(1.634,-.019,1.485,.149),
+          (1.674,-.054,1.14,.127),(1.699,-.085,.777,.105),(1.744,-.098,.447,.091),
+          (1.805,-.15,.189,.077),(1.847,-.162,.041,.068),(1.849,-.168,-.022,.056)]
+    if baby:path=path[:4]+[(1.71,-.126,.784,.106),(1.697,-.169,.511,.091),
+                           (1.641,-.201,.242,.077),(1.643,-.22,.063,.064),(1.664,-.228,-.035,.062)]
     p=smooth(path,15)
     tube([q.xyz for q in p],[q.w*(1+.022*sin(i*2.9)) for i,q in enumerate(p)],hide,28)
     for i,t in enumerate(p[14:-2:2]):
@@ -101,20 +140,62 @@ def elephant(loc,size,ang,baby=False):
         pos=q.xyz+V((cos(a),sin(a),0))*(q.w-.001)
         ball(pos,R(.0014,.006),pick(mottle),6)
     organ=finish('Trunk • ridges',trunk,origin=pt)
-    organ.shape_key_add(name='Rest')
-    target=organ.shape_key_add(name='Curl tip')
-    for v in target.data:
-        x,y,z=v.co
-        t=max(0,1.14-z)
-        v.co.x+=t*t*(.48 if baby else .20)
-        v.co.z+=t**2*(x-1.52)*.65
-        v.co.y-=t*t*.12
-    for t,f in [(0,.3),(4,.05),(5.8,.72),(7.43,.05),(9,.91),(14,.53),(20,.06),(26,.83),(32,.21)]:
-        key(target,'value',t,1-f if baby else f)
-    for t,val in [(0,-.06),(6,.05),(10,.02),(13,-.09),(16,.015),(21,.08),(32,-.06)]:
-        key(trunk,'rotation_euler',t,(.018,val*(-.98 if baby else .52),val*.44))
-elephant((-5.84,7.12,0),.794,-.42)
-elephant((-4.93,6.23,.014),.438,-.30,True)
+    # The elephant hangs the trunk into the water, then rolls it upwards
+    # progressively from the tip. Rotate the segments of a centreline rather
+    # than pushing out the tip, so the arc keeps its length at the key poses.
+    pts=np.array([tuple(q.xyz) for q in p],np.float32)
+    mesh=organ.data
+    co=np.empty((len(mesh.vertices),3),np.float32)
+    mesh.vertices.foreach_get('co',co.ravel())
+    near=np.concatenate([np.argmin(np.sum((chunk[:,None]-pts)**2,axis=2),axis=1)
+                         for chunk in np.array_split(co,60)])
+    def roll(x,y,z,f):
+        dist=np.linspace(0,1,len(p))
+        angle=(2.88 if baby else 2.94)*f*ease((dist-.36)/.72)
+        a=angle[1:];c=np.cos(a);si=np.sin(a)
+        dx,dy,dz=np.diff(pts,axis=0).T
+        travel=np.stack([c*dx-si*dz,dy,si*dx+c*dz],axis=-1)
+        bends=np.vstack([pts[0],pts[0]+travel.cumsum(axis=0)])
+        c,si=np.cos(angle[near]),np.sin(angle[near])
+        dx,dy,dz=(co-pts[near]).T
+        bx,by,bz=bends[near].T
+        return bx+dx*c-dz*si-x,by+dy-y-.135*dist[near]**2*f,bz+dx*si+dz*c-z
+    cycle=([(0,.72),(3.94,.71),(4.85,.86),(5.49,.46),(6.28,0),(7.14,0),(7.65,.18),(8.56,.78),(9.27,.69),
+            (11,.36),(13,0),(15,.66),(19,.61),(21.37,.12),(22,0),(24.23,.84),(28.6,.47),(31.78,.93),(32,.9)]
+           if baby else
+           [(0,.27),(3.65,.19),(4.42,0),(5.41,0),(5.89,.16),(6.53,.61),(7.56,.96),(8.21,.82),(9.44,.04),
+            (13,.1),(16.22,.85),(17.8,.93),(20.65,0),(22.85,.05),(25.48,.8),(26.1,.9),(28.87,0),(32,.14)])
+    expanded=[]
+    for (t0,v0),(t1,v1) in zip(cycle,cycle[1:]):
+        for u in np.arange(0,1,1/max(1,round((t1-t0)*7))):
+            expanded.append((t0+(t1-t0)*u,v0+(v1-v0)*u*u*(3-2*u)))
+    expanded.append(cycle[-1])
+    tipindex=int(np.argmin(np.sum((co-pts[-1])**2,axis=1)))
+    for index,f in enumerate([.3333,.6667,1.]):
+        flex(organ,'Roll %d'%(index+1),lambda x,y,z:roll(x,y,z,f),
+             [(t,max(0,1-abs(3*v-(index+1)))) for t,v in expanded])
+    for t,val in cycle:
+        key(trunk,'rotation_euler',t,(-.049*val,.072*val,(-.19 if baby else .24)*val))
+    # Little water beads detach as the trunk clears the surface.
+    for i in range(12):
+        start=(7.56 if baby else 5.79)+i*.041
+        S.frame_set(round(start*24)+1)
+        point=V(p[-1].xyz)
+        for k,v in enumerate(organ.data.shape_keys.key_blocks[1:]):
+            point+=V(tuple(arr[tipindex] for arr in roll(*co.T,(k+1)/3)))*v.value
+        point=organ.matrix_world@point
+        point.z-=size*.038
+        if point.z<.02:continue
+        point+=V((R(-.02,.02),R(-.02,.02),0))
+        ball((0,0,0),R(.002,.006),bead,9)
+        drop=finish('Bead • gravity')
+        dt=sqrt(2*point.z/9.81)
+        for u in (0,.5,1):
+            key(drop,'location',start+dt*u,point+V((.04*u,-.012*u,-point.z*u*u)))
+        for t,k in [(start-.048,0),(start,1),(start+dt,.9),(start+dt+.045,0)]:
+            key(drop,'scale',t,(k,k,1.88*k))
+elephant((-5.62,7.12,0),.794,-.42)
+elephant((-5.39,6.03,.014),.421,-.34,True)
 group('05   /   Chital • eastern bank')
 coat=mat('Chestnut','915133',0,.63,0,189)
 pelage=mat('Pigmented coat','915133',0,.65,0,211)
