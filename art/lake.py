@@ -19,8 +19,8 @@ for z in np.linspace(-6,19,64):
         row.append((x,47,z))
         rr=math.hypot(x-sunxy[0],z-sunxy[1])
         t=min(1,max(0,(z-.3)/12))
-        color=np.array([1.54,.673,.18])*(1-t)+np.array([.059,.22,.34])*t
-        color+=np.array([1,.61,.22])*6.8*exp(-rr*.53)
+        color=np.array([1.42,.693,.249])*(1-t)+np.array([.059,.22,.34])*t
+        color+=np.array([1,.61,.22])*5.3*exp(-rr*.44)
         cols.append((*color,1))
     rows.append(row)
 rings(rows,sky,False,False)
@@ -31,33 +31,17 @@ att.data.foreach_set('color',np.array(cols,dtype=np.float32).ravel())
 node=sky.node_tree.nodes.new('ShaderNodeVertexColor');node.layer_name='Dawn';node.location=(-200,200)
 sky.node_tree.links.new(node.outputs[0],sky.node_tree.nodes.get('Emission').inputs[0])
 sunmat=glow('Solar disc','fff1af',28)
-ball((-11.61,46,3.38),(.874,.03,.874),sunmat,96)
+ball((-11.61,46,3.38),(.697,.03,.697),sunmat,96)
 finish('Sun').visible_shadow=False
 source('woodland')
-random.seed(94)
-# Distant egrets
-birdmat=glow('Distant wings','573b2d',.8)
-flock=rig('Passing egrets',(0,0,0))
-for i in range(9):
-    o=V((R(5.45,9.83),14,R(2.86,4.08)))
-    for h in [-1,1]:
-        d=R(.104,.195)
-        tube([o,o+V((h*d*.44,0,.067)),o+V((d*h,0,R(.008,.136)))],[.012,.019,.0001],birdmat,6,4)
-    wing=finish('Glide • %02d'%i,flock)
-    wing.data.transform(Matrix.Translation(-o))
-    wing.location=o
-    wing.scale=(.87,1,.76)
-    for beat in range(110):
-        key(wing,'scale',beat*.3,(.87+.087*sin(i*1.6+beat*2.7),1,.45+.81*sin(beat*2.7+i*1.6)))
-for t,x in [(0,0),(32,-4.4)]:key(flock,'location',t,(x,0,.08*x))
 group('07   /   Water • brass & slate')
-water=mat('Rippled jade','16433e',.46,.18,0,0,0,.37)
+water=mat('Rippled jade','1d2a27',.21,.139,0,0,0,.26)
 p=water.node_tree.nodes.get('Principled BSDF')
 p.inputs['IOR'].default_value=1.334
 nodes=water.node_tree.nodes
 link=water.node_tree.links.new
 aco=nodes.new('ShaderNodeTexCoord');aco.location=(-1010,150)
-multi=nodes.new('ShaderNodeVectorMath');multi.operation='MULTIPLY';multi.inputs[1].default_value=(2.1,10.6,1);multi.location=(-800,140)
+multi=nodes.new('ShaderNodeVectorMath');multi.operation='MULTIPLY';multi.inputs[1].default_value=(2.5,12.1,1);multi.location=(-800,140)
 link(aco.outputs['Object'],multi.inputs[0])
 tex=nodes.new('ShaderNodeTexNoise');tex.location=(-580,140)
 tex.noise_dimensions='4D';tex.inputs['Scale'].default_value=1
@@ -66,12 +50,12 @@ for fr,v in [(1,0),(769,3.5)]:
     tex.inputs['W'].default_value=v;tex.inputs['W'].keyframe_insert(data_path='default_value',frame=fr)
 link(multi.outputs[0],tex.inputs[0])
 bump=nodes.new('ShaderNodeBump');bump.location=(-300,110)
-bump.inputs['Strength'].default_value=.34;bump.inputs['Distance'].default_value=.042
+bump.inputs['Strength'].default_value=.35;bump.inputs['Distance'].default_value=.071
 link(tex.outputs[0],bump.inputs['Height']);link(bump.outputs[0],p.inputs['Normal'])
 rings([[(-56,-20,0),(56,-20,0)],[(-56,48,0),(56,48,0)]],water,False,False)
 finish('Lake • moving surface')
-rocks=palette('Shale','263233 283338 473931 494341 544336 393634',.17,.63,.015,13)
-moss=palette('Moss','436123 526b27 2d532b 667628 82822a',.06,.67,0,37)
+rocks=palette('Shale','282824 4c4135 453627 37352f 51412e 352e29',.17,.63,.015,13)
+moss=palette('Moss','48391e 534b33 514534 4d5327 495233',.06,.67,0,37)
 def rock(x,y,z,w,d,hei,m=None):
     m=m or pick(rocks)
     n=18
@@ -106,27 +90,18 @@ roughness.noise_scale=.165;roughness.noise_depth=3
 sub=islands.modifiers.new('Water-worn edges','SUBSURF')
 sub.levels=1;sub.render_levels=1
 displace=islands.modifiers.new('Grain • outcrops','DISPLACE')
-displace.texture=roughness;displace.strength=.043
-# concentric ripples
-shimmer=palette('Ripple edges','fcd784 a0c3a6 367971',.57,.27,.19)
-for x,y in [(-5.13,6.13),(-6.33,6.74),(1,.1),(-2.8,-.25),(2.47,-1.15),(0,-.56)]:
-    for i in range(4):
-        rad=.34+i*.125+R(0,.045)
-        for j in range(4):
-            a=R(0,6.28)
-            tube([(x+rad*cos(t),y+rad*sin(t),.004) for t in np.linspace(a,a+R(.56,1.55),25)],[.006*sin(pi*k/24)+.0001 for k in range(25)],pick(shimmer),4)
-finish('Ripples • rings')
+displace.texture=roughness;displace.strength=.069
 group('08   /   Banks • grasses, lotus & reeds')
-greys=palette('Foliage','183e29 24583a 506e21 83942f 0d4a3d 1d422e 7a8a33 365331 16453b',.13,.49,.026)
+greys=palette('Foliage','2b361c 414620 554f21 888346 293c24 454321 847644 4b5a2d 38442c',.13,.49,.026)
 cane=mat('Reed','acca58',.2,.49,.04)
-lotus=palette('Lotus','c41a4a de4967 ea7b97 f5bcbc fcebdc',.13,.395,.13,0,220)
-lily=palette('Lily pads','317342 478632 578737 295b32 387653',.25,.4,.03,14)
+lotus=palette('Lotus','a63a58 dc7987 eeb0b4 eed8c7 fcebdc',.0,.5,.067,29,0)
+lily=palette('Lily pads','305136 456126 52652e 35482c 415233',.05,.495,.008,42)
 def tuft(o,h,count):
     for j in range(count):
         a=R(0,6.28)
         u=V((cos(a),sin(a),0))
         d=(Z*R(.35,1.3)+u*R(.06,1.03))*h
-        leaf(o+u*h*R(0,.19),d,u.cross(Z),R(.005,.022)*sqrt(h),Z*h*R(.024,.19),pick(greys),detail=5,flute=.42)
+        leaf(o+u*h*R(0,.19),d,u.cross(Z),R(.003,.016)*sqrt(h),Z*h*R(.024,.19),pick(greys),detail=5,flute=.42)
 for q in range(735):
     x=R(-14,14);y=R(8.25,10.14)
     tuft(V((x,y,.034)),R(.17,.68),13)
@@ -159,15 +134,21 @@ def blossom(o,size):
             v=V((sin(a),cos(a),0));u=v.cross(Z)
             p=o+v*.035*size
             d=size*(v*(.79-.177*l)+Z*(.33+.162*l))*R(.91,1.08)
-            leaf(p,d,u,size*(.216-l*.018),size*(-.095*Z+.053*v),lambda k,j: lotus[min(l+int(k>6),4)],detail=10,flute=.47,power=.69)
+            rows=[]
+            for k in range(18):
+                t=k/17
+                w=size*(.216-l*.018)*max(.004,sin(pi*t))**.69
+                pos=p+d*t+size*(-.095*Z+.053*v)*4*t*(1-t)
+                rows.append([pos+u*w*j+d.cross(u).normalized()*(.47*j*j*w)+Z*j*.013*t*size for j in np.linspace(-1,1,11)])
+            rings(rows,lotus[min(4,l+1 if i%4 else l)],False,False)
             # Hairline fluting inside each petal
             for j in [-.64,-.3,0,.3,.64]:
                 line=[]
                 for t in np.linspace(.09,.95,12):
                     w=size*(.216-l*.018)*sin(pi*t)**.69
                     pos=p+d*t+size*(-.095*Z+.053*v)*4*t*(1-t)
-                    line.append(pos+u*w*j+d.cross(u).normalized()*(.47*abs(j)*w+.00034*size))
-                tube(line,[size*.00255*sin(pi*k/11) for k in range(12)],lotus[min(4,l+1)],4)
+                    line.append(pos+u*w*j+d.cross(u).normalized()*(.47*j*j*w+.00034*size))
+                tube(line,[size*.00091*sin(pi*k/11) for k in range(12)],lotus[min(4,l+1)],4)
     ball(o+Z*size*.412,(.165*size,.165*size,.1*size),gold,16)
     for i in range(24):
         a=i*pi/12
@@ -179,14 +160,15 @@ def lily_pad(x,y,r):
     for i in range(n+1):
         a=a0+i/n*(2*pi-.24)
         d=V((cos(a),sin(a),0))
-        row=[V((x,y,.015))+d*f*r+Z*r*((.068+.031*sin(a*7)+.018*sin(a*13))*f**3) for f in (.01,.4,.8,1)]
+        row=[V((x,y,.015))+d*f*r+Z*r*((.037+.019*sin(a*7)+.014*sin(a*13))*f**3) for f in (.01,.4,.8,1)]
         rows.append(row)
         if not i%4:tube(row,[r*.009,r*.007,r*.004,.0001],cane,4)
     rings(rows,m,False,False)
 for x,y,r in [(-2.18,-1.16,.401),(-2.87,-.93,.235),(2.54,-1.093,.444),(1.93,-1.58,.228),(3.27,-.06,.253),(-3.63,.28,.237),(-1.41,-1.66,.16),(3.81,2.67,.16),(-3.74,3.55,.19),(-4.33,2.87,.116),(5.02,3.52,.16),(2.79,3.29,.178),(-2.84,2.16,.124)]:
-    for i in range(12):
-        lily_pad(x+R(-.86,.86),y+R(-.48,.48),R(.089,.347))
-    blossom(V((x,y,r*R(.54,.71))),r)
+    if -2.88<x<-2.8 and y<0:continue
+    for i in range(8):
+        lily_pad(x+R(-.86,.86),y+R(-.48,.48),R(.078,.308))
+    if x<-.55 or x>2.2:blossom(V((x,y,r*R(.54,.71))),r*.79)
 finish('Lotus • pink and pearl')
 for h in [-1,1]:
     for j in range(80):
@@ -201,3 +183,4 @@ for h in [-1,1]:
         leaf(o,d,V((1,0,-.36)),R(.081,.224),Z*R(.025,.22),pick(greys[:5]),cane,9,.35)
 finish('Near bank • leaves')
 source('forest')
+source('shore')

@@ -1,9 +1,9 @@
 # Five camera moves in one continuous 32-second timeline.
 C=S.collection.children[0]
 master=S.camera
-light('Elephants • skylight',(-4.65,3.0,4.3),(-5.8,7,1),343,'ffe0bb',3.5)
-light('Elephants • rim',(-6.8,8.4,3.54),(-5.8,7,1),342,'ffae50',2)
-light('Chital • fill',(4.41,3.19,3.42),(5.3,6.2,1.1),125,'ffe0b6',2.5)
+light('Elephants • skylight',(-4.65,3.0,4.3),(-5.8,7,1),236,'ffe7c6',5.5)
+light('Elephants • rim',(-6.8,8.4,3.54),(-5.8,7,1),271,'ffcd84',2.4)
+light('Chital • fill',(4.41,3.19,3.42),(5.3,6.2,1.1),95,'ffebcf',4)
 def rail(label,path,stop):
     # Key aim and focus at each station. Interpolate in continuous Euler space
     # so a camera crossing the symmetry axis never flips.

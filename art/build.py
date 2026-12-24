@@ -31,8 +31,8 @@ S.view_settings.look='AgX - Medium High Contrast'
 S.world=bpy.data.worlds.new('Skylight')
 S.world.use_nodes=True
 W=S.world.node_tree.nodes.get('Background')
-W.inputs[0].default_value=(.48,.68,1,1)
-W.inputs[1].default_value=.33
+W.inputs[0].default_value=(.621,.749,.87,1)
+W.inputs[1].default_value=.52
 X,Y,Z=V((1,0,0)),V((0,1,0)),V((0,0,1))
 def rgb(c):
     return tuple((int(c[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
@@ -196,10 +196,10 @@ def light(name,pt,target,power,col,size,typ='AREA'):
     o.location=pt
     o.rotation_euler=(V(target)-V(pt)).to_track_quat('-Z','Y').to_euler()
     return o
-light('Dawn • rim',(-8,8,6),(0,0,0),5.4,'ffb65e',7,'SUN')
-light('Silk • soft key',(-4,-5,6),(0,0,1.6),455,'fff0d2',4)
-light('Water • bounce',(4,-3,3),(0,0,1.65),285,'bbebff',3)
-light('Amber • edge',(-1,2,5),(0,0,2),369,'ffbe69',3)
+light('Dawn • rim',(-4.6,12,4.1),(0,0,0),5.83,'ffce8b',4.6,'SUN')
+light('Silk • soft key',(-4,-5,6),(0,0,1.6),378,'fff3de',6)
+light('Water • bounce',(4,-3,3),(0,0,1.65),213,'c5e0fb',5)
+light('Amber • edge',(-1,2,5),(0,0,2),175,'ffca89',4)
 gold=mat('Brushed gold','f5b645',.71,.3,.09,80)
 bright=mat('Champagne','ffe397',.62,.27,.17)
 ink=mat('Obsidian','071221',.1,.2,glaze=.4)

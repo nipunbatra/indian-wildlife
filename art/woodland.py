@@ -34,9 +34,9 @@ def treeline_material(i,depth,low,high,power):
     c(tint.outputs[0],n.get('Emission').inputs[0])
     return m
 for i,(depth,z0,low,high,power) in enumerate([
-    (40,2.89,'ffd793','daa271',1.44),(33,2.06,'eeb67e','b47853',1.25),
+    (40,2.55,'ffd793','daa271',1.44),(33,2.06,'eeb67e','b47853',1.25),
     (27,1.26,'edb778','705b4a',1.23),(22,.85,'d4a277','344c46',1.13),
-    (17,.57,'7e8969','1d372f',.97),(13,.23,'3b5239','112825',.82)]):
+    (17,.11,'7e8969','1d372f',.97),(13,-.22,'3b5239','112825',.82)]):
     material=treeline_material(i,depth,low,high,power)
     line=[]
     for j in range(1801):
@@ -54,28 +54,66 @@ for i,(depth,z0,low,high,power) in enumerate([
                 leaf(V((a,depth-.05,b-h*.55)),Z*R(.56,1.02)*h,X,w,V((R(-.07,.07),0,0)),material,detail=5,power=.49)
     rings(line,material,False,False)
     finish('Forest • ridge '+str(i)).visible_shadow=False
-# A thin line of interleaved tree crowns. Each crown has lobes, twigs and a ragged edge.
-for i in (3,4,5):
-    depth=[0,0,0,19.7,15.2,11.75][i]
-    material=treeline_material(i,depth,*[('ad8962','49463c',1.12),('6d7959','283930',1.1),('576145','1e3227',.93)][i-3])
-    for l in range(57):
-        x=R(-14,14)
-        h=R(.76,2.48)
-        if i==5:h*=.71
-        if x<0:h*=.85
-        wd=h*R(.27,.52)
-        p=V((x,depth,.02))
-        tube([p,p+Z*h*.49,p+Z*h*.906+X*.09],[h*.029,h*.013,.003],material,5)
-        for q in range(11):
-            a=R(-1,1)*wd
-            b=h*(.78+.19*(1-abs(a/wd)**2)+R(-.17,.12))
-            o=p+X*a+Z*b
-            tube([p+Z*h*.31,p+Z*h*.61+X*a*.39,o],[h*.013,.014,.0005],material,4)
-            for k in range(9):
-                f=R(-.41,.41)
-                root=o+X*wd*f+Z*h*R(-.124,.086)
-                leaf(root,Z*R(.07,.2)*h,X,R(.042,.174)*h,V((R(-.031,.041),0,0)),material,detail=5,power=.53)
-            for k in range(12):
-                o2=o+V((R(-.39,.39)*wd,-.01,R(-.025,.126)*h))
-                leaf(o2,X*R(-.074,.084)+Z*.034,X,.035,V((0,.006,0)),material,detail=2)
-    finish('Tree crowns • layer %d'%i).visible_shadow=False
+# Local trees with real branch forks and leaf clusters. Each of the nine
+# meshes is instanced along one depth band, with independent crown shapes.
+group('06b  /   Gallery forest')
+random.seed(1295)
+for layer,(depth,base,mist) in enumerate([(30,4.21,'ba966c'),(19,3.44,'857963'),(12.97,2.83,'485347')]):
+    barkm=mat('Sal • bark','302821',0,.79,0,18)
+    leaves=palette('Sunlit canopy','27351a 354622 1d3323 3e4f20 5a5125 344122 63622b 716938 8b8046',.0,.69)
+    for m in leaves+[barkm]:
+        nt=m.node_tree
+        p=nt.nodes.get('Principled BSDF')
+        p.inputs['Specular IOR Level'].default_value=.16
+        p.inputs['Emission Color'].default_value=rgb(mist)
+        coords=nt.nodes.new('ShaderNodeTexCoord');coords.location=(-1080,-480)
+        axis=nt.nodes.new('ShaderNodeSeparateXYZ');axis.location=(-831,-580)
+        nt.links.new(coords.outputs['Generated'],axis.inputs[0])
+        fog=nt.nodes.new('ShaderNodeMapRange');fog.location=(-433,-450)
+        nt.links.new(axis.outputs['Z'],fog.inputs[0])
+        for socket,v in enumerate([.045,.84,[1.5,1.16,1.35][layer],[.83,.52,.173][layer]],1):
+            fog.inputs[socket].default_value=v
+        nt.links.new(fog.outputs[0],p.inputs['Emission Strength'])
+    templates=[]
+    for variant in range(3):
+        start=V((0,0,-.18))
+        trunk=V((R(-.2,.2),R(-.11,.11),1.7))
+        tube([start,trunk*.43-X*.056,trunk*.81+X*.017,trunk+Z*.456],[.118,.063,.037,.012],barkm,7,3)
+        spread=R(.72,1.38)
+        for j in range(13):
+            a=j*2.41
+            root=trunk*R(.35,.97)
+            v=V((sin(a),cos(a),0))
+            width=R(.51,1.26)*spread
+            branch=trunk+Z*R(.074,.87)+v*width
+            joint=root.lerp(branch,.51)+Z*R(-.08,.19)
+            tube([root,joint,joint.lerp(branch,.61)+Y*.1,branch],[.039,.022,.012,.005],barkm,5,2)
+            for k in range(6):
+                angle=R(-1.19,1.19)
+                end=branch+V((sin(a+angle)*R(.07,.63),cos(a+angle)*R(.15,.54),R(.09,.583)))
+                o=joint.lerp(branch,R(.35,.92))
+                tube([o,o.lerp(end,.57)+v*.127,end],[.011,.006,.0016],barkm,4)
+                for l in range(5):
+                    pos=end+V((R(-.207,.207),R(-.242,.242),R(-.23,.159)))
+                    tube([end-Z*.091,pos],[.0033,.0013],barkm,3)
+                    for count in range(11):
+                        b=R(0,6.28)
+                        d=V((sin(b),cos(b),R(-.91,1.2)))*R(.056,.192)
+                        q=pos+V((R(-.107,.107),R(-.114,.114),R(-.073,.082)))
+                        c=pick(leaves[:6] if q.z<2.43 else leaves[1:])
+                        u=V((cos(b),-sin(b),R(-.52,.62)))*R(.017,.046)
+                        # Curved lamina made of two triangles through the midrib.
+                        i=len(vs)
+                        vs.extend([q,q+d*.51+u,q+d-Z*.027,q+d*.51-u])
+                        face((i,i+1,i+2),c);face((i,i+2,i+3),c)
+        templates.append(finish('Branching crown • %d.%s'%(layer,variant)))
+    for j in range(39 if layer<2 else 27):
+        x=(j- (19 if layer<2 else 13))*[1.46,1.18,1.03][layer]+R(-.58,.58)
+        factor=1-.75*exp(-.5*((x+.19*(16+depth))/2.55)**2)
+        h=base*factor*R(.72,1.31)/3
+        tree=templates[j] if j<3 else pick(templates).copy()
+        if j>=3:C.objects.link(tree)
+        tree.location=(x,depth+R(-1.39,1.63),R(-.23,.29))
+        tree.scale=(h*R(.71,1.21),h,h)
+        tree.rotation_euler=(R(-.081,.09),R(-.146,.146),R(-pi,pi))
+        if layer<2:tree.visible_shadow=False

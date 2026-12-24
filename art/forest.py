@@ -27,7 +27,7 @@ def twig(p,d,scale,sprig=True):
         q=p+d*f+Z*.06*sin(pi*f)
         v=V((sin(a),cos(a),R(-1.39,.22)))
         dr=(v+d.normalized()*.63)*R(.136,.39)*scale
-        leaf(q,dr,(cos(a),-sin(a),.2),R(.039,.117)*scale,Z*.071*scale,pick(canopy),canopy[4] if rand()<.33 else None,detail=7,flute=.26)
+        leaf(q,dr,(cos(a),-sin(a),.2),R(.023,.076)*scale,Z*.071*scale,pick(canopy),canopy[4] if rand()<.33 else None,detail=7,flute=.26)
     if sprig:garland(end,R(.27,.82)*scale)
 for h in (-1,1):
     for k in range(3):
@@ -35,7 +35,7 @@ for h in (-1,1):
         e=V((h*(2.74+k*.52),2.45+k*.46,5.01-k*.345))
         d=e-o
         tube([o,o+d*.41+Z*.22,o+d*.71+Z*.05,e],[.283,.186,.077,.022],bark,12,6)
-        for i in range(35):
+        for i in range(24):
             t=R(.09,1)
             p=o+d*t+Z*.17*sin(pi*t)
             v=V((-h*R(.06,.58),R(-.56,.25),R(-.56,.61)))
@@ -54,13 +54,13 @@ for h in (-1,1):
 for p in [(-4.25,1.88,4.51),(-4.56,1.95,4.42),(3.79,2.52,4.57),(4.33,2.41,4.72),(4.54,2.22,4.41)]:
     garland(V(p),R(.43,.95))
 finish('Cassia • blossom clusters')
-group('10   /   Pollen')
-pollen=glow('Amber dust','ffbc38',4.2)
+group('10   /   Gnats')
+pollen=glow('Gnats in backlight','ffdfaf',1.39)
 for i in range(6):
     for j in range(19):
         x=R(-6.1,6.1);y=R(-1.4,6)
         if abs(x)<1.3 and y<1:continue
-        ball((x,y,R(.33,4.61)),R(.001,.0065),pollen,7)
+        ball((x,y,R(.33,4.61)),R(.0005,.0029),pollen,7)
     drift=finish('Drift %02d'%i)
     for k in range(10):
         key(drift,'location',k*4,(.2*sin(k+i),.15*cos(k+i),.13*k+.08*sin(2*k+i)))
