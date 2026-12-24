@@ -1,0 +1,51 @@
+"""Preflight the packed Blender scene and every camera move before a long render."""
+from math import degrees
+import bpy
+
+scene = bpy.context.scene
+train = scene.objects['Train • lift from rump']
+quills = list(train.children)
+cuts = {m.frame: m.camera for m in scene.timeline_markers if m.camera}
+assert sorted(cuts) == [1, 97, 217, 313, 385], 'Check shot times against the web player'
+assert (scene.frame_start, scene.frame_end, scene.render.fps) == (1, 768, 24)
+assert len(quills) == 157 and all(q.animation_data and q.type == 'MESH' for q in quills)
+assert len(bpy.data.sounds) == 2 and all(s.packed_file for s in bpy.data.sounds)
+assert bpy.data.images['Ocellus • pigment field'].packed_file
+
+poses = {}
+motion = {}
+original = scene.frame_current
+try:
+    for frame in range(1, scene.frame_end + 1):
+        scene.frame_set(frame)
+        if frame in cuts:
+            camera = cuts[frame]
+            peak = motion[camera.name] = [0, 0, 0]
+        assert scene.camera == camera, f'Unexpected cut at {frame}'
+        position = camera.matrix_world.translation.copy()
+        rotation = camera.matrix_world.to_quaternion()
+        lens = camera.data.lens
+        if frame not in cuts:
+            # Large one-frame jumps can reveal mismatched key tangents or a flipped aim.
+            steps = [(position-last_position).length,
+                     degrees(rotation.rotation_difference(last_rotation).angle),
+                     abs(lens-last_lens)]
+            peak[:] = map(max, peak, steps)
+            assert steps[0] < .2 and steps[1] < 2 and steps[2] < 1.5, (frame, steps)
+        last_position, last_rotation, last_lens = position, rotation, lens
+        if frame in (385, 433, 481, 529, 577, 601, 768):
+            angles = [degrees(q.rotation_euler.y) for q in quills]
+            poses[frame] = (degrees(train.rotation_euler.x), max(angles)-min(angles))
+finally:
+    scene.frame_set(original)
+
+assert poses[385][0] < -90 and poses[385][1] < 10
+assert abs(poses[601][0]) < 2 and poses[601][1] > 180
+assert abs(poses[768][0]) < 2 and poses[768][1] > 180
+samples = [span for _, span in list(poses.values())[:-1]]
+assert samples == sorted(samples), 'Train reversed during the lift'
+for name, (distance, turn, zoom) in motion.items():
+    print(f'{name}   max per frame   {distance:.3f} m   {turn:.2f}°   {zoom:.2f} mm')
+for frame, (tilt, span) in poses.items():
+    print(f'Frame {frame}   tilt {tilt:.1f}°   quill range {span:.1f}°')
+print('Passed all 768 frames')

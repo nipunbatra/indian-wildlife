@@ -17,7 +17,11 @@ s.render.filepath=os.path.abspath(a[0])
 w=int(a[1]);s.render.resolution_x=w;s.render.resolution_y=round(w*9/16)
 s.cycles.samples=int(a[2])
 s.cycles.denoising_use_gpu=True
-if len(a)>3 and a[3]!='-':
+if len(a)>3 and a[3]=='Display':
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+    from display import display_camera
+    display_camera(s)
+elif len(a)>3 and a[3]!='-':
     s.timeline_markers.clear()
     s.camera=next(o for o in s.objects if o.type=='CAMERA' and o.name.startswith(a[3]))
 s.render.image_settings.color_depth='8' if w<5000 else '16'

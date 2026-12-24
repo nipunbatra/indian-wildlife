@@ -37,11 +37,9 @@ for i in range(-9,10):
     if i:write(str(i),1920)
 
 # An unmoving camera makes the raising and opening actions easy to study.
-c.location=(1.36,-13.95,3.118)
-target=Vector((0,.02,2.235))
-c.rotation_euler=(target-c.location).to_track_quat('-Z','Y').to_euler()
-c.data.lens=36*(target-c.location).length/8.92
-c.data.dof.focus_distance=(target-c.location).length
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from display import display_camera
+display_camera(s)
 out=out.parent/'fan'
 out.mkdir(exist_ok=True)
 s.cycles.samples=6
