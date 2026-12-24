@@ -10,14 +10,17 @@ studies = [
     ('peacock', (.66,-5.72,2.525), (.076,-.562,2.387), 2.07),
     ('elephants', (-5.74,-1.28,1.52), (-5.36,6.391,.987), 3.953),
     ('chital', (5.64,-2.51,2.15), (5.048,6.161,1.439), 5.599),
-    ('feathers', (.42,-4.36,3.56), (.43,.37,3.45), 1.24)
+    ('feathers', (.42,-4.36,3.56), (.43,.37,3.45), 1.24),
+    ('peacock-face', (.26,-4.0,2.454),(.181,-.664,2.397),.816),
+    ('elephants-face', (-4.779,-1.18,1.48),(-4.803,6.38,1.509),1.231),
+    ('chital-face', (4.91,-3.36,1.121),(5.309,5.387,1.502),1.235)
 ]
 start, *paths=sys.argv[sys.argv.index('--')+1:]
 for rev, path in enumerate(paths, start=int(start)):
     bpy.ops.wm.open_mainfile(filepath=str(Path(path).resolve()))
     s = bpy.context.scene
     s.timeline_markers.clear()
-    s.frame_set(477 if rev == 11 else 768)
+    default_frame=477 if rev == 11 else 768
     s.camera = s.objects['Lake • Master']
     c = s.camera
     c.data.dof.aperture_fstop = 3.8
@@ -37,9 +40,14 @@ for rev, path in enumerate(paths, start=int(start)):
     for name, position, target, width in studies:
         if name == 'feathers' and rev < 12:
             continue
+        if name.endswith('-face') and rev<18:
+            continue
+        if rev == 18 and not name.endswith('-face'):
+            continue
         if rev == 12 and name != 'feathers':
             continue
-        c.data.dof.aperture_fstop = 6 if name == 'feathers' else 3.8
+        s.frame_set({'peacock-face':345,'elephants-face':42,'chital-face':281}.get(name,default_frame))
+        c.data.dof.aperture_fstop = 6 if name == 'feathers' or name.endswith('-face') else 3.8
         c.location = position
         focus = Vector(target) - c.location
         c.rotation_euler = focus.to_track_quat('-Z','Y').to_euler()

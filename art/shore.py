@@ -32,7 +32,7 @@ for i in range(418):
     ball(pos,(s,.86*s,.568*s),pick(silt),7,rough=.32)
 finish('Grit and scree')
 # Radial waves grow and flatten, reflecting skylight as the tips leave the pond.
-for x,y,t in [(-4.346,6.41,4.64),(-4.32,6.44,5.74),(-4.821,5.72,6.31),(-4.81,5.72,7.44),(-4.81,5.72,7.74),(-4.82,5.69,21.88),(-4.36,6.42,28.43)]:
+for x,y,t in [(-5.16,5.78,5.03),(-4.346,6.41,4.64),(-4.32,6.44,5.74),(-4.821,5.72,6.31),(-4.81,5.72,7.44),(-4.81,5.72,7.74),(-4.82,5.69,21.88),(-4.36,6.42,28.43)]:
     for j in range(3):
         points=[]
         for k in range(112):

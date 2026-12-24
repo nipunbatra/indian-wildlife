@@ -230,3 +230,40 @@ button:disabled{opacity:.4;cursor:default}
  .details:has(#playpair:not([hidden])) span{width:100%;max-width:none}
  #playpair{order:3;grid-column:1/-1;justify-self:center;margin-top:6px}
 }
+
+/* Photographic comparison and the earlier motion collection. */
+.portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+.portraits button{display:grid;grid-template-columns:1fr auto;align-items:center;gap:15px;text-align:left;font:500 clamp(25px,2.6vw,43px)/1.06 var(--serif);letter-spacing:-.034em}
+.portraits button span{grid-column:1/-1;display:block;overflow:hidden;aspect-ratio:1.28;background:#15231f}
+.portraits img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .64s}
+.portraits [data-portrait=elephants] img{object-position:65% center}
+.portraits [data-portrait=peacock] img{object-position:79% center}
+.portraits button:hover img{transform:scale(1.046)}
+.portraits svg{color:var(--gold);width:20px;height:20px}
+.portraits button:hover{color:var(--gold)}
+#pairset{font-size:14px;min-height:38px;padding:6px 11px}
+#portrait:not([hidden]){display:flex;align-items:center;gap:6px}
+#portrait svg{width:14px;height:14px}
+#portrait[hidden],.subjects button[hidden]{display:none}
+@media(max-width:760px){
+ .portraits{gap:10px}
+ .portraits button{font:500 15px/1.32 DM,sans-serif;letter-spacing:0;gap:9px}
+ .portraits svg{width:15px;height:15px}
+ #portrait span{display:none}
+ #portrait{padding-inline:4px}
+}
+@media(max-width:580px){
+ .portraits{grid-template-columns:1fr;gap:24px}
+ .portraits button{font:500 28px/1.03 var(--serif);letter-spacing:-.024em}
+ .portraits button span{aspect-ratio:16/9}
+ .portraits svg{width:18px;height:18px}
+ #pairset{font-size:13px;padding-inline:6px}
+ .subjects button{font-size:13px}
+}
+@media(max-width:355px){
+ .subjects button{font-size:12px}
+ .field .eyebrow{letter-spacing:.09em;font-size:10px}
+ .bench .lenses:has(#portrait:not([hidden])){gap:5px}
+}
+@media(max-height:520px){#portrait span{display:none}}
+@media(prefers-reduced-motion:reduce){.portraits button:hover img{transform:none}}

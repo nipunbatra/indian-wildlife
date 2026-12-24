@@ -56,7 +56,7 @@ def deer_coat(obj,is_neck=False):
     x,y,z=xyz.T
     m=pigmented('Chital • undercoat','profiles.png',.79,.857,.00183,0,.853)
     obj.data.materials[0]=m
-    tissue=x+.14*np.cos(4.5*z)+y*.42
+    tissue=x+.076*np.cos(4.5*z)+y*.42
     attach_uv(obj,np.stack([361+136*mirror(8.1*tissue-z*2.43+.137*np.cos(55*z)),
                             874+143*mirror(z*10.8+x*1.65+.11*np.sin(x*53+y*35))],axis=1))
     mesh=obj.data
@@ -67,9 +67,9 @@ def deer_coat(obj,is_neck=False):
     cream=ease((.981-z+.018*np.sin(13*x))/.091)*ease((.41-np.abs(x))/.125)
     if is_neck:
         cream=ease((.106-np.abs(y))/.083)*ease((-x-.53)/.12)
-        back=ease((x+.73)/.17)
+        back=.43*ease((x+.73)/.17)
     else:
-        u=mirror((x-.407)*1.786+.044*np.cos(13*z+4*x)+y*.237+.022*np.sin(19*x+15*z))
+        u=mirror((x-.367)*1.604+.044*np.cos(13*z+4*x)+y*.237+.022*np.sin(19*x+15*z))
         v=mirror((z-.91)*1.972-.054*np.sin(x*6)-.121*y+.031*np.cos(17*x+.9))
         hand=np.stack([633+615*u,805+442*v],axis=1)
         order=np.empty(len(mesh.loops),np.int32);mesh.loops.foreach_get('vertex_index',order)
@@ -104,6 +104,9 @@ def deer_coat(obj,is_neck=False):
         tangent=V((.78,0,-.51)) if o.z>.88 else -Z
         u=tangent.cross(n).normalized()
         d=(tangent-n*tangent.dot(n))*R(.01,.027)
+        if is_neck and o.z<1.39:
+            d=V((.019,-.002,-.044))*R(.56,1.4)
+            u=d.cross(n).normalized()
         col=milk if cream[k]>.6 else (pick(fur_dark) if tonelevel[k]<.48 else pick(fur_tan))
         ribbon([o-n*.001,o+.65*d+n*.003,o+d+n*R(.002,.0065)],
                [u*.00066,u*.00048,u*.00002],col)

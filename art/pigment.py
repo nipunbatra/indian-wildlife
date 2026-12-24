@@ -122,7 +122,7 @@ def globe(name,parent,origin,point,radii,h,curve,brow):
         'Chital':('profiles.png',823,735,70,46),
         'Elephant':('hide.png',853,398,30,20)
     }[name]
-    m=pigmented(name+' • iris',sheet,.188,1.15,0,.03)
+    m=pigmented(name+' • iris',sheet,.194,.86 if name=='Elephant' else 1.15,0,.03)
     m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.085
     rows=[];pixels=[]
     for f in np.linspace(.001,1.115,27):

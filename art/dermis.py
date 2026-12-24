@@ -33,6 +33,7 @@ def stained_skin(body,baby):
     attach_uv(body,np.stack([16+601*mirror(u),802+442*mirror(v)],axis=1))
     # A second, specific swatch for the cheek, brow, and twin domes.
     mask=ease((x-.95)/.322)*ease((z-1.48)/.211)*ease((2.43-z)/.214)*ease((np.abs(y)-.09)/.18)
+    mask*=ease((1.615-x)/.094)*ease((z-1.54)/.08)
     hand=np.stack([np.clip(853+779*(x-1.447),511,987),
                    np.clip(398-765*(z-1.901),65,739)],axis=1)
     mesh=body.data
@@ -97,7 +98,7 @@ def nose_pigment(obj,points,baby):
     arc=(x-np.array([q.x for q in points])[row])/radius
     height=mirror((1.81-along)*2.73+.021*np.sin(x*18+y*5))
     u=1022+82*height+73*arc
-    v=495+256*height-22*arc
+    v=495+256*height-22*arc+8*np.sin(32*x+11*y)
     attach_uv(obj,np.stack([u,v],axis=1))
     wet=(.38+.62*ease((z-.09)/.37))*(1-.31*ease((z-1.24)/.43))
     tone(obj,m,np.stack([wet,wet*1.034,wet*1.051,np.ones_like(x)],axis=1))

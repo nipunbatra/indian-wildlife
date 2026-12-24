@@ -265,7 +265,7 @@ def deer(loc,size,ang,stag=True):
     throat=rig('Cervical hinge',anchor,root)
     for t,val in load:key(throat,'location',t,anchor+V((-.039,.026,-.032))*val)
     path=[(-.419,0,1.059),(-.544,0,1.207),(-.61,0,1.377),(-.718,0,1.588),(-.795,0,1.804)]
-    radii=[.114,.167,.156,.122,.115]
+    radii=[.082,.126,.151,.118,.112]
     tube(path,radii,coat.copy(),80,34,1.11,Y)
     shaft=finish('Neck • guard coat',throat,origin=anchor)
     deer_coat(shaft,True)
@@ -297,8 +297,8 @@ def deer(loc,size,ang,stag=True):
     hinge=V((-.898,0,1.698))
     jaw.data.transform(Matrix.Translation(-hinge));jaw.location=hinge-pivot
     for h in [-1,1]:
-        centre=V((-.931,h*.106,1.845))
-        radius=(.0327,.0098,.0201)
+        centre=V((-.931,h*.106,1.847))
+        radius=(.031,.0096,.0189)
         globe('Chital',neck,pivot,centre,radius,h,.014,.002)
         orbit('Chital',neck,pivot,centre,h,radius,.014,muzzle,orbital,
                [5,9.748,12.127,22.46,29.9] if stag else [2,8,10.69,12.68,16,23.16,31],.002)

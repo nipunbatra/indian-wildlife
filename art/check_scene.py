@@ -10,7 +10,13 @@ assert sorted(cuts) == [1, 97, 217, 313, 385, 613, 685], 'Check shot times again
 assert (scene.frame_start, scene.frame_end, scene.render.fps) == (1, 768, 24)
 assert len(quills) == 157 and all(q.animation_data and q.type == 'MESH' for q in quills)
 assert len(bpy.data.sounds) == 3 and all(s.packed_file for s in bpy.data.sounds)
-assert bpy.data.images['Ocellus • pigment field'].packed_file
+for resource in ('Ocellus • pigment field','profiles.png','hide.png'):
+    assert bpy.data.images[resource].packed_file, resource
+for species in ('Elephant','Chital','Peafowl'):
+    assert len([o for o in scene.objects if o.name.startswith(species+' • cornea')])>=2
+for name in ('Hide • calf','Dappled coat.001'):
+    assert 'Flex knee' in scene.objects[name].data.shape_keys.key_blocks
+assert all('Shaft flex' in o.data.shape_keys.key_blocks for o in quills)
 
 poses = {}
 motion = {}
@@ -18,6 +24,12 @@ original = scene.frame_current
 try:
     for frame in range(1, scene.frame_end + 1):
         scene.frame_set(frame)
+        if frame in (27, 31, 35):
+            for lid in ('Elephant • sliding lid', 'Elephant • sliding lid.001',
+                        'Elephant • sliding lid.002', 'Elephant • sliding lid.003'):
+                keys = scene.objects[lid].data.shape_keys.key_blocks
+                assert abs(keys['Under the fold'].value - int(frame==31)) < .001
+                assert keys['Blink'].value < .001
         if frame in cuts:
             camera = cuts[frame]
             peak = motion[camera.name] = [0, 0, 0]

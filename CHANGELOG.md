@@ -1,10 +1,23 @@
 # First Light · Visual changelog
 
-[Compare the lake in versions 12 and 18](https://nipunbatra.github.io/indian-wildlife/#compare=12-18) or [play the matched motion studies](https://nipunbatra.github.io/indian-wildlife/#movement). Both sides of each clip show the same Blender frame from a locked camera. Drag the timeline to inspect a moment, or focus it and use the arrow keys to move by one frame.
+[Compare the lake in versions 18 and 24](https://nipunbatra.github.io/indian-wildlife/#compare=18-24) · [Open the portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Play the matched motion studies](https://nipunbatra.github.io/indian-wildlife/#movement)
+
+## Studies 19–24 · A closer look
+
+| Study | What changed | Compare |
+| --- | --- | --- |
+| 19 · Around the eye | Rebuilt the peacock’s head in cross sections. The bill has a hinged lower half. A textured eye moves between two curved lids. | [18 ↔ 19](https://nipunbatra.github.io/indian-wildlife/#compare=18-19,peacock-face) |
+| 20 · Flexible quills | Aligned the neck feathers with the sweep of the throat. Added a new copper and indigo pattern to the paired barbs. Individual shafts now bend, overshoot and settle during the lift. | [19 ↔ 20](https://nipunbatra.github.io/indian-wildlife/#compare=19-20,feathers) · [Shiver](https://nipunbatra.github.io/indian-wildlife/#movement=feathers) |
+| 21 · Folds and freckles | Reshaped the forehead and trunk root. The ears have mottled rims and the creases change direction around the eye, flank and legs. The damp trunk tip reflects the sky. | [20 ↔ 21](https://nipunbatra.github.io/indian-wildlife/#compare=20-21,elephants-face) · [Blink](https://nipunbatra.github.io/indian-wildlife/#movement=blink) |
+| 22 · A summer coat | Tapered the chital’s muzzle and modelled the eye socket, jaw and whiskers. Short hairs line the ears. Separate textures cover the face and spotted flanks. | [21 ↔ 22](https://nipunbatra.github.io/indian-wildlife/#compare=21-22,chital-face) |
+| 23 · A change of footing | Added a forefoot lift, knee bend and weight transfer to the calf and doe. Linked the adult elephant’s eyes, ears and trunk to the neck. The doe pauses her chewing when she looks up. | [22 ↔ 23](https://nipunbatra.github.io/indian-wildlife/#compare=22-23,elephants) · [Drinking](https://nipunbatra.github.io/indian-wildlife/#movement=elephants) · [Listening](https://nipunbatra.github.io/indian-wildlife/#movement=chital) |
+| 24 · A closer look | Rebuilt the blink so a textured lid slides over the cornea. Opened on the elephant’s eye, followed the grazing doe into a portrait and refocused the peacock shot through the head turn. Added broken highlights to the rocks and a new ripple at the calf’s foot. | [23 ↔ 24](https://nipunbatra.github.io/indian-wildlife/#compare=23-24) · [18 ↔ 24](https://nipunbatra.github.io/indian-wildlife/#compare=18-24,peacock-face) |
+
+The gallery supports 930 still comparisons. There are 276 wide pairs, 513 animal views from study 06, 78 eyespot pairs from study 12 and 63 portraits from study 18. The portraits use the same camera and frame for each animal across all seven studies. For movement, choose 18 and 24 or [return to 12 and 18](https://nipunbatra.github.io/indian-wildlife/#movement=chital,12-18).
 
 ## Release 3.0 · At the waterline
 
-[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film) · [4K film, 16-bit 8K still and editable Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v3.0)
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film=18) · [4K film, 16-bit 8K still and editable Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v3.0)
 
 - Seven camera moves follow the lotus, the elephants, the chital and the peacock. The [opening](https://nipunbatra.github.io/indian-wildlife/#film=18,16) plays uninterrupted before a [macro view of the train](https://nipunbatra.github.io/indian-wildlife/#film=18,25.5).
 - Rendered 768 frames in Cycles at 3840 × 2160 and 24 fps. The browser plays 1080p and preserves the playhead when switching between 06, 12 and 18.
@@ -16,9 +29,9 @@
 | Study | What changed | Inspect |
 | --- | --- | --- |
 | 13 · Woven eyespots | Replaced smooth ovals with pairs of curved barbs. Each side samples a packed pigment field. The rim breaks up into narrow filaments, and the blue-green colour shifts with viewing angle. | [12 ↔ 13](https://nipunbatra.github.io/indian-wildlife/#compare=12-13,feathers) |
-| 14 · The alert bird | Connected the head to the neck and added breathing, eyelid movement, and a crest that follows each turn. Three bursts of shivering run through the open train with different timing across the quills. | [13 ↔ 14](https://nipunbatra.github.io/indian-wildlife/#compare=13-14,peacock) · [Quills in motion](https://nipunbatra.github.io/indian-wildlife/#movement=feathers) |
-| 15 · At the shallows | Changed trunk curvature through a chain of rotated segments. Added lag to the lower ear folds, separate breathing and weight shifts, patches of mud, bristles and falling drops. Moved the calf to keep the adult’s trunk visible. | [14 ↔ 15](https://nipunbatra.github.io/indian-wildlife/#compare=14-15,elephants) · [Drinking](https://nipunbatra.github.io/indian-wildlife/#movement=elephants) |
-| 16 · A grazing doe | Built a neck joint at the shoulder, an independent head pivot and swivel ears. The doe grazes, then looks up after the stag turns. Smaller spots, pale throat hairs, a moving jaw and tail flicks break up the outline. | [15 ↔ 16](https://nipunbatra.github.io/indian-wildlife/#compare=15-16,chital) · [Grazing](https://nipunbatra.github.io/indian-wildlife/#movement=chital) |
+| 14 · The alert bird | Connected the head to the neck and added breathing, eyelid movement, and a crest that follows each turn. Three bursts of shivering run through the open train with different timing across the quills. | [13 ↔ 14](https://nipunbatra.github.io/indian-wildlife/#compare=13-14,peacock) · [Quills in motion](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,12-18) |
+| 15 · At the shallows | Changed trunk curvature through a chain of rotated segments. Added lag to the lower ear folds, separate breathing and weight shifts, patches of mud, bristles and falling drops. Moved the calf to keep the adult’s trunk visible. | [14 ↔ 15](https://nipunbatra.github.io/indian-wildlife/#compare=14-15,elephants) · [Drinking](https://nipunbatra.github.io/indian-wildlife/#movement=elephants,12-18) |
+| 16 · A grazing doe | Built a neck joint at the shoulder, an independent head pivot and swivel ears. The doe grazes, then looks up after the stag turns. Smaller spots, pale throat hairs, a moving jaw and tail flicks break up the outline. | [15 ↔ 16](https://nipunbatra.github.io/indian-wildlife/#compare=15-16,chital) · [Grazing](https://nipunbatra.github.io/indian-wildlife/#movement=chital,12-18) |
 | 17 · The wooded bank | Planted trees with forked branches and leaf clusters in three bands of haze. Added grass and pebbles underfoot and expanding ripples where trunks disturb the pond. | [16 ↔ 17](https://nipunbatra.github.io/indian-wildlife/#compare=16-17) |
 | 18 · At the waterline | Lowered the cameras, refocused each animal shot and trimmed reeds that obscured the grazing doe. Added motion blur, translucent petals, a close shot of the shivering train and a final wide view. | [17 ↔ 18](https://nipunbatra.github.io/indian-wildlife/#compare=17-18) · [12 ↔ 18](https://nipunbatra.github.io/indian-wildlife/#compare=12-18,feathers) |
 

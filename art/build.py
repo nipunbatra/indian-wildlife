@@ -12,7 +12,7 @@ S.name="First Light | India"
 S.render.engine='CYCLES'
 S.render.fps=24
 S.render.use_motion_blur=True
-S.render.motion_blur_shutter=.34
+S.render.motion_blur_shutter=.415
 S.frame_end=768
 S.render.resolution_percentage=100
 S.render.resolution_x=7680
@@ -198,9 +198,9 @@ def light(name,pt,target,power,col,size,typ='AREA'):
     o.location=pt
     o.rotation_euler=(V(target)-V(pt)).to_track_quat('-Z','Y').to_euler()
     return o
-light('Dawn • rim',(-4.6,12,4.1),(0,0,0),5.83,'ffce8b',4.6,'SUN')
-light('Silk • soft key',(-4,-5,6),(0,0,1.6),378,'fff3de',6)
-light('Water • bounce',(4,-3,3),(0,0,1.65),213,'c5e0fb',5)
+light('Dawn • rim',(-4.6,12,4.1),(0,0,0),6.02,'ffcf95',3.76,'SUN')
+light('Silk • soft key',(-4,-5,6),(0,0,1.6),331,'fff3de',6)
+light('Water • bounce',(4,-3,3),(0,0,1.65),179,'c5e0fb',5)
 light('Amber • edge',(-1,2,5),(0,0,2),175,'ffca89',4)
 gold=mat('Brushed gold','f5b645',.71,.3,.09,80)
 bright=mat('Champagne','ffe397',.62,.27,.17)
@@ -218,6 +218,7 @@ source('peacock')
 source('herd')
 source('lake')
 source('shots')
+source('blink')
 S.frame_set(768)
 for a in bpy.context.screen.areas:
     if a.type=='VIEW_3D':

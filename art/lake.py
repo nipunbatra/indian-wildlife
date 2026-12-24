@@ -86,11 +86,27 @@ for x,y,w,r in [(6,6.6,2.98,1.98),(-7.8,7.9,2.87,2.49),(0,10,16,1.23)]:
         rock(xx,yy,-.025,d*1.33,d,R(.047,.164),pick(rocks+moss))
 islands=finish('Shale • outcrops',smooth=True)
 roughness=bpy.data.textures.new('Broken sandstone',type='CLOUDS')
-roughness.noise_scale=.165;roughness.noise_depth=3
+roughness.noise_scale=.093;roughness.noise_depth=5
 sub=islands.modifiers.new('Water-worn edges','SUBSURF')
 sub.levels=1;sub.render_levels=1
 displace=islands.modifiers.new('Grain • outcrops','DISPLACE')
-displace.texture=roughness;displace.strength=.069
+displace.texture=roughness;displace.strength=.078
+# Directional bedding on wet rocks breaks the otherwise even highlights.
+for m in rocks+moss:
+    nt=m.node_tree
+    g=nt.nodes['Noise Texture']
+    g.inputs['Scale'].default_value=25
+    g.inputs['Detail'].default_value=7
+    g.inputs['Roughness'].default_value=.693
+    g.inputs['Distortion'].default_value=.321
+    axis=nt.nodes.new('ShaderNodeVectorMath');axis.operation='MULTIPLY'
+    axis.inputs[1].default_value=(.97,1.14,3.32)
+    axis.location=(-865,-239)
+    nt.links.new(nt.nodes['Texture Coordinate'].outputs['Object'],axis.inputs[0])
+    nt.links.new(axis.outputs['Vector'],g.inputs['Vector'])
+    nt.nodes['Bump'].inputs['Strength'].default_value=.644
+    nt.nodes['Bump'].inputs['Distance'].default_value=.024
+    nt.nodes['Principled BSDF'].inputs['Metallic'].default_value=.019
 group('08   /   Banks • grasses, lotus & reeds')
 greys=palette('Foliage','2b361c 414620 554f21 888346 293c24 454321 847644 4b5a2d 38442c',.13,.49,.026)
 cane=mat('Reed','acca58',.2,.49,.04)
