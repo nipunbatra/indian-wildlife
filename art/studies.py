@@ -1,4 +1,4 @@
-"""Matched camera plates. Pass paths to the original and six revision scenes, in order."""
+"""Matched camera plates. Pass the first study number followed by scene files in order."""
 from pathlib import Path
 import sys
 import bpy
@@ -9,9 +9,11 @@ root.mkdir(parents=True, exist_ok=True)
 studies = [
     ('peacock', (.66,-5.72,2.525), (.076,-.562,2.387), 2.07),
     ('elephants', (-5.74,-1.28,1.52), (-5.36,6.391,.987), 3.953),
-    ('chital', (5.64,-2.51,2.15), (5.048,6.161,1.439), 5.599)
+    ('chital', (5.64,-2.51,2.15), (5.048,6.161,1.439), 5.599),
+    ('feathers', (.42,-4.36,3.56), (.43,.37,3.45), 1.24)
 ]
-for rev, path in enumerate(sys.argv[sys.argv.index('--')+1:], start=6):
+start, *paths=sys.argv[sys.argv.index('--')+1:]
+for rev, path in enumerate(paths, start=int(start)):
     bpy.ops.wm.open_mainfile(filepath=str(Path(path).resolve()))
     s = bpy.context.scene
     s.timeline_markers.clear()
@@ -33,6 +35,11 @@ for rev, path in enumerate(sys.argv[sys.argv.index('--')+1:], start=6):
         for d in p.devices:
             d.use = d.type == 'METAL'
     for name, position, target, width in studies:
+        if name == 'feathers' and rev < 12:
+            continue
+        if rev == 12 and name != 'feathers':
+            continue
+        c.data.dof.aperture_fstop = 6 if name == 'feathers' else 3.8
         c.location = position
         focus = Vector(target) - c.location
         c.rotation_euler = focus.to_track_quat('-Z','Y').to_euler()

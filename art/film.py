@@ -24,7 +24,9 @@ def encode(frames, output):
     command = [
         'ffmpeg', '-hide_banner', '-loglevel', 'error', '-y',
         '-f', 'image2pipe', '-framerate', '24', '-vcodec', 'mjpeg', '-i', '-',
-        '-i', str(MEDIA / 'ripples.mp3'), '-map', '0:v', '-map', '1:a',
+        '-i', str(MEDIA / 'iii/marsh.mp3'), '-i', str(MEDIA / 'first-light.mp3'),
+        '-filter_complex', '[2:a]volume=0.32[bed];[1:a][bed]amix=inputs=2:duration=first:normalize=0[mix]',
+        '-map', '0:v', '-map', '[mix]',
         '-vf', 'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,'
                'format=yuv420p,fade=in:d=0.5,fade=out:st=30.8:d=1.2',
         '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
@@ -49,10 +51,10 @@ def web_copies(master, target):
     base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y']
     subprocess.run(base + [
         '-i', str(master), '-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264',
-        '-crf', '18', '-preset', 'medium', '-c:a', 'copy', '-movflags', '+faststart', str(main)
+        '-crf', '19.5', '-preset', 'slow', '-c:a', 'copy', '-movflags', '+faststart', str(main)
     ], check=True)
     subprocess.run(base + [
-        '-i', str(main), '-i', str(MEDIA / 'first-light.mp3'),
+        '-i', str(main), '-i', str(MEDIA / 'iii/marsh.mp3'),
         '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k',
         '-movflags', '+faststart', '-t', '32', str(target / 'dawn.mp4')
     ], check=True)

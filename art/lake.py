@@ -95,6 +95,17 @@ group('08   /   Banks • grasses, lotus & reeds')
 greys=palette('Foliage','2b361c 414620 554f21 888346 293c24 454321 847644 4b5a2d 38442c',.13,.49,.026)
 cane=mat('Reed','acca58',.2,.49,.04)
 lotus=palette('Lotus','a63a58 dc7987 eeb0b4 eed8c7 fcebdc',.0,.5,.067,29,0)
+for flower in lotus:
+    nt=flower.node_tree
+    indirect=nt.nodes.new('ShaderNodeBsdfTranslucent')
+    indirect.inputs[0].default_value=flower.diffuse_color
+    indirect.location=(10,-230)
+    petals=nt.nodes.new('ShaderNodeMixShader')
+    petals.location=(321,80)
+    petals.inputs[0].default_value=.28
+    nt.links.new(nt.nodes['Principled BSDF'].outputs[0],petals.inputs[1])
+    nt.links.new(indirect.outputs[0],petals.inputs[2])
+    nt.links.new(petals.outputs[0],nt.nodes['Material Output'].inputs[0])
 lily=palette('Lily pads','305136 456126 52652e 35482c 415233',.05,.495,.008,42)
 def tuft(o,h,count):
     for j in range(count):
@@ -133,21 +144,24 @@ def blossom(o,size):
             a=(i+R(-.1,.1)+l*.42)*2*pi/n
             v=V((sin(a),cos(a),0));u=v.cross(Z)
             p=o+v*.035*size
-            d=size*(v*(.79-.177*l)+Z*(.33+.162*l))*R(.91,1.08)
+            d=size*(v*(.891-.21*l)+Z*(.329+.157*l))*R(.86,1.13)+u*.045*size*sin(54*a)
             rows=[]
-            for k in range(18):
-                t=k/17
-                w=size*(.216-l*.018)*max(.004,sin(pi*t))**.69
-                pos=p+d*t+size*(-.095*Z+.053*v)*4*t*(1-t)
-                rows.append([pos+u*w*j+d.cross(u).normalized()*(.47*j*j*w)+Z*j*.013*t*size for j in np.linspace(-1,1,11)])
+            for k in range(26):
+                t=k/25
+                w=size*(.247-l*.023)*max(.004,sin(pi*t))**.561
+                pos=p+d*t+size*(-.067*Z+.081*v)*4*t*(1-t)
+                rows.append([pos+u*w*j+d.cross(u).normalized()*(.47*j*j*w)+Z*j*.058*t*size*sin(i*4.51)+Z*.016*size*sin(t*8+i*4.4)*t for j in np.linspace(-1,1,11)])
             rings(rows,lotus[min(4,l+1 if i%4 else l)],False,False)
             # Hairline fluting inside each petal
             for j in [-.64,-.3,0,.3,.64]:
                 line=[]
                 for t in np.linspace(.09,.95,12):
-                    w=size*(.216-l*.018)*sin(pi*t)**.69
-                    pos=p+d*t+size*(-.095*Z+.053*v)*4*t*(1-t)
-                    line.append(pos+u*w*j+d.cross(u).normalized()*(.47*j*j*w+.00034*size))
+                    w=size*(.247-l*.023)*sin(pi*t)**.561
+                    pos=p+d*t+size*(-.067*Z+.081*v)*4*t*(1-t)
+                    line.append(pos+u*w*j+d.cross(u).normalized()*(.47*j*j*w+.00034*size)+Z*j*.058*t*size*sin(i*4.51)+Z*.016*size*sin(t*8+i*4.4)*t)
+                if j in (-.64,.3) and l==0:
+                    q=line[5]
+                    ball(q,size*.0106,bead,12)
                 tube(line,[size*.00091*sin(pi*k/11) for k in range(12)],lotus[min(4,l+1)],4)
     ball(o+Z*size*.412,(.165*size,.165*size,.1*size),gold,16)
     for i in range(24):
@@ -181,6 +195,9 @@ for h in [-1,1]:
         o=V((x,y,-.082))
         d=V((R(-.71,.71),R(-.42,.42),R(.14,.467)*max(.31,abs(x)-2)))
         leaf(o,d,V((1,0,-.36)),R(.081,.224),Z*R(.025,.22),pick(greys[:5]),cane,9,.35)
-finish('Near bank • leaves')
+foreground=finish('Near bank • leaves')
+# Keep small out-of-focus stems at the lower edges of both telephoto shots.
+for pt in foreground.data.vertices:
+    pt.co.z*=.58 if pt.co.x<0 else .463
 source('forest')
 source('shore')

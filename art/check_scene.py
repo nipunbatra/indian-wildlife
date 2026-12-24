@@ -6,10 +6,10 @@ scene = bpy.context.scene
 train = scene.objects['Train • lift from rump']
 quills = list(train.children)
 cuts = {m.frame: m.camera for m in scene.timeline_markers if m.camera}
-assert sorted(cuts) == [1, 97, 217, 313, 385], 'Check shot times against the web player'
+assert sorted(cuts) == [1, 97, 217, 313, 385, 613, 685], 'Check shot times against the web player'
 assert (scene.frame_start, scene.frame_end, scene.render.fps) == (1, 768, 24)
 assert len(quills) == 157 and all(q.animation_data and q.type == 'MESH' for q in quills)
-assert len(bpy.data.sounds) == 2 and all(s.packed_file for s in bpy.data.sounds)
+assert len(bpy.data.sounds) == 3 and all(s.packed_file for s in bpy.data.sounds)
 assert bpy.data.images['Ocellus • pigment field'].packed_file
 
 poses = {}

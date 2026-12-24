@@ -1,4 +1,4 @@
-# Five camera moves in one continuous 32-second timeline.
+# Seven camera moves in one continuous 32-second timeline.
 C=S.collection.children[0]
 master=S.camera
 light('Elephants • skylight',(-4.65,3.0,4.3),(-5.8,7,1),236,'ffe7c6',5.5)
@@ -19,49 +19,59 @@ def rail(label,path,stop):
         key(camera,'rotation_euler',t,rot)
         key(camera.data,'lens',t,36*v.length/width)
         key(camera.data.dof,'focus_distance',t,v.length)
-    S.timeline_markers.new(label,frame=path[0][0]*24+1).camera=camera
+    S.timeline_markers.new(label,frame=round(path[0][0]*24)+1).camera=camera
     return camera
 
-# The first two moves track right, then the view across the water reverses.
-rail('I • Lotus',[
-    (0,(-3.41,-4.71,1.63),(-2.34,-1.16,.307),2.19),
-    (1.9,(-2.65,-4.34,1.18),(-2.206,-1.16,.365),1.73),
-    (4,(-1.91,-3.69,.823),(-2.086,-1.2,.365),1.38)],2.26)
-rail('II • Shallows',[
-    (4,(-7.73,-2.96,1.92),(-5.59,6.81,1.026),5.29),
-    (6.5,(-5.89,-2.09,1.52),(-5.412,6.53,.982),4.56),
-    (9,(-4.09,-1.13,1.37),(-4.99,6.27,.878),3.49)],2.3)
-rail('III • Chital',[
-    (9,(6.74,-3.2,1.74),(5.15,6.19,1.43),6.17),
-    (11.2,(5.56,-2.63,1.93),(5.12,6.3,1.48),5.97),
-    (13,(4.13,-2.36,2.14),(5.02,6.47,1.462),5.84)],2.3)
-rail('IV • Crown',[
-    (13,(-1.32,-4.41,2.36),(.056,-.546,2.446),1.56),
-    (14.65,(-.23,-4.625,2.556),(.09,-.562,2.416),1.72),
-    (16,(.81,-4.87,2.72),(.151,-.545,2.287),2.23)],2.35)
+# Keep the optical centre close to water or eye level. Most of the movement
+# comes from the animals. A short insert after the reveal shows the shiver.
+rail('I • Waterline',[
+    (0,(-3.13,-6.48,.738),(-2.344,-1.141,.304),1.392),
+    (2,(-2.94,-6.37,.707),(-2.245,-1.182,.341),1.365),
+    (4,(-2.75,-6.21,.676),(-2.167,-1.196,.367),1.323)],2.78)
+rail('II • Drinking',[
+    (4,(-4.46,-6.98,1.393),(-5.47,6.8,1.013),4.535),
+    (5.88,(-4.38,-6.91,1.386),(-5.44,6.54,1.006),4.327),
+    (7.24,(-4.32,-6.83,1.366),(-5.276,6.242,.975),4.192),
+    (9,(-4.21,-6.73,1.34),(-5.232,6.184,.981),4.127)],1.64)
+rail('III • Alarm',[
+    (9,(4.994,-8.39,1.127),(5.296,5.92,1.368),5.93),
+    (10.49,(4.935,-8.27,1.144),(5.286,6.001,1.388),5.93),
+    (11.67,(4.863,-8.18,1.181),(5.267,6.16,1.447),5.838),
+    (13,(4.757,-8.09,1.21),(5.252,6.245,1.454),5.79)],1.25)
+rail('IV • Listening',[
+    (13,(-.813,-5.47,2.368),(.14,-.68,2.452),1.444),
+    (13.69,(-.695,-5.42,2.383),(.151,-.693,2.46),1.4),
+    (14.64,(-.517,-5.344,2.417),(.202,-.735,2.479),1.368),
+    (16,(-.263,-5.262,2.441),(.225,-.68,2.432),1.409)],3.4)
 rail('V • The opening',[
-    (16,(3.18,-5.93,2.04),(.164,.53,1.655),5.41),
-    (17,(2.95,-6.96,2.158),(.147,.41,1.734),5.84),
-    (18.8,(2.02,-9.523,2.47),(.09,.3,2.127),7.81),
-    (20.5,(1.02,-11.63,2.73),(.04,.231,2.33),8.6),
-    (23,(-.202,-13.68,3.25),(.005,.139,2.255),9.66),
-    (25,(-.596,-14.48,3.638),(0,.134,2.227),10.04),
-    (27,(-.653,-14.76,3.81),(-.022,.144,2.231),10.17),
-    (30,(-.42,-15.68,3.966),(-.026,.15,2.131),9.97),
-    (32,(0,-16,3.85),(0,.15,2.13),9.94)],3.4)
+    (16,(4.529,-6.42,1.753),(.181,.52,1.674),5.44),
+    (17.17,(4.039,-7.58,1.848),(.154,.46,1.83),6.245),
+    (18.91,(2.8,-10.12,2.177),(.125,.267,2.186),7.987),
+    (20.64,(1.03,-12.37,2.484),(.062,.255,2.341),8.924),
+    (22.95,(-.38,-14.276,2.887),(.012,.18,2.363),9.856),
+    (25.5,(-.936,-15.721,3.153),(.013,.123,2.288),10.32)],2.95)
 S.timeline_markers.new('Full spread',frame=601)
+rail('VI • Rattle',[
+    (25.5,(.197,-3.85,3.326),(.612,.328,3.376),1.15),
+    (26.88,(.338,-3.842,3.434),(.546,.373,3.451),1.105),
+    (28.5,(.49,-3.807,3.548),(.419,.408,3.535),1.064)],2.265)
+rail('VII • The pool',[
+    (28.5,(-.057,-16.358,3.469),(-.094,.173,2.215),10.622),
+    (30.29,(-.044,-16.43,3.528),(-.06,.174,2.219),10.658),
+    (32,(0,-16.517,3.616),(0,.178,2.229),10.736)],3.54)
 
-score=Path(__file__).resolve().parents[1]/'docs/media/first-light.mp3'
-if score.exists():
-    audio=S.sequence_editor_create().strips.new_sound('First Light • original score',str(score),1,1)
-    bpy.ops.file.pack_all()
-    audio.sound.filepath='//first-light.mp3'
+# Keep the former Ripples cue available, muted. The other two strips
+# reproduce the field mix. Mute channel one to isolate pond ambience.
+media=Path(__file__).resolve().parents[1]/'docs/media'
+strips=S.sequence_editor_create().strips
+sounds=[]
+for i,(name,path,volume) in enumerate([('Still water',media/'first-light.mp3',.32),
+        ('Dawn • water and birds',media/'iii/marsh.mp3',1.),('Ripples',media/'ripples.mp3',1.)],1):
+    sound=strips.new_sound(name,str(path),i,1)
+    sound.volume=volume
+    sound.mute=i==3
+    sounds.append(sound.sound)
+bpy.ops.file.pack_all()
+for sound in sounds:sound.filepath='//'+Path(sound.filepath).name
 S.frame_set(768)
 S.camera=master
-
-second=score.with_name('ripples.mp3')
-if second.exists():
-    audio.mute=True
-    cue=S.sequence_editor.strips.new_sound('Ripples • original score',str(second),2,1)
-    bpy.ops.file.pack_all()
-    cue.sound.filepath='//ripples.mp3'

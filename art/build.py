@@ -11,6 +11,8 @@ S=bpy.context.scene
 S.name="First Light | India"
 S.render.engine='CYCLES'
 S.render.fps=24
+S.render.use_motion_blur=True
+S.render.motion_blur_shutter=.34
 S.frame_end=768
 S.render.resolution_percentage=100
 S.render.resolution_x=7680
@@ -183,7 +185,7 @@ def add_camera(name,pt,target,width,stop=0):
         cam.dof.aperture_blades=9
     return o
 group('01   /   Camera & sunlight')
-S.camera=add_camera('Lake • Master',(0,-16,3.85),(0,.15,2.13),9.8,4.5)
+S.camera=add_camera('Lake • Master',(0,-16,3.85),(0,.15,2.13),10.42,3.18)
 def light(name,pt,target,power,col,size,typ='AREA'):
     l=bpy.data.lights.new(name,typ)
     l.energy=power

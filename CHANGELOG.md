@@ -1,10 +1,23 @@
 # First Light · Visual changelog
 
-[Compare the two editions](https://nipunbatra.github.io/indian-wildlife/#compare=6-12) or [step through the opening](https://nipunbatra.github.io/indian-wildlife/#display). Drag the divider or move it with the arrow keys. Zoom and pan affect both sides together.
+[Compare the lake in versions 12 and 18](https://nipunbatra.github.io/indian-wildlife/#compare=12-18) or [play the matched motion studies](https://nipunbatra.github.io/indian-wildlife/#movement). Both sides of each clip show the same Blender frame from a locked camera. Drag the timeline to inspect a moment, or focus it and use the arrow keys to move by one frame.
+
+## Studies 13–18 · At the waterline
+
+| Study | What changed | Inspect |
+| --- | --- | --- |
+| 13 · Woven eyespots | Replaced smooth ovals with pairs of curved barbs. Each side samples a packed pigment field. The rim breaks up into narrow filaments, and the blue-green colour shifts with viewing angle. | [12 ↔ 13](https://nipunbatra.github.io/indian-wildlife/#compare=12-13,feathers) |
+| 14 · The alert bird | Connected the head to the neck and added breathing, eyelid movement, and a crest that follows each turn. Three bursts of shivering run through the open train with different timing across the quills. | [13 ↔ 14](https://nipunbatra.github.io/indian-wildlife/#compare=13-14,peacock) · [Quills in motion](https://nipunbatra.github.io/indian-wildlife/#movement=feathers) |
+| 15 · At the shallows | Changed trunk curvature through a chain of rotated segments. Added lag to the lower ear folds, separate breathing and weight shifts, patches of mud, bristles and falling drops. Moved the calf to keep the adult’s trunk visible. | [14 ↔ 15](https://nipunbatra.github.io/indian-wildlife/#compare=14-15,elephants) · [Drinking](https://nipunbatra.github.io/indian-wildlife/#movement=elephants) |
+| 16 · A grazing doe | Built a neck joint at the shoulder, an independent head pivot and swivel ears. The doe grazes, then looks up after the stag turns. Smaller spots, pale throat hairs, a moving jaw and tail flicks break up the outline. | [15 ↔ 16](https://nipunbatra.github.io/indian-wildlife/#compare=15-16,chital) · [Grazing](https://nipunbatra.github.io/indian-wildlife/#movement=chital) |
+| 17 · The wooded bank | Planted trees with forked branches and leaf clusters in three bands of haze. Added grass and pebbles underfoot and expanding ripples where trunks disturb the pond. | [16 ↔ 17](https://nipunbatra.github.io/indian-wildlife/#compare=16-17) |
+| 18 · At the waterline | Lowered the cameras, refocused each animal shot and trimmed reeds that obscured the grazing doe. Added motion blur, translucent petals, a close shot of the shivering train and a final wide view. | [17 ↔ 18](https://nipunbatra.github.io/indian-wildlife/#compare=17-18) · [12 ↔ 18](https://nipunbatra.github.io/indian-wildlife/#compare=12-18,feathers) |
+
+The gallery has 153 pairs of wide views. From study 06 onward, the peacock, elephants and chital each have a matching close-up. A fourth view isolates the eyespots from study 12 onward. These add 255 close-up comparisons. The four motion studies use 12 and 18 as the two endpoints.
 
 ## Release 2.0 · The opening
 
-- [Watch the 32-second film](https://nipunbatra.github.io/indian-wildlife/#film). The camera follows the entire [display from 00:16](https://nipunbatra.github.io/indian-wildlife/#film=12,16) without a cut. All 768 frames were rendered in Blender at 3840 × 2160.
+- [Watch the second film](https://nipunbatra.github.io/indian-wildlife/#film=12). The camera follows the entire [display from 00:16](https://nipunbatra.github.io/indian-wildlife/#film=12,16) without a cut. All 768 frames were rendered in Blender at 3840 × 2160.
 - Switch between versions 06 and 12 in the player to compare the camera work at the same timestamp. Both films offer the two original scores, **Ripples** and **Still water**.
 - [Download the packed scene, 4K film and 8K still](https://github.com/nipunbatra/indian-wildlife/releases/tag/v2.0).
 
@@ -21,7 +34,7 @@ Every study has its own Blender render. The new close-ups use matching cameras s
 | 11 · Rising train | Moved the first four cameras closer to water and eye level. The last shot starts from the side of the folded train and arcs back as the feathers rise. | [10 ↔ 11](https://nipunbatra.github.io/indian-wildlife/#compare=10-11) |
 | 12 · Full spread | Reframed the crest and the deer’s feet, extended the sky past the widest angle, filled out the wings and softened glare on the eyespots. | [11 ↔ 12](https://nipunbatra.github.io/indian-wildlife/#compare=11-12) · [06 ↔ 12](https://nipunbatra.github.io/indian-wildlife/#compare=6-12) |
 
-The [fixed-camera study](https://nipunbatra.github.io/indian-wildlife/#display) plays all 217 frames from 385 through 601 at 24 fps. Drag to inspect 49 individual poses. The camera stays still so you can follow individual feathers through the lift and spread.
+The [second edition’s fixed-camera study](docs/media/ii/display.mp4) plays all 217 frames from 385 through 601 at 24 fps. Drag to inspect 49 individual poses. The camera stays still so you can follow individual feathers through the lift and spread.
 
 ## Studies 01–06
 
