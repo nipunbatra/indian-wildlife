@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#091714">
 <title>First Light — Wild India</title>
-<meta name="description" content="A 32-second Blender miniature of an Indian peacock, elephants and chital at dawn. Watch the film, explore the lake and compare twelve renders.">
+<meta name="description" content="An Indian peacock opens its train at a lotus pond with elephants and chital. Watch the 32-second Blender film, move the feathers and compare twelve studies.">
 <meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/ii/social.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
-<script src="app.js?v=3" defer></script>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=4">
+<script src="app.js?v=4" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -26,15 +26,16 @@
 <nav><button data-mode="view">Explore<span> scene</span></button><button data-mode="compare">Compare</button><a href="#changelog">Changelog</a><a href="#studio">Studio</a></nav></header>
 <div class="title"><div><div class="eyebrow"><i></i> Blender short &nbsp; / &nbsp; Edition II</div>
 <h1>First <em>Light</em></h1></div>
-<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Original film <small>00:32</small></span></button>
+<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Play film <small>00:32</small></span></button>
 <a class="trainlink" href="#display"><img src="mark.svg" width="21" height="24" alt="">Open the fan</a></div>
 </div>
 </section>
 <section id="display" class="section opening">
-<div class="eyebrow">Motion study</div>
+<div class="cuebar"><div class="eyebrow">Motion study</div><button id="in-film" class="line"><svg><use href="#play"/></svg> Watch in film <small>00:16</small></button></div>
 <div class="sectiontitle"><h2>The <em>display</em></h2><p>Drag the slider to raise and spread the peacock’s train. Each of the 157 feathers turns on its own pivot.</p></div>
 <div class="fanframe">
 <img id="plumage" width="1344" height="756" src="media/ii/fan/00.webp" loading="lazy" alt="Peacock with folded train by the lake">
+<video id="motion" aria-hidden="true" playsinline muted preload="none" src="media/ii/display.mp4"></video>
 <output id="buffering" role="status"></output>
 </div>
 <div class="transport">
@@ -61,9 +62,10 @@
 <p>Open the scene in Blender to change the light, move a camera or switch between the two scores. The vector print is a separate drawing of the same gathering at night.</p>
 <div class="files">
 <a href="media/ii/first-light-8k.jpg" download>Full spread <small>8K JPG</small></a>
-<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light-4K.mp4">Original film <small>4K MP4</small></a>
-<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light.blend">Original scene <small>BLEND</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v2.0/First-Light-II-4K.mp4">The opening <small>4K MP4</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v2.0/First-Light-II.blend">Blender scene <small>BLEND</small></a>
 <a href="media/blue-hour.svg" download>The Blue Hour <small>SVG</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/tag/v1.0" class="prior">Original edition <small>Version 06</small></a>
 </div></div>
 <a class="print" href="media/blue-hour.svg" target="_blank" rel="noopener"><img loading="lazy" alt="The Blue Hour, a vector print with a peacock, two elephants, lotus borders and a starry arch" src="media/blue-hour.svg"></a>
 </section>
@@ -71,8 +73,13 @@
 <footer><a class="brand" href="#top"><img width="32" height="38" src="mark.svg" alt="">Wild India</a><a class="line" href="https://github.com/nipunbatra/indian-wildlife">Source on GitHub <svg><use href="#arrow"/></svg></a></footer>
 <dialog id="film" aria-label="First Light film">
 <div class="player">
-<div class="bar"><h3>First <em>Light</em></h3><button class="close" aria-label="Close film"><svg><use href="#cross"/></svg></button></div>
-<video controls playsinline preload="none" poster="media/ii/cover.webp" src="media/first-light.mp4" aria-label="First Light, a wildlife film with instrumental music"></video>
+<div class="bar"><h3>First <em>Light</em></h3>
+<select id="cut" aria-label="Film version">
+<option value="12">12 · The opening</option>
+<option value="6">06 · Original</option>
+</select>
+<button class="close" aria-label="Close film"><svg><use href="#cross"/></svg></button></div>
+<video controls playsinline preload="none" poster="media/ii/cover.webp" src="media/ii/first-light.mp4" aria-label="First Light, a wildlife film with instrumental music"></video>
 <div class="scores"><span class="eyebrow">Score</span><button data-score="first-light" aria-pressed="true">Ripples</button><button data-score="dawn" aria-pressed="false">Still water</button>
 <button id="quiet" aria-pressed="false">Mute</button></div>
 <div class="chapters" aria-label="Jump to shot"></div>

@@ -16,7 +16,7 @@ const revisions = [
   ['Full spread', 'Widened the camera path to keep the crest, antlers and feet in view. Softer highlights reveal detail in the outer eyespots.']
 ];
 const frames = [['lotus','Lotus'],['elephants','Elephants'],['chital','Chital'],['crown','Peacock'],['lake','Full lake']];
-const video=$('video'), film=$('#film'), viewer=$('#viewer'), bench=$('.bench'), stage=$('.stage');
+const video=$('#film video'), film=$('#film'), viewer=$('#viewer'), bench=$('.bench'), stage=$('.stage');
 const before=$('#before'), after=$('#after'), divider=$('#divider'), left=$('#left'), right=$('#right'), angle=$('#angle');
 const latest=revisions.length;
 let detail='wide';
@@ -31,7 +31,7 @@ for(const [i,[name,note]] of revisions.entries()){
   for(const s of [left,right])s.add(new Option(fmt(i+1)+'  ·  '+name,i+1));
   const btn=document.createElement('button');
   btn.innerHTML='<small>'+fmt(i+1)+'</small><img loading="lazy" alt="" src="media/thumbs/'+fmt(i+1)+'.webp"><strong>'+name+'</strong><span>'+note+'</span>'+icon('split');
-  const start=i===0?1:i, end=i===0?2:i+1;
+  const start=i===0?1:i===11?6:i, end=i===0?2:i+1;
   btn.title='Compare '+fmt(start)+' with '+fmt(end);
   btn.onclick=()=>{
     left.value=start;
@@ -39,8 +39,6 @@ for(const [i,[name,note]] of revisions.entries()){
     detail=({7:'peacock',9:'elephants'})[end]||'wide';
     openView('compare');
   };
-  if(end===12)btn.onclick=()=>{left.value=6;right.value=12;detail='wide';openView('compare')};
-  if(end===12)btn.title='Compare 06 with 12';
   $(i<6?'#earlier':'#versions').prepend(btn);
 }
 left.value=6;right.value=latest;
@@ -60,7 +58,11 @@ function edition(n){
 function loadInto(el,url,seq){
   const pic=new Image();
   pic.src=url;
-  return pic.decode().then(()=>{if(seq===change)el.src=url});
+  return pic.decode().then(()=>{
+    if(seq!==change)return;
+    el.src=url;
+    return el.decode();
+  });
 }
 function highRes(seq){
   if((compare&&detail!=='wide')||zoom<=1.4||(!compare&&(shot!=='lake'||+angle.value)))return;
@@ -228,25 +230,84 @@ stage.onwheel=e=>{e.preventDefault();magnify(Math.exp(clamp(-e.deltaY*.002,-.4,.
 stage.ondblclick=e=>{if(!divider.contains(e.target))magnify(zoom>1?1/zoom:2,e.clientX,e.clientY)};
 new ResizeObserver(transform).observe(stage);
 all('.close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+const cut=$('#cut');
+const chapters={
+  6:[[0,'Lotus'],[5,'Elephants'],[11,'Chital'],[16,'Peacock'],[22,'Full lake']],
+  12:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25,'Full fan']]
+};
+let score='first-light', cue=null;
 function playFilm(){
   $('.notice').textContent='';
-  video.play().catch(e=>{if(e.name!=='AbortError')$('.notice').textContent='Press play to start the film.'});
+  video.play().catch(e=>{
+    if(e.name==='NotAllowedError')$('.notice').textContent='Press play to start the film.';
+  });
 }
-$('#watch').onclick=()=>{film.showModal();video.currentTime=0;playFilm()};
-film.onclose=()=>video.pause();
-video.onerror=()=>{$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.'};
-all('[data-score]').forEach(b=>b.onclick=()=>{
-  video.muted=false;
-  if(b.getAttribute('aria-pressed')==='true')return;
-  const resume=!video.paused, t=video.ended?0:video.currentTime;
-  video.onloadedmetadata=()=>{
-    video.onloadedmetadata=null;
-    if(t>0 && film.open)video.currentTime=t;
-  };
+function highlightShot(){
+  const index=chapters[cut.value].findLastIndex(([t])=>video.currentTime>=t);
+  all('.chapters button').forEach((b,i)=>{
+    b.classList.toggle('playing',i===index);
+    if(i===index)b.setAttribute('aria-current','true');
+    else b.removeAttribute('aria-current');
+  });
+}
+function filmRoute(t){
+  setRoute('film'+(t||cut.value==='6'?'='+cut.value+(t?','+Math.floor(t):''):''));
+}
+function seek(t){
+  if(video.readyState>=1){
+    cue=null;
+    video.currentTime=t;
+  }else cue=t;
+}
+function loadCut(version,time,resume){
+  cut.value=version;
+  const prefix=version===12?'media/ii/':'media/';
+  const source=prefix+score+'.mp4';
+  $('.notice').textContent='';
+  $('.chapters').replaceChildren();
+  for(const [t,name] of chapters[version]){
+    const jump=document.createElement('button');
+    jump.innerHTML='<small>00:'+fmt(t)+'</small>'+name;
+    jump.onclick=()=>{seek(t);filmRoute(t);playFilm()};
+    $('.chapters').append(jump);
+  }
   video.preload='auto';
-  video.src='media/'+b.dataset.score+'.mp4';
-  pressed('[data-score]',el=>el===b);
+  if(!time)video.poster=prefix+'cover.webp';
+  else video.removeAttribute('poster');
+  if(video.getAttribute('src')!==source||video.error){
+    video.src=source;
+  }
+  seek(time);
+  highlightShot();
   if(resume)playFilm();
+  else video.pause();
+}
+function openFilm(version=12,time=0,autoplay=true){
+  fanStop();
+  if(!film.open)film.showModal();
+  loadCut(version,time,autoplay);
+  filmRoute(time);
+}
+function switchCut(version){
+  const t=cue??(video.ended?0:video.currentTime);
+  loadCut(version,t,!video.paused);
+  filmRoute(t);
+}
+video.onloadedmetadata=()=>{
+  if(cue!==null&&film.open)seek(cue);
+};
+video.ontimeupdate=highlightShot;
+video.onplaying=()=>$('.notice').textContent='';
+video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.';
+$('#watch').onclick=()=>openFilm();
+$('#in-film').onclick=()=>openFilm(12,16);
+cut.onchange=()=>switchCut(+cut.value);
+film.onclose=()=>{video.pause();cue=null;setRoute('')};
+all('[data-score]').forEach(b=>b.onclick=()=>{
+  if(score===b.dataset.score)return;
+  score=b.dataset.score;
+  pressed('[data-score]',el=>el===b);
+  switchCut(+cut.value);
 });
 $('#quiet').onclick=()=>{video.muted=!video.muted;if(!video.volume)video.volume=1};
 video.onvolumechange=()=>{
@@ -263,6 +324,7 @@ function updateLink(){
   setRoute(compare?'compare='+left.value+'-'+right.value+(detail==='wide'?'':','+detail):'view='+shot+(+angle.value?','+angle.value:''));
 }
 function followLink(){
+  const f=location.hash.match(/^#film(?:=(6|12)(?:,([0-9]|[12][0-9]|3[01]))?)?$/);
   const c=location.hash.match(/^#compare(?:=([1-9]|1[0-2])-([1-9]|1[0-2])(?:,(peacock|elephants|chital))?)?$/);
   const v=location.hash.match(/^#view=([a-z]+)(?:,(-?[0-9]))?$/);
   if(c){
@@ -270,26 +332,12 @@ function followLink(){
     detail=c[3]||'wide';openView('compare');
   }else if(v&&frames.some(([name])=>name===v[1])){
     shot=v[1];openView('view');angle.value=v[2]||0;show();
-  }else if(location.hash==='#film'){
-    film.showModal();
+  }else if(f){
+    openFilm(+(f[1]||12),+(f[2]||0),false);
   }
 }
 viewer.onclose=()=>setRoute('');
-film.addEventListener('close',()=>setRoute(''));
-$('#watch').addEventListener('click',()=>setRoute('film'));
 window.addEventListener('hashchange',followLink);
-
-const starts=[0,5,11,16,22];
-for(const [i,[,name]] of frames.entries()){
-  const jump=document.createElement('button');
-  jump.innerHTML='<small>00:'+fmt(starts[i])+'</small>'+name;
-  jump.onclick=()=>{video.currentTime=starts[i];playFilm()};
-  $('.chapters').append(jump);
-}
-video.ontimeupdate=()=>{
-  const index=starts.findLastIndex(t=>video.currentTime>=t);
-  all('.chapters button').forEach((b,i)=>b.classList.toggle('playing',i===index));
-};
 
 /* Fixed-camera study. Load the requested position first, then nearby ones.
    The displayed image stays in place until the replacement has decoded. */
@@ -318,44 +366,76 @@ function anticipate(n){
     if(i>=0&&i<=48)fanFrame(i).catch(()=>{});
   }
 }
+const motion=$('#motion'), statusLine=$('#buffering');
+let liveTick;
 function fanStop(){
   playing=false;
   clearTimeout(ticker);
+  cancelAnimationFrame(liveTick);
+  motion.pause();
+  statusLine.textContent='';
   toggle.innerHTML=icon('play');
   toggle.setAttribute('aria-label',+scrub.value===48?'Replay the opening':'Open the train');
 }
+function position(n){
+  const step=Math.round(n);
+  scrub.value=step;
+  scrub.style.setProperty('--fill',n/48*100+'%');
+  const desc=step===0?'Folded':step<=13?'Rising':step<43?'Spreading':'Full display';
+  scrub.setAttribute('aria-valuetext',desc+', step '+(step+1)+' of 49');
+  plumage.alt='Peacock train, '+desc.toLowerCase();
+}
 async function pose(n){
   const request=++edit;
-  scrub.value=n;
-  scrub.style.setProperty('--fill',n/48*100+'%');
-  const desc=n===0?'Folded':n<=13?'Rising':n<43?'Spreading':'Full display';
-  scrub.setAttribute('aria-valuetext',desc+', step '+(n+1)+' of 49');
-  const status=$('#buffering');
-  const wait=setTimeout(()=>{if(request===edit)status.textContent='Loading the next pose…'},400);
+  position(n);
+  const wait=setTimeout(()=>{if(request===edit)statusLine.textContent='Loading the next pose…'},400);
   try{
     const image=await fanFrame(n);
     if(edit!==request)return;
-    status.textContent='';
+    statusLine.textContent='';
     plumage.src=image.src;
-    plumage.alt='Peacock train, '+desc.toLowerCase();
+    motion.classList.remove('visible');
     anticipate(n);
     if(playing){
       if(n===48)fanStop();
-      else ticker=setTimeout(()=>pose(n+1),128);
-    }
+      else ticker=setTimeout(()=>pose(n+1),9000/48);
+    }else toggle.setAttribute('aria-label',n===48?'Replay the opening':'Open the train');
   }catch{
     if(request===edit){
       fanStop();
-      status.textContent='Pose unavailable. Move the slider to try again.';
+      statusLine.textContent='Pose unavailable. Move the slider to try again.';
     }
   }finally{clearTimeout(wait)}
 }
-toggle.onclick=()=>{
+// Playback uses all 217 frames. Scrubbing uses smaller individual renders
+// so dragging on a phone does not require a new video seek at every step.
+function trackMotion(){
+  if(!playing)return;
+  position(Math.min(motion.currentTime/9,1)*48);
+  liveTick=requestAnimationFrame(trackMotion);
+}
+motion.onended=()=>{position(48);fanStop()};
+motion.onerror=()=>{cancelAnimationFrame(liveTick);if(playing)pose(+scrub.value)};
+toggle.onclick=async()=>{
   if(playing){fanStop();return}
   playing=true;
   toggle.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg>';
   toggle.setAttribute('aria-label','Pause the opening');
-  pose(+scrub.value>=48?0:+scrub.value);
+  const n=+scrub.value===48?0:+scrub.value;
+  if(motion.error||!motion.canPlayType('video/mp4'))return pose(n);
+  const request=++edit;
+  position(n);
+  const wait=setTimeout(()=>{if(request===edit&&playing)statusLine.textContent='Loading the opening…'},550);
+  try{
+    motion.currentTime=n*9/48;
+    await motion.play();
+    if(request!==edit||!playing)return;
+    statusLine.textContent='';
+    motion.classList.add('visible');
+    trackMotion();
+  }catch{
+    if(request===edit&&playing)pose(n);
+  }finally{clearTimeout(wait)}
 };
 $('#rewind').onclick=()=>{fanStop();pose(0)};
 scrub.oninput=()=>{fanStop();pose(+scrub.value)};
