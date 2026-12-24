@@ -1,6 +1,6 @@
 # First Light · Wild India
 
-[Compare movement](https://nipunbatra.github.io/indian-wildlife/#movement) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Compare 12 and 18](https://nipunbatra.github.io/indian-wildlife/#compare=12-18) · [Changelog](CHANGELOG.md) · [Previous edition](https://github.com/nipunbatra/indian-wildlife/releases/tag/v2.0)
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film) · [Compare movement](https://nipunbatra.github.io/indian-wildlife/#movement) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Compare 12 and 18](https://nipunbatra.github.io/indian-wildlife/#compare=12-18) · [Changelog](CHANGELOG.md) · [4K film, 8K still and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v3.0)
 
 ![Indian peacock displaying its train at a lotus pond, with elephants and chital on the banks](docs/media/iii/social.jpg)
 
@@ -8,7 +8,11 @@ At the edge of a pond, an elephant calf dips its trunk. Across the water, a doe 
 
 *At the waterline* is a Blender animation. The shots, surfaces, animal behaviour and sound design are interpretations of a wildlife documentary. All models, foliage, cameras, pigments and motion are generated from the scripts in this repository.
 
+The finished cut runs for 32 seconds. Blender Cycles rendered all 768 frames at 3840 × 2160. [Download the 4K master](https://github.com/nipunbatra/indian-wildlife/releases/download/v3.0/First-Light-III-4K.mp4) or watch at 1080p in the browser. The models retain a sculpted look, especially around the elephants’ feet and the chital’s muzzles.
+
 ## Explore
+
+- Jump to [the fan opening](https://nipunbatra.github.io/indian-wildlife/#film=18,16) or [the feather tremor](https://nipunbatra.github.io/indian-wildlife/#film=18,25.5). Use the film menu to change between 06, 12 and 18 at the same time. Choose **Pond only** in 18 to listen without music.
 
 - [Compare movement](https://nipunbatra.github.io/indian-wildlife/#movement) in versions 12 and 18. Watch the [calf](https://nipunbatra.github.io/indian-wildlife/#movement=elephants), [doe](https://nipunbatra.github.io/indian-wildlife/#movement=chital), [peacock](https://nipunbatra.github.io/indian-wildlife/#movement=peacock) or [quills](https://nipunbatra.github.io/indian-wildlife/#movement=feathers) at the same moment from a fixed camera. Press the 1× button for half or quarter speed. Pause and focus the slider to step through by frame.
 - [The display](https://nipunbatra.github.io/indian-wildlife/#display) uses a fixed camera. Play all 217 frames at 24 fps or drag across 49 stills to follow individual quills.
@@ -21,7 +25,7 @@ At the edge of a pond, an elephant calf dips its trunk. Across the water, a doe 
 
 ## Inside the scene
 
-The Blender scene opens on the wide view. Go to frame 1 to play from the start. Each of the 157 display feathers has its own mesh, pivot, spread angle, twist and timing. A parent control raises the train from the rump. The trunks use three shape keys derived from rotations along a centreline. Ear rims and ribcages have separate timing. The doe can turn from the shoulder, level her muzzle and swivel her ears. The spots on the chital are painted into the coat using vertex colours. The animals stay on their respective banks.
+The [Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/download/v3.0/First-Light-III.blend) opens on the wide view. Go to frame 1 to play from the start. Each of the 157 display feathers has its own mesh, pivot, spread angle, twist and timing. A parent control raises the train from the rump. The trunks use three shape keys derived from rotations along a centreline. Ear rims and ribcages have separate timing. The doe can turn from the shoulder, level her muzzle and swivel her ears. The spots on the chital are painted into the coat using vertex colours. The animals stay on their respective banks.
 
 | Time | Frame | Camera movement |
 | --- | --- | --- |

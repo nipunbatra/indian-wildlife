@@ -109,6 +109,8 @@ button:disabled{opacity:.4;cursor:default}
 }
 .chapters{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;width:100%;border-top:1px solid var(--stroke);padding-top:13px}
 .chapters:has(:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}
+@media(min-width:651px){.chapters:has(:nth-child(7)){grid-template-columns:repeat(7,1fr)}}
+@media(min-width:355px) and (max-width:650px){.chapters:has(:nth-child(7):last-child){grid-template-columns:repeat(4,1fr)}}
 .chapters button{text-align:left;font-size:14px;color:var(--muted);padding-block:4px;line-height:1.5}
 .chapters small{letter-spacing:.07em;display:block;color:inherit;font-size:11px}
 .chapters .playing,.chapters button:hover{color:var(--gold)}

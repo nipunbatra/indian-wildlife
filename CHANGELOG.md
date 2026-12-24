@@ -2,6 +2,15 @@
 
 [Compare the lake in versions 12 and 18](https://nipunbatra.github.io/indian-wildlife/#compare=12-18) or [play the matched motion studies](https://nipunbatra.github.io/indian-wildlife/#movement). Both sides of each clip show the same Blender frame from a locked camera. Drag the timeline to inspect a moment, or focus it and use the arrow keys to move by one frame.
 
+## Release 3.0 · At the waterline
+
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film) · [4K film, 16-bit 8K still and editable Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v3.0)
+
+- Seven camera moves follow the lotus, the elephants, the chital and the peacock. The [opening](https://nipunbatra.github.io/indian-wildlife/#film=18,16) plays uninterrupted before a [macro view of the train](https://nipunbatra.github.io/indian-wildlife/#film=18,25.5).
+- Rendered 768 frames in Cycles at 3840 × 2160 and 24 fps. The browser plays 1080p and preserves the playhead when switching between 06, 12 and 18.
+- **Field mix** combines generated pond sounds with a quiet mix of the original **Still water** score. **Pond only** leaves just the water and birds. Both sources were made with OpenAI Sound.
+- Compare movement at full, half or quarter speed. On a phone the two views stack vertically.
+
 ## Studies 13–18 · At the waterline
 
 | Study | What changed | Inspect |

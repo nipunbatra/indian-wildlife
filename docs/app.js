@@ -259,7 +259,8 @@ all('.close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
 const cut=$('#cut');
 const chapters={
   6:[[0,'Lotus'],[5,'Elephants'],[11,'Chital'],[16,'Peacock'],[22,'Full lake']],
-  12:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25,'Full fan']]
+  12:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25,'Full fan']],
+  18:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']]
 };
 let score='first-light', cue=null;
 function playFilm(){
@@ -277,7 +278,8 @@ function highlightShot(){
   });
 }
 function filmRoute(t){
-  setRoute('film'+(t||cut.value==='6'?'='+cut.value+(t?','+Math.floor(t):''):''));
+  const halfSecond=Math.floor(t*2)/2;
+  setRoute('film='+cut.value+(halfSecond?','+halfSecond:''));
 }
 function seek(t){
   if(video.readyState>=1){
@@ -287,7 +289,9 @@ function seek(t){
 }
 function loadCut(version,time,resume){
   cut.value=version;
-  const prefix=version===12?'media/ii/':'media/';
+  const prefix=({6:'media/',12:'media/ii/',18:'media/iii/'})[version];
+  $('[data-score="first-light"]').textContent=version===18?'Field mix':'Ripples';
+  $('[data-score="dawn"]').textContent=version===18?'Pond only':'Still water';
   const source=prefix+score+'.mp4';
   $('.notice').textContent='';
   $('.chapters').replaceChildren();
@@ -308,7 +312,7 @@ function loadCut(version,time,resume){
   if(resume)playFilm();
   else video.pause();
 }
-function openFilm(version=12,time=0,autoplay=true){
+function openFilm(version=18,time=0,autoplay=true){
   stopPair();fanStop();
   if(!film.open)film.showModal();
   loadCut(version,time,autoplay);
@@ -326,7 +330,7 @@ video.ontimeupdate=highlightShot;
 video.onplaying=()=>$('.notice').textContent='';
 video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.';
 $('#watch').onclick=()=>openFilm();
-$('#in-film').onclick=()=>openFilm(12,16);
+$('#in-film').onclick=()=>openFilm(18,16);
 cut.onchange=()=>switchCut(+cut.value);
 film.onclose=()=>{video.pause();cue=null;setRoute('')};
 all('[data-score]').forEach(b=>b.onclick=()=>{
@@ -356,7 +360,7 @@ function followLink(){
     $('#movement').scrollIntoView();
     return;
   }
-  const f=location.hash.match(/^#film(?:=(6|12)(?:,([0-9]|[12][0-9]|3[01]))?)?$/);
+  const f=location.hash.match(/^#film(?:=(6|12|18)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
   const c=location.hash.match(/^#compare(?:=([1-9]|1[0-8])-([1-9]|1[0-8])(?:,(peacock|elephants|chital|feathers))?)?$/);
   const v=location.hash.match(/^#view=([a-z]+)(?:,(-?[0-9]))?$/);
   if(c){
@@ -365,7 +369,7 @@ function followLink(){
   }else if(v&&frames.some(([name])=>name===v[1])){
     shot=v[1];openView('view');angle.value=v[2]||0;show();
   }else if(f){
-    openFilm(+(f[1]||12),+(f[2]||0),false);
+    openFilm(+(f[1]||18),+(f[2]||0),false);
   }
 }
 viewer.onclose=()=>{
