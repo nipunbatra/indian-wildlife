@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#091714">
 <title>First Light — Wild India</title>
-<meta name="description" content="A 32-second Blender miniature of an Indian peacock, elephants and chital at dawn. Watch the film, explore the lake and compare six renders.">
-<meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/social.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2">
-<script src="app.js?v=2" defer></script>
+<meta name="description" content="A 32-second Blender miniature of an Indian peacock, elephants and chital at dawn. Watch the film, explore the lake and compare twelve renders.">
+<meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/ii/social.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=3">
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -21,13 +21,28 @@
 </defs></svg>
 <main>
 <section class="hero" id="top">
-<picture><source media="(max-width:760px)" srcset="media/small.webp"><img src="media/cover.webp" alt="A blue peacock displays its fan between elephants and spotted deer on the shores of a lotus pond at sunrise." fetchpriority="high"></picture>
+<picture><source media="(max-width:760px)" srcset="media/ii/small.webp"><img src="media/ii/cover.webp" alt="A blue peacock displays its fan between elephants and spotted deer on the shores of a lotus pond at sunrise." fetchpriority="high"></picture>
 <header><a class="brand" href="#top"><img width="37" height="43" src="mark.svg" alt="">Wild India</a>
-<nav><button data-mode="view">Explore<span> scene</span></button><button data-mode="compare">Compare</button><a href="#studio">Studio</a></nav></header>
-<div class="title"><div><div class="eyebrow"><i></i> A Blender short</div>
+<nav><button data-mode="view">Explore<span> scene</span></button><button data-mode="compare">Compare</button><a href="#changelog">Changelog</a><a href="#studio">Studio</a></nav></header>
+<div class="title"><div><div class="eyebrow"><i></i> Blender short &nbsp; / &nbsp; Edition II</div>
 <h1>First <em>Light</em></h1></div>
-<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Play film <small>00:32</small></span></button>
-<button class="open" data-mode="view" aria-label="Explore the scene"><svg><use href="#expand"/></svg></button></div>
+<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Original film <small>00:32</small></span></button>
+<a class="trainlink" href="#display"><img src="mark.svg" width="21" height="24" alt="">Open the fan</a></div>
+</div>
+</section>
+<section id="display" class="section opening">
+<div class="eyebrow">Motion study</div>
+<div class="sectiontitle"><h2>The <em>display</em></h2><p>Drag the slider to raise and spread the peacock’s train. Each of the 157 feathers turns on its own pivot.</p></div>
+<div class="fanframe">
+<img id="plumage" width="1344" height="756" src="media/ii/fan/00.webp" loading="lazy" alt="Peacock with folded train by the lake">
+<output id="buffering" role="status"></output>
+</div>
+<div class="transport">
+<button type="button" id="fanplay" aria-label="Open the train"><svg><use href="#play"/></svg></button>
+<label for="spread">Folded</label>
+<input id="spread" type="range" min="0" max="48" value="0" aria-valuetext="Folded, step 1 of 49" aria-label="Train opening sequence">
+<span>Full fan</span>
+<button type="button" id="rewind" aria-label="Reset to folded train" title="Reset to folded train"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button>
 </div>
 </section>
 <section id="studio" class="section">
@@ -35,18 +50,19 @@
 <div class="sectiontitle"><h2>On the <em>lake</em></h2><p>Choose a frame to look closer. In the wide shot, move the camera to see around the peacock’s fan.</p></div>
 <div class="roll" id="roll"></div>
 </section>
-<section class="section log">
-<div class="eyebrow">Changelog</div><div class="sectiontitle"><h2>Six <em>iterations</em></h2>
+<section id="changelog" class="section log">
+<div class="eyebrow">Changelog</div><div class="sectiontitle"><h2>Twelve <em>iterations</em></h2>
 <button class="line" data-mode="compare"><svg><use href="#split"/></svg> Compare versions</button></div>
 <div class="versions" id="versions"></div>
+<details class="archive"><summary>Earlier studies &nbsp; 01–06</summary><div class="versions" id="earlier"></div></details>
 </section>
 <section class="section finals">
 <div><div class="eyebrow">From the studio</div><h2>Take it <em>home</em></h2>
 <p>Open the scene in Blender to change the light, move a camera or switch between the two scores. The vector print is a separate drawing of the same gathering at night.</p>
 <div class="files">
-<a href="media/first-light-8k.jpg" download>Sunrise at the lake <small>8K JPG</small></a>
-<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light-4K.mp4">First Light <small>4K MP4</small></a>
-<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light.blend">Animated scene <small>BLEND</small></a>
+<a href="media/ii/first-light-8k.jpg" download>Full spread <small>8K JPG</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light-4K.mp4">Original film <small>4K MP4</small></a>
+<a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v1.0/First-Light.blend">Original scene <small>BLEND</small></a>
 <a href="media/blue-hour.svg" download>The Blue Hour <small>SVG</small></a>
 </div></div>
 <a class="print" href="media/blue-hour.svg" target="_blank" rel="noopener"><img loading="lazy" alt="The Blue Hour, a vector print with a peacock, two elephants, lotus borders and a starry arch" src="media/blue-hour.svg"></a>
@@ -56,7 +72,7 @@
 <dialog id="film" aria-label="First Light film">
 <div class="player">
 <div class="bar"><h3>First <em>Light</em></h3><button class="close" aria-label="Close film"><svg><use href="#cross"/></svg></button></div>
-<video controls playsinline preload="none" poster="media/cover.webp" src="media/first-light.mp4" aria-label="First Light, a wildlife film with instrumental music"></video>
+<video controls playsinline preload="none" poster="media/ii/cover.webp" src="media/first-light.mp4" aria-label="First Light, a wildlife film with instrumental music"></video>
 <div class="scores"><span class="eyebrow">Score</span><button data-score="first-light" aria-pressed="true">Ripples</button><button data-score="dawn" aria-pressed="false">Still water</button>
 <button id="quiet" aria-pressed="false">Mute</button></div>
 <div class="chapters" aria-label="Jump to shot"></div>
@@ -76,7 +92,11 @@
 <div class="exploreOnly viewbar">
 <div class="angle"><span class="eyebrow">Angle</span><input id="angle" aria-label="Camera angle in degrees" type="range" min="-9" max="9" step="1" value="0"><output id="deg">0°</output></div>
 <div class="choices"></div>
-<a id="original" href="media/first-light-8k.jpg" download class="line" aria-label="Download this view"><svg><use href="#save"/></svg><span>8K</span></a>
+<a id="original" href="media/ii/first-light-8k.jpg" download class="line" aria-label="Download this view"><svg><use href="#save"/></svg><span>8K</span></a>
+</div>
+<div class="compareOnly lenses" role="group" aria-label="Comparison subject">
+<button data-detail="wide" aria-pressed="true">Full lake</button><button data-detail="peacock">Peacock</button>
+<button data-detail="elephants">Elephants</button><button data-detail="chital">Chital</button>
 </div>
 <div class="compareOnly comparing"><label>Left<select id="left" aria-label="Left version"></select></label>
 <button id="swap" aria-label="Swap sides">⇄</button><label>Right<select id="right" aria-label="Right version"></select></label></div>

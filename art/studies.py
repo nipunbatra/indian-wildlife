@@ -1,0 +1,42 @@
+"""Matched camera plates. Pass paths to the original and six revision scenes, in order."""
+from pathlib import Path
+import sys
+import bpy
+from mathutils import Vector
+
+root = Path(__file__).resolve().parents[1] / 'docs/media/details'
+root.mkdir(parents=True, exist_ok=True)
+studies = [
+    ('peacock', (.66,-5.72,2.525), (.076,-.562,2.387), 2.07),
+    ('elephants', (-5.74,-1.28,1.52), (-5.36,6.391,.987), 3.953),
+    ('chital', (5.64,-2.51,2.15), (5.048,6.161,1.439), 5.599)
+]
+for rev, path in enumerate(sys.argv[sys.argv.index('--')+1:], start=6):
+    bpy.ops.wm.open_mainfile(filepath=str(Path(path).resolve()))
+    s = bpy.context.scene
+    s.timeline_markers.clear()
+    s.frame_set(477 if rev == 11 else 768)
+    s.camera = s.objects['Lake • Master']
+    c = s.camera
+    c.data.dof.aperture_fstop = 3.8
+    s.render.use_persistent_data = True
+    s.render.resolution_x, s.render.resolution_y = 2240, 1260
+    s.render.image_settings.file_format = 'WEBP'
+    s.render.image_settings.quality = 92
+    s.render.image_settings.color_depth = '8'
+    s.cycles.denoising_use_gpu = True
+    s.cycles.samples = 16
+    if sys.platform == 'darwin':
+        p = bpy.context.preferences.addons['cycles'].preferences
+        p.compute_device_type = 'METAL'
+        p.refresh_devices()
+        for d in p.devices:
+            d.use = d.type == 'METAL'
+    for name, position, target, width in studies:
+        c.location = position
+        focus = Vector(target) - c.location
+        c.rotation_euler = focus.to_track_quat('-Z','Y').to_euler()
+        c.data.dof.focus_distance = focus.length
+        c.data.lens = 36 * focus.length / width
+        s.render.filepath = str(root / f'{rev:02d}-{name}.webp')
+        bpy.ops.render.render(write_still=True)

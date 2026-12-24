@@ -15,11 +15,11 @@ cols=[]
 rows=[]
 for z in np.linspace(-6,19,64):
     row=[]
-    for x in np.linspace(-62,62,201):
+    for x in np.linspace(-128,128,401):
         row.append((x,47,z))
         rr=math.hypot(x-sunxy[0],z-sunxy[1])
         t=min(1,max(0,(z-.3)/12))
-        color=np.array([1.71,.714,.18])*(1-t)+np.array([.059,.22,.34])*t
+        color=np.array([1.54,.673,.18])*(1-t)+np.array([.059,.22,.34])*t
         color+=np.array([1,.61,.22])*6.8*exp(-rr*.53)
         cols.append((*color,1))
     rows.append(row)
@@ -37,12 +37,18 @@ source('woodland')
 random.seed(94)
 # Distant egrets
 birdmat=glow('Distant wings','573b2d',.8)
+flock=rig('Passing egrets',(0,0,0))
 for i in range(9):
     o=V((R(5.45,9.83),14,R(2.86,4.08)))
     for h in [-1,1]:
-        d=R(.095,.24)
+        d=R(.104,.195)
         tube([o,o+V((h*d*.44,0,.067)),o+V((d*h,0,R(.008,.136)))],[.012,.019,.0001],birdmat,6,4)
-flock=finish('Nine egrets')
+    wing=finish('Glide • %02d'%i,flock)
+    wing.data.transform(Matrix.Translation(-o))
+    wing.location=o
+    wing.scale=(.87,1,.76)
+    for beat in range(110):
+        key(wing,'scale',beat*.3,(.87+.087*sin(i*1.6+beat*2.7),1,.45+.81*sin(beat*2.7+i*1.6)))
 for t,x in [(0,0),(32,-4.4)]:key(flock,'location',t,(x,0,.08*x))
 group('07   /   Water • brass & slate')
 water=mat('Rippled jade','16433e',.46,.18,0,0,0,.37)

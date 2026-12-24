@@ -26,6 +26,7 @@ S.cycles.sample_clamp_indirect=3
 S.cycles.samples=48
 S.cycles.adaptive_threshold=.025
 S.cycles.use_denoising=True
+S.cycles.denoising_use_gpu=True
 S.view_settings.look='AgX - Medium High Contrast'
 S.world=bpy.data.worlds.new('Skylight')
 S.world.use_nodes=True
@@ -197,8 +198,8 @@ def light(name,pt,target,power,col,size,typ='AREA'):
     return o
 light('Dawn • rim',(-8,8,6),(0,0,0),5.4,'ffb65e',7,'SUN')
 light('Silk • soft key',(-4,-5,6),(0,0,1.6),455,'fff0d2',4)
-light('Water • bounce',(4,-3,3),(0,0,1.65),247,'bbebff',3)
-light('Amber • edge',(-1,2,5),(0,0,2),440,'ffbe69',3)
+light('Water • bounce',(4,-3,3),(0,0,1.65),285,'bbebff',3)
+light('Amber • edge',(-1,2,5),(0,0,2),369,'ffbe69',3)
 gold=mat('Brushed gold','f5b645',.71,.3,.09,80)
 bright=mat('Champagne','ffe397',.62,.27,.17)
 ink=mat('Obsidian','071221',.1,.2,glaze=.4)

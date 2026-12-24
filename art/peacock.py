@@ -7,7 +7,7 @@ for h in (-1,1):
     y=-.43+h*.061
     tube([(x,y,.476),(x*.96,y+.128,.782),(x*.94,y+.076,.846),(x*.94,y,.99)],[.024,.019,.032,.067],scale[1],12,4)
     for j in range(18):
-        ball((x,y+.0069*j-.009,.499+.0159*j),(.019,.015,.0085),pick(scale),12,(-.355,0,0))
+        ball((x,y+.0069*j-.009,.499+.0159*j),(.018,.013,.0075),pick(scale),12,(-.355,0,0))
     for a in (-.75,0,.76,3.14):
         d=V((sin(a+h*.18),-cos(a+h*.18),0))*(.235 if not a else .149)
         o=V((x,y,.482))
@@ -57,18 +57,26 @@ for i in range(74):
             ribbon([rows[3][2]+n*.002,rows[2][2].lerp(tip,.55)+n*.002,tip],[u*.00075,u*.001,u*.00001],c)
 finish('Breast • overlapping vanes and down')
 for h in (-1,1):
-    ball((h*.253,.006,1.157),(.136,.42,.324),barring[0],36,(.19,h*.08,h*.18))
+    ball((h*.253,.006,1.157),(.132,.436,.319),barring[0],36,(.19,h*.08,h*.18))
     for i in range(19):
         for j in range(16):
             a=-1.61+.194*(j+.5*(i%2))
-            z=.893+i*.033
+            z=.893+i*.033+R(-.011,.011)
             f=sqrt(max(.015,1-((z-1.196)/.33)**2))
-            o=V((h*(.257+.146*cos(a)*f),.017+sin(a)*.426*f+.13*(z-1.23),z))
+            o=V((h*(.249+.149*cos(a)*f),.017+sin(a)*.426*f+.13*(z-1.23),z))
             side=V((-sin(a)*h,cos(a)*1.4,0)).normalized()
             norm=V((h*cos(a),sin(a),0))
             color=pick(coverts) if i>=12 else pick(barring[:2])
             leaf(o+Z*.045,-Z*.104+norm*.018,side,.049,norm*.016,
-                 lambda k,j:pick(barring[3:]) if i<12 and k in (3,6) else color,None,8,.23,.51)
+                 lambda k,j:pick(barring[3:]) if i<12 and k in (3,6) and rand()>.12 else color,None,8,.23,.51)
+# Interleaved green coverts cover the junction between the wing and train.
+for i in range(17):
+    for j in range(15):
+        a=pi*(j/14-.5)
+        p=V((.289*sin(a),-.06+i*.039,.968+.482*cos(a)-i*.014))
+        n=V((sin(a),0,cos(a)))
+        side=V((cos(a),0,-sin(a)))
+        leaf(p,Y*.177-Z*.051,side,.046,n*.038,pick(coverts),detail=8,flute=.25,power=.56)
 finish('Shoulders • barred scapulars')
 pivot=V((.095,-.54,2.316))
 head=rig('Head • gaze',pivot)
@@ -84,9 +92,9 @@ skull=[(-.029,-.55,2.38,.003,.002),(-.002,-.55,2.379,.062,.072),(.083,-.55,2.378
 ss=smooth(skull,22)
 def face_color(x,z):
     k=(x-.185)/.102
-    if -.015<x<.31 and abs(z-2.402+.017*k)<.018+.015*(1-k*k):return mask
+    if .002<x<.31 and abs(z-2.402+.017*k)<.014+.015*(1-k*k):return mask
     if abs(k)<1.1 and 2.411+.026*(1-k*k)-.02*k<z<2.417+.043*(1-k*k)-.02*k:return white
-    if -.141<x-.174<.089 and 2.316+.042*((x-.136)/.12)**2<z<2.38-.011*((x-.144)/.078)**2+.026*(x-.17):return white
+    if -.141<x-.174<.089 and 2.316+.042*((x-.136)/.12)**2<z<2.38-.016*((x-.144)/.078)**2+.026*(x-.17):return white
     if .023<x<.294 and 2.34<z<2.426:return mask
     if x>.248 and z<2.406:return mask
     return pick(breast if z>2.345 else indigo)

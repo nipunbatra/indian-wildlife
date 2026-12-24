@@ -29,7 +29,7 @@ def treeline_material(i,depth,low,high,power):
     c(factor.outputs[0],fall.inputs[0]);fall.inputs[1].default_value=2.75
     tint=node('MixRGB',-221,340);tint.blend_type='ADD'
     c(fall.outputs[0],tint.inputs[0]);c(pal.outputs[0],tint.inputs[1])
-    t=.15+(5-i)**1.6*.085
+    t=.235+(5-i)**1.6*.085
     tint.inputs[2].default_value=(1.3*t,.531*t,.18*t,1)
     c(tint.outputs[0],n.get('Emission').inputs[0])
     return m
@@ -57,7 +57,7 @@ for i,(depth,z0,low,high,power) in enumerate([
 # A thin line of interleaved tree crowns. Each crown has lobes, twigs and a ragged edge.
 for i in (3,4,5):
     depth=[0,0,0,19.7,15.2,11.75][i]
-    material=treeline_material(i,depth,*[('ad8962','49463c',1.12),('6d7959','283930',1.1),('404d35','11251e',.9)][i-3])
+    material=treeline_material(i,depth,*[('ad8962','49463c',1.12),('6d7959','283930',1.1),('576145','1e3227',.93)][i-3])
     for l in range(57):
         x=R(-14,14)
         h=R(.76,2.48)
@@ -76,6 +76,6 @@ for i in (3,4,5):
                 root=o+X*wd*f+Z*h*R(-.124,.086)
                 leaf(root,Z*R(.07,.2)*h,X,R(.042,.174)*h,V((R(-.031,.041),0,0)),material,detail=5,power=.53)
             for k in range(12):
-                o2=o+V((R(-.57,.57)*wd,-.01,R(-.048,.24)*h))
+                o2=o+V((R(-.39,.39)*wd,-.01,R(-.025,.126)*h))
                 leaf(o2,X*R(-.074,.084)+Z*.034,X,.035,V((0,.006,0)),material,detail=2)
     finish('Tree crowns • layer %d'%i).visible_shadow=False

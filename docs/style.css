@@ -114,3 +114,52 @@ button:disabled{opacity:.4;cursor:default}
 @media(min-height:650px){.player .bar,.scores,video,.chapters{width:min(92vw,calc((100dvh - 238px) * 16 / 9))}}
 @media(max-width:650px){.chapters{gap:3px;grid-template-columns:1fr 1.32fr 1fr 1.2fr 1fr}.chapters button{font-size:12px}.chapters small{font-size:10px}}
 @media(max-height:649px){.chapters{display:none}}
+
+/* Edition II */
+.trainlink{display:flex;align-items:center;gap:10px;padding:14px 20px;line-height:1;border:1px solid #fff7d67a;border-radius:40px;background:#06151055;backdrop-filter:blur(12px);font-size:15px;font-weight:500}
+.trainlink:hover{background:#0f281fe8}
+.versions button{font-variant-numeric:tabular-nums}
+.archive{border-top:1px solid var(--stroke);padding-top:22px}
+.archive summary{font-size:15px;color:var(--gold);cursor:pointer;padding:12px 0;list-style:none}
+.archive summary::-webkit-details-marker{display:none}
+.archive summary:after{content:'+';float:right;font-size:26px;line-height:.8}
+.archive[open] summary:after{content:'−'}
+.archive[open] summary{margin-bottom:16px}
+.lenses{display:flex;justify-content:center;align-items:center;gap:26px;padding:6px 0;border-bottom:1px solid var(--stroke)}
+.lenses[hidden]{display:none}
+.lenses button{color:var(--muted);font-size:14px;padding:7px 1px}
+.lenses button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -1px currentColor}
+.lenses button:hover{color:var(--paper)}
+#divider b{top:25%}
+#display{scroll-margin-top:0;padding-block:clamp(50px,5.6vw,106px)}
+#display .sectiontitle{margin-bottom:30px}
+.fanframe{position:relative;touch-action:pan-y;user-select:none;cursor:ew-resize}
+#plumage{width:100%;height:auto;aspect-ratio:16/9;-webkit-user-drag:none}
+.fanframe,#display .transport{max-width:min(100%,max(890px,107vh));margin:auto}
+#buffering:not(:empty){position:absolute;bottom:10px;left:12px;background:var(--ink);padding:6px 12px;color:var(--paper);font-size:13px}
+.transport{color:var(--muted);font-size:14px;display:flex;gap:20px;align-items:center;margin-top:14px!important;font-variant-numeric:tabular-nums}
+.transport button{display:grid;place-items:center;flex-shrink:0;width:46px;height:46px;border-radius:50%;border:1px solid var(--stroke)}
+#fanplay{color:var(--ink);background:var(--gold);border:none}
+#fanplay:hover{background:var(--paper)}
+#spread{flex:1;min-width:0;accent-color:var(--gold);cursor:ew-resize;height:40px;background:none;margin:0}
+#spread,#angle{appearance:none;-webkit-appearance:none;--fill:0%;background:linear-gradient(to right,var(--gold) var(--fill),#d7e3d841 var(--fill)) center /100% 3px no-repeat}
+#angle{height:32px;--fill:50%}
+:is(#angle,#spread)::-webkit-slider-thumb{appearance:none;background:var(--gold);width:17px;height:17px;border:3px solid #243128;border-radius:50%}
+:is(#angle,#spread)::-moz-range-thumb{background:var(--gold);width:13px;height:13px;border:3px solid #243128;border-radius:50%}
+@media(max-width:665px){
+ .actions{gap:10px}.trainlink{gap:6px;font-size:13px;padding:12px 14px}.trainlink img{width:17px;height:21px}
+ .transport{gap:10px;font-size:12px}.transport button{width:36px;height:36px}.lenses{gap:18px}.lenses button{font-size:13px}
+ .bench{gap:10px}.bench[data-compare=true]{padding-top:clamp(70px,10dvh,100px)}
+ .bench .mat:has(.zoomin){max-height:calc(100dvh - 365px)}
+ #display .sectiontitle{margin-bottom:24px}
+ .versions span{line-height:1.48}
+}
+@media(max-height:520px){
+ .bench .lenses{position:absolute;inset:0 0 auto;margin-inline:auto;width:fit-content;height:50px;padding:0;gap:9px;border:none}
+ .lenses button{font-size:12px}.bench[data-compare=true]{padding-top:0}
+}
+@media(max-height:520px) and (max-width:815px){
+ .bench .lenses{position:static;height:32px;gap:16px;flex-shrink:0}.bench .mat:has(.zoomin){max-height:none}
+}
+@media(max-width:380px){.trainlink img{display:none}.title h1{font-size:20vw}.lenses{gap:11px}.transport{gap:7px}.brand{font-size:19px}nav{gap:10px}}
+@media(max-width:670px){nav a[href="#studio"]{display:none}}@media(max-width:345px){nav{font-size:12px;gap:9px}.brand img{width:19px}.brand{gap:4px}}

@@ -1,48 +1,54 @@
 # First Light · Wild India
 
-[Watch the film](https://nipunbatra.github.io/indian-wildlife/) · [Compare versions](https://nipunbatra.github.io/indian-wildlife/#compare=1-6) · [Changelog](CHANGELOG.md) · [Download the masters](https://github.com/nipunbatra/indian-wildlife/releases/tag/v1.0)
+[Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Compare 06 and 12](https://nipunbatra.github.io/indian-wildlife/#compare=6-12) · [Changelog](CHANGELOG.md) · [Original film and masters](https://github.com/nipunbatra/indian-wildlife/releases/tag/v1.0)
 
-![Peacock at a lotus pond, with elephants in the shallows and chital on the far bank](docs/media/social.jpg)
+![Indian peacock displaying its train at a lotus pond, with elephants and chital on the banks](docs/media/ii/social.jpg)
 
-A 32-second animated miniature made in Blender. A lotus opens the film. The camera crosses to the elephants, pauses by a stag and hind, then moves in for a close view of the peacock before pulling back to show the lake.
-
-The site streams two 1080p editions of the same picture. **Ripples** is the brighter score on the 4K master. **Still water** is the quieter alternate. Switch scores in the player. Both instrumentals were generated with OpenAI Sound and edited for timing, level and fades.
+At sunrise, the camera glides over a lotus pond to an elephant and calf, crosses to two chital and turns to the crest of an Indian peacock. For the final shot the camera pulls back in an arc while the bird raises and spreads its train.
 
 ## Explore
 
-- [Move the camera](https://nipunbatra.github.io/indian-wildlife/#view=lake). The wide view uses 19 pre-rendered positions on a real Blender camera arc from −9° to +9°. Choose any of four 4K studies for a closer look.
-- Scroll, pinch, double-click or use + and − to zoom. Drag or use the arrow keys to pan. Use 0 to reset. Escape closes a viewer.
-- [Compare the lighting](https://nipunbatra.github.io/indian-wildlife/#compare=5-6). Move the divider and choose any two of the six stages. Copy the address to share a pairing or camera angle.
+- [The display](https://nipunbatra.github.io/indian-wildlife/#display) has 49 Blender renders of the same opening seen from a fixed camera. Press play or drag the image to follow the motion of the individual quills.
+- [Move the camera](https://nipunbatra.github.io/indian-wildlife/#view=lake) through 19 positions from −9° to +9°. Choose one of four 4K close-ups. Scroll, pinch, double-click or use + and − to zoom. Drag or use the arrow keys to pan. Use 0 to reset and Escape to close.
+- [Choose any two of twelve studies](https://nipunbatra.github.io/indian-wildlife/#compare=1-12). Drag the divider to compare them. For studies 06–12, switch to matching views of the [peacock](https://nipunbatra.github.io/indian-wildlife/#compare=6-12,peacock), [elephants](https://nipunbatra.github.io/indian-wildlife/#compare=6-12,elephants) or [chital](https://nipunbatra.github.io/indian-wildlife/#compare=6-12,chital). The address preserves the pairing and subject.
 
-## Open in Blender
+## Inside the scene
 
-Use the packed file in [Releases](https://github.com/nipunbatra/indian-wildlife/releases). It opens at the wide shot. Go to frame 1 to play from the beginning. The timeline runs for 768 frames at 24 fps. Markers cut between five cameras at frames 1, 121, 265, 385 and 529. The static master is an additional camera. In the Video Sequencer, mute the Ripples strip and unmute the First Light strip for the quieter score. Both sounds are packed.
+The animation runs for 768 frames at 24 fps. Open at the wide view, then go to frame 1 to play from the start. Each of the 157 display feathers has its own mesh, pivot, spread angle, twist and timing. A parent control raises the train from the rump. The elephants’ trunks use shape keys for the tip curl. The spots on the chital are painted into the coat using vertex colours. The animals stay on their respective banks.
 
-The animals, leaves, plume barbs, petals and ridges are procedural geometry with local materials. The peacock’s head and train, elephants’ trunks, deer heads, water, pollen and flock have animation. The animals remain on their respective banks. The 8K still is a separate high-sample render. The film uses 256 Cycles renders at 3840 × 2160 with optical-flow in-betweens at 24 fps. Subtle shimmer is possible on very fine filaments.
+| Time | Frame | Camera movement |
+| --- | --- | --- |
+| 00:00 | 1 | Descend towards the lotus. |
+| 00:04 | 97 | Track along the shallows towards the calf. |
+| 00:09 | 217 | Reverse direction to pass the two chital. |
+| 00:13 | 313 | Rise around the crest. |
+| 00:16 | 385 | Pull back and arc from the bird’s side to the front as it opens the train. |
+| 00:25 | 601 | Hold the full spread in the same shot as the camera settles. |
+
+**Ripples** is the brighter instrumental score. **Still water** is the quieter alternate. Both tracks were generated with OpenAI Sound for the original edition and edited for timing, level and fades. To switch in Blender, mute the Ripples strip and unmute the First Light strip in the Video Sequencer. Both tracks and the eyespot texture are packed.
 
 ## Rebuild
 
-Tested in Blender 5.3.1 on Apple silicon. Use a compatible Cycles device or CPU. Run from the repository root.
+Tested in Blender 5.3.1 on Apple silicon. The scripts use Blender’s Python and NumPy. The scene generator starts with an empty file, so run these commands from the repository root in a terminal. Render times vary with the Cycles device.
 
 ```sh
 mkdir -p build/frames
-blender -b --factory-startup --python-exit-code 1 -P art/build.py -- build/First-Light.blend
-blender -b build/First-Light.blend --python-exit-code 1 -P art/render.py -- build/First-Light-8K 7680 64 Lake 768
-blender -b build/First-Light.blend --python-exit-code 1 -P art/views.py -- build/views
-python3 art/poster.py
+blender -b --factory-startup --python-exit-code 1 -P art/build.py -- build/First-Light-II.blend
+blender -b build/First-Light-II.blend --python-exit-code 1 -P art/render.py -- build/First-Light-II-8K 7680 64 Lake 768
+blender -b build/First-Light-II.blend --python-exit-code 1 -P art/views.py -- build/views
 ```
 
-For the film, install FFmpeg with libx264 and use a Python environment with numpy and opencv-python. The optional last argument to render.py is the frame step. Omit the step to render every frame natively. The assembly command below expects a step of three.
+The still uses the separate Lake camera and 16-bit PNG. The views script writes four close-ups and eighteen off-axis views to `build/views`, and the fixed-camera poses to `build/fan`. The central view comes from the 8K still.
+
+For the film, install FFmpeg with libx264 and Python 3. Use an empty frames directory. The assembly script expects every frame to be present and can wait for a render in progress.
 
 ```sh
-blender -b build/First-Light.blend --python-exit-code 1 -P art/render.py -- build/frames/shot 3840 8 - 1 768 3
-python3 art/film.py build/frames build/First-Light-4K.mp4
-ffmpeg -i build/First-Light-4K.mp4 -vf scale=1920:1080:flags=lanczos -c:v libx264 -crf 18 -preset medium -c:a copy -movflags +faststart build/first-light.mp4
-ffmpeg -i build/first-light.mp4 -i docs/media/first-light.mp3 -map 0:v -map 1:a -c:v copy -c:a aac -b:a 256k -movflags +faststart -t 32 build/dawn.mp4
+blender -b build/First-Light-II.blend --python-exit-code 1 -P art/render.py -- build/frames/shot 3840 6 - 1 768 1
+python3 art/film.py build/frames build/First-Light-II-4K.mp4 --web build/web
 ```
+
+The [original edition](https://github.com/nipunbatra/indian-wildlife/tree/v1.0) has its own build instructions. [The Blue Hour](docs/media/blue-hour.svg) is a separate vector engraving made with [standard Python](art/poster.py).
 
 ## Run the gallery
 
-The static site is served from `docs/`. Run `python3 -m http.server 8000 --directory docs` and open [localhost](http://localhost:8000/). The JavaScript and CSS use browser features directly. All artwork, type and audio are served locally.
-
-[The Blue Hour](docs/media/blue-hour.svg) is a separate vector engraving made with [standard Python](art/poster.py). Cormorant Garamond and DM Sans are distributed with their [font licenses](docs/type).
+Run `python3 -m http.server 8000 --directory docs` and open [localhost](http://localhost:8000/). The site uses native HTML, CSS and JavaScript. All artwork, type and audio are served locally. Cormorant Garamond and DM Sans are distributed with their [font licenses](docs/type).

@@ -1,8 +1,25 @@
 # First Light · Visual changelog
 
-[Open the comparison viewer](https://nipunbatra.github.io/indian-wildlife/#compare=1-6). Drag the divider or use its arrow keys. The two menus can pair any two renders. Zoom and pan affect both sides together.
+[Compare the two editions](https://nipunbatra.github.io/indian-wildlife/#compare=6-12) or [step through the opening](https://nipunbatra.github.io/indian-wildlife/#display). Drag the divider or move it with the arrow keys. Zoom and pan affect both sides together.
 
-These are actual work-in-progress renders at their original framing, including the early crops. The source and downloadable scene correspond to the final version. The six stills document visual development within one release.
+## Studies 07–12
+
+Every study has its own Blender render. The new close-ups use matching cameras so you can inspect the [peacock](https://nipunbatra.github.io/indian-wildlife/#compare=6-12,peacock), [elephants](https://nipunbatra.github.io/indian-wildlife/#compare=6-12,elephants) and [chital](https://nipunbatra.github.io/indian-wildlife/#compare=6-12,chital) from 06 onward. Study 11 captures the opening at frame 477. The other six plates in this series use frame 768.
+
+| Study | What changed | Inspect |
+| --- | --- | --- |
+| 07 · Crest & mantle | Slimmed the curved neck, reshaped the bill and set the eye in a dark mask with white cheek feathers. Fine strands replace the rounded crest tips. | [06 ↔ 07](https://nipunbatra.github.io/indian-wildlife/#compare=6-7,peacock) |
+| 08 · Feather by feather | Gave 157 quills separate pivots in eight staggered tiers. The train lifts from the rump as the feathers swing out, overshoot slightly and settle. Rebuilt the eyespots and the barbs around them. | [07 ↔ 08](https://nipunbatra.github.io/indian-wildlife/#compare=7-8) |
+| 09 · Skin & coat | Sculpted broad folds and added smaller creases to the elephants. The ends of both trunks curl independently. Painted spots into the chital coat and added guard hairs, tapered joints and forked antlers. | [Elephants](https://nipunbatra.github.io/indian-wildlife/#compare=8-9,elephants) · [Chital](https://nipunbatra.github.io/indian-wildlife/#compare=8-9,chital) |
+| 10 · Forest light | Layered the tree line in morning haze, thinned the bank grasses and softened the rocks at the water’s edge. | [09 ↔ 10](https://nipunbatra.github.io/indian-wildlife/#compare=9-10) |
+| 11 · Rising train | Moved the first four cameras closer to water and eye level. The last shot starts from the side of the folded train and arcs back as the feathers rise. | [10 ↔ 11](https://nipunbatra.github.io/indian-wildlife/#compare=10-11) |
+| 12 · Full spread | Reframed the crest and the deer’s feet, extended the sky past the widest angle, filled out the wings and softened glare on the eyespots. | [11 ↔ 12](https://nipunbatra.github.io/indian-wildlife/#compare=11-12) · [06 ↔ 12](https://nipunbatra.github.io/indian-wildlife/#compare=6-12) |
+
+The [fixed-camera study](https://nipunbatra.github.io/indian-wildlife/#display) samples 49 poses from frames 385 through 601. The camera stays still so you can follow individual feathers through the lift and spread.
+
+## Studies 01–06
+
+[Compare the original studies](https://nipunbatra.github.io/indian-wildlife/#compare=1-6). These are the initial work-in-progress renders at their original framing, including the early crops.
 
 | Study | What changed | Inspect |
 | --- | --- | --- |

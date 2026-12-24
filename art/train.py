@@ -33,8 +33,9 @@ def eye_pigment():
     img=bpy.data.images.new('Ocellus • pigment field',width=n,height=n,float_buffer=False,alpha=False)
     img.colorspace_settings.name='Non-Color'
     img.pixels.foreach_set(color.ravel());img.update();img.pack()
-    m=mat('Ocellus • barb pigmentation','416737',.32,.42,.062,0,335)
+    m=mat('Ocellus • barb pigmentation','416737',.24,.465,.052,0,310)
     nt=m.node_tree; shader=nt.nodes.get('Principled BSDF')
+    shader.inputs['Specular IOR Level'].default_value=.29
     image=nt.nodes.new('ShaderNodeTexImage');image.image=img;image.extension='EXTEND';image.location=(-580,140)
     for ch in ('Base Color','Emission Color'):nt.links.new(image.outputs[0],shader.inputs[ch])
     bump=nt.nodes.new('ShaderNodeBump');bump.location=(-230,-170)
