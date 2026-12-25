@@ -148,14 +148,57 @@ def feather(theta,L,level,k):
         t0=t+delay if 16.4<t<25 else t
         wobble=.004*sin(k*2+t*6) if t>=23.68 else 0
         key(o,'rotation_euler',t0,(.018*sin(k+.9*t)*(1-f),theta*f+wobble,twist*(1-.7*f)))
-    # The train rattles in short pulses. A travelling phase delay keeps
-    # the outer quills from moving like a single panel.
-    for frame in range(612,725,2):
+    # Drive the rump in short bursts. Adjacent shafts share the excitation.
+    # Add local bending and torsion with a length-dependent phase lag.
+    def shake(t):
+        return (exp(-((t-26.23)/.292)**2)+.52*exp(-((t-26.77)/.154)**2)
+                +.69*exp(-((t-27.54)/.252)**2)+.49*exp(-((t-29.359)/.338)**2))
+    def rattle(t):
+        return 2*pi*(t-25.51)*5.36+theta*1.412-level*.259
+    for frame in range(607,730):
         t=(frame-1)/24
-        energy=exp(-((t-26.38)/.45)**2)+.64*exp(-((t-27.29)/.245)**2)+.73*exp(-((t-29.24)/.347)**2)
-        phase=2*pi*(t-25.4)*(4.15+.32*cos(twine))+theta*2.71-level*.77+twine*.41
-        a=energy*(1+level*.09)
-        key(o,'rotation_euler',t,(a*.024*sin(phase),theta+a*.0063*cos(phase)+.0018*sin(k*4+t*3),twist*.3+.087*a*cos(phase)))
+        phase=rattle(t)
+        energy=shake(t)
+        rock=.00136*sin(theta*5+3.5*t)+.00066*sin(k*4+t*2.87)
+        key(o,'rotation_euler',t,(.0051*energy*sin(phase),theta+rock+.00143*energy*cos(phase),
+                                  twist*.3+.024*energy*cos(phase)))
+    # Integrate a damped oscillator in eight substeps per frame. A long
+    # shaft takes more time to follow the root. Save the result as keys.
+    speed=2*pi*(1.605+1.13/max(.7,L)+.081*cos(twine))
+    drag=.272+.049*sin(twine)
+    d=velocity=0.
+    flutter=[];twirl=[]
+    for frame in range(377,770):
+        t=(frame-1)/24
+        for j in range(8):
+            sec=t+(j-7)/192
+            u=sec-delay
+            load=(-.56*exp(-((u-17.98)/.45)**2)
+                  +.413*exp(-((u-18.87)/.336)**2)
+                  -.35*exp(-((u-20.51)/.557)**2)
+                  +.71*exp(-((u-23.547)/.181)**2)
+                  -.442*exp(-((u-24.05)/.144)**2))
+            force=load*math.sin(theta)+.034*sin(2.16*sec+theta*1.92+level*.234)
+            velocity+=((force-d)*speed**2-2*speed*drag*velocity)/192
+            d+=velocity/192
+        if frame%3 and not 607<=frame<=730:continue
+        lag=.054+.038*L+.0035*cos(twine)
+        angle=rattle(t-lag)+twine*.078
+        pulse=shake(t-lag)
+        flutter.append((t,d+pulse*.133*sin(angle)))
+        twirl.append((t,.68*d+.948*pulse*cos(angle-.72)))
+    def return_spring(x,y,z):
+        s=np.clip(z/L,0,1)
+        node=s*s*(3-s)*.5
+        return L*.021*node,-L*.018*node,0
+    def vane_torsion(x,y,z):
+        s=np.clip(z/L,0,1.13)
+        cross=x-bend*(z/length)**2
+        # Keep the heavy eyespot steadier than the loose lateral filaments.
+        amp=.124*(.4+.6*s)*(.55+.45*np.sin(3.14*s))
+        return cross*.006*s,amp*cross+.0087*L*s*s*np.sin(3.54*s),cross*.017*s
+    flex(o,'Elastic return',return_spring,flutter)
+    flex(o,'Vane flutter',vane_torsion,twirl)
     # Shafts sag as the bird raises the train. Inertia carries the tips
     # beyond the rest pose before the damped oscillation dies away.
     direction=math.copysign(1,theta)
