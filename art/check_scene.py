@@ -16,7 +16,15 @@ for species in ('Elephant','Chital','Peafowl'):
     assert len([o for o in scene.objects if o.name.startswith(species+' • cornea')])>=2
 for name in ('Hide • calf','Dappled coat.001'):
     assert 'Flex knee' in scene.objects[name].data.shape_keys.key_blocks
-assert all('Shaft flex' in o.data.shape_keys.key_blocks for o in quills)
+for obj in quills:
+    for name in ('Shaft flex', 'Vane flutter', 'Elastic return'):
+        assert name in obj.data.shape_keys.key_blocks
+assert not any(obj.name.startswith('Neck • guard coat') for obj in scene.objects)
+doe = scene.objects['Dappled coat.001'].data.shape_keys
+assert len(doe.animation_data.drivers) == 6
+calf = scene.objects['Hide • calf'].data.shape_keys.key_blocks
+assert 'Take weight' in calf and 'Advance scapula' in calf
+flexion, tremor = [], []
 
 poses = {}
 motion = {}
@@ -24,6 +32,13 @@ original = scene.frame_current
 try:
     for frame in range(1, scene.frame_end + 1):
         scene.frame_set(frame)
+        if frame in (225, 282):
+            flexion.append(doe.key_blocks['Nape • arc'].value)
+        if frame == 122:
+            assert calf['Take weight'].value > .61
+        if 613 <= frame < 685:
+            angles = [q.data.shape_keys.key_blocks['Vane flutter'].value for q in quills]
+            tremor.append(max(angles)-min(angles))
         if frame in (27, 31, 35):
             for lid in ('Elephant • sliding lid', 'Elephant • sliding lid.001',
                         'Elephant • sliding lid.002', 'Elephant • sliding lid.003'):
@@ -51,6 +66,9 @@ try:
 finally:
     scene.frame_set(original)
 
+assert flexion[0]<-.7 and flexion[1]>.58, flexion
+assert max(tremor)>1 and min(tremor)<.05, (max(tremor),min(tremor))
+print('Neck drivers and quill response verified',flexion,max(tremor))
 assert poses[385][0] < -90 and poses[385][1] < 10
 assert abs(poses[601][0]) < 2 and poses[601][1] > 180
 assert abs(poses[768][0]) < 2 and poses[768][1] > 180

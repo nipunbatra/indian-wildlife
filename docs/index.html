@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#091714">
 <title>First Light — Wild India</title>
-<meta name="description" content="An Indian peacock opens its train at a lotus pond with elephants and chital. Watch the 32-second Blender film, move the feathers and compare twenty-four studies.">
-<meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/iv/social.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=8">
-<script src="app.js?v=8" defer></script>
+<meta name="description" content="An Indian peacock opens its train at a lotus pond with elephants and chital. Watch the 32-second Blender film, move the feathers and compare thirty studies.">
+<meta property="og:image" content="https://nipunbatra.github.io/indian-wildlife/media/v/social.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=9">
+<script src="app.js?v=9" defer></script>
 </head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -21,40 +21,42 @@
 </defs></svg>
 <main>
 <section class="hero" id="top">
-<picture><source media="(max-width:760px)" srcset="media/iv/small.webp"><img src="media/iv/cover.webp" alt="A blue peacock displays its fan between elephants and spotted deer on the shores of a lotus pond at sunrise." fetchpriority="high"></picture>
+<picture><source media="(max-width:760px)" srcset="media/v/small.webp"><img src="media/v/cover.webp" alt="A blue peacock displays its fan between elephants and spotted deer on the shores of a lotus pond at sunrise." fetchpriority="high"></picture>
 <header><a class="brand" href="#top"><img width="37" height="43" src="mark.svg" alt="">Wild India</a>
 <nav><button data-mode="view">Explore<span> scene</span></button><button data-mode="compare">Compare</button><a href="#changelog">Changelog</a><a href="#movement">Motion</a></nav></header>
-<div class="title"><div><div class="eyebrow"><i></i> Blender wildlife film &nbsp; / &nbsp; Edition IV</div>
+<div class="title"><div><div class="eyebrow"><i></i> Blender wildlife film &nbsp; / &nbsp; Edition V</div>
 <h1>First <em>Light</em></h1></div>
-<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Play film <small>00:32</small></span></button>
+<div class="actions"><button id="watch"><span class="circle"><svg><use href="#play"/></svg></span><span>Film 24 <small>00:32</small></span></button>
 <a class="trainlink" href="#display"><img src="mark.svg" width="21" height="24" alt="">Open the fan</a></div>
 </div>
 </section>
 <section id="portraits" class="section">
-<div class="eyebrow">Portraits &nbsp; / &nbsp; 18 and 24</div>
-<div class="sectiontitle"><h2>Up <em>close</em></h2><p>Choose a portrait and drag the divider. Look at the skin around the eye, the edges of the bill and the fine hair inside the ears.</p></div>
+<div class="eyebrow">Portraits &nbsp; / &nbsp; 24 and 30</div>
+<div class="sectiontitle"><h2>Up <em>close</em></h2><p>Choose a portrait and drag the divider. Follow the wrinkles across the trunk, the light on the peacock’s eye and the fur below the doe’s jaw.</p></div>
 <div class="portraits">
-<button data-portrait="elephants"><span><img loading="lazy" src="media/iv/portraits/elephants.webp" alt="The eye and curled ear of an Indian elephant"></span>Indian elephant <svg><use href="#split"/></svg></button>
-<button data-portrait="peacock"><span><img loading="lazy" src="media/iv/portraits/peacock.webp" alt="A peacock in profile, showing the bare white cheek"></span>Indian peafowl <svg><use href="#split"/></svg></button>
-<button data-portrait="chital"><span><img loading="lazy" src="media/iv/portraits/chital.webp" alt="A chital doe looking up from the grass"></span>Chital <svg><use href="#split"/></svg></button>
+<button data-portrait="elephants"><span><img loading="lazy" src="media/v/portraits/elephants.webp" alt="The eye and curled ear of an Indian elephant"></span>Indian elephant <svg><use href="#split"/></svg></button>
+<button data-portrait="peacock"><span><img loading="lazy" src="media/v/portraits/peacock.webp" alt="A peacock in profile, showing the bare white cheek"></span>Indian peafowl <svg><use href="#split"/></svg></button>
+<button data-portrait="chital"><span><img loading="lazy" src="media/v/portraits/chital.webp" alt="A chital doe looking up from the grass"></span>Chital <svg><use href="#split"/></svg></button>
 </div>
 </section>
 <section id="movement" class="section field">
 <div class="cuebar"><label class="eyebrow" for="pairset">Motion comparison</label>
 <select id="pairset" aria-label="Motion comparison versions">
-<option value="24">18 and 24</option><option value="18">12 and 18</option>
+<option value="30">24 and 30</option><option value="28">27 and 28</option><option value="24">18 and 24</option><option value="18">12 and 18</option>
 </select></div>
-<div class="sectiontitle"><h2>In <em>motion</em></h2><p>Two versions, the same camera and timing. Slow down to quarter speed or drag the timeline. Pause to share the exact frame using the page address.</p></div>
+<div class="sectiontitle"><h2>In <em>motion</em></h2><p>Watch two versions from one fixed camera. Slow to quarter speed or drag the timeline. Pause to share a frame using the page address.</p></div>
 <div class="subjects" role="group" aria-label="Movement to compare">
+<button data-behaviour="shoulder" aria-pressed="true">Shoulder</button>
+<button data-behaviour="step">Calf’s step</button>
 <button data-behaviour="blink">Blink</button>
-<button data-behaviour="elephants" aria-pressed="true">Elephants</button>
+<button data-behaviour="elephants">Elephants</button>
 <button data-behaviour="chital">Chital</button>
 <button data-behaviour="peacock">Peacock</button>
 <button data-behaviour="feathers">Feathers</button>
 </div>
 <div class="paired">
-<video id="duet" playsinline muted preload="none" aria-label="Elephant movement in versions 18 and 24" aria-describedby="cue"></video>
-<span class="tag-old">18</span><span class="tag-new">24</span>
+<video id="duet" playsinline muted preload="none" aria-label="Chital shoulder in versions 24 and 30" aria-describedby="cue"></video>
+<span class="tag-old">24</span><span class="tag-new">30</span>
 <span id="still-frame" aria-hidden="true" hidden></span>
 <span class="duetstatus" role="status"></span>
 </div>
@@ -72,8 +74,8 @@
 <div class="cuebar"><div class="eyebrow">Motion study</div><button id="in-film" class="line"><svg><use href="#play"/></svg> Watch in film <small>00:16</small></button></div>
 <div class="sectiontitle"><h2>The <em>display</em></h2><p>Drag the slider to raise and spread the peacock’s train. Each of the 157 feathers turns on its own pivot.</p></div>
 <div class="fanframe">
-<img id="plumage" width="1344" height="756" src="media/iv/fan/00.webp" loading="lazy" alt="Peacock with folded train by the lake">
-<video id="motion" aria-hidden="true" playsinline muted preload="none" src="media/iv/display.mp4"></video>
+<img id="plumage" width="1344" height="756" src="media/v/fan/00.webp" loading="lazy" alt="Peacock with folded train by the lake">
+<video id="motion" aria-hidden="true" playsinline muted preload="none" src="media/v/display.mp4"></video>
 <output id="buffering" role="status"></output>
 </div>
 <div class="transport">
@@ -90,9 +92,10 @@
 <div class="roll" id="roll"></div>
 </section>
 <section id="changelog" class="section log">
-<div class="eyebrow">Changelog</div><div class="sectiontitle"><h2>Twenty-four <em>iterations</em></h2>
+<div class="eyebrow">Changelog</div><div class="sectiontitle"><h2>Thirty <em>iterations</em></h2>
 <button class="line" data-mode="compare"><svg><use href="#split"/></svg> Compare versions</button></div>
 <div class="versions" id="versions"></div>
+<details class="archive"><summary>A closer look &nbsp; 19–24</summary><div class="versions" id="fourth"></div></details>
 <details class="archive"><summary>At the waterline &nbsp; 13–18</summary><div class="versions" id="third"></div></details>
 <details class="archive"><summary>The opening &nbsp; 07–12</summary><div class="versions" id="second"></div></details>
 <details class="archive"><summary>First Light &nbsp; 01–06</summary><div class="versions" id="earlier"></div></details>
@@ -101,7 +104,7 @@
 <div><div class="eyebrow">From the studio</div><h2>Take it <em>home</em></h2>
 <p>Open the scene in Blender to change the light, adjust the camera paths or listen to the pond on its own. The vector print is a separate drawing of the same gathering at night.</p>
 <div class="files">
-<a href="media/iv/first-light-8k.jpg" download>Full spread <small>8K JPG</small></a>
+<a href="media/v/first-light-8k.jpg" download>Full spread <small>8K JPG</small></a>
 <a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v4.0/First-Light-IV-4K.mp4">A closer look <small>4K MP4</small></a>
 <a href="https://github.com/nipunbatra/indian-wildlife/releases/download/v4.0/First-Light-IV.blend">Edition IV scene <small>BLEND</small></a>
 <a href="media/blue-hour.svg" download>The Blue Hour <small>SVG</small></a>
@@ -143,12 +146,13 @@
 <div class="exploreOnly viewbar">
 <div class="angle"><span class="eyebrow">Angle</span><input id="angle" aria-label="Camera angle in degrees" type="range" min="-9" max="9" step="1" value="0"><output id="deg">0°</output></div>
 <div class="choices"></div>
-<a id="original" href="media/iv/first-light-8k.jpg" download class="line" aria-label="Download this view"><svg><use href="#save"/></svg><span>8K</span></a>
+<a id="original" href="media/v/first-light-8k.jpg" download class="line" aria-label="Download this view"><svg><use href="#save"/></svg><span>8K</span></a>
 </div>
 <div class="compareOnly lenses" role="group" aria-label="Comparison subject">
 <button data-detail="wide" aria-pressed="true">Full lake</button><button data-detail="peacock">Peacock</button>
 <button data-detail="feathers" aria-pressed="false">Feathers</button>
 <button data-detail="elephants">Elephants</button><button data-detail="chital">Chital</button>
+<button id="shoulder" aria-pressed="false" title="Toggle shoulder close-up" hidden>Shoulder</button>
 <button id="portrait" aria-pressed="false" aria-label="Portrait framing" title="Toggle portrait framing" hidden><svg><use href="#expand"/></svg><span>Portrait</span></button>
 </div>
 <div class="compareOnly comparing"><label>Left<select id="left" aria-label="Left version"></select></label>

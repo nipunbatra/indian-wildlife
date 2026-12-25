@@ -13,7 +13,9 @@ studies = [
     ('feathers', (.42,-4.36,3.56), (.43,.37,3.45), 1.24),
     ('peacock-face', (.26,-4.0,2.454),(.181,-.664,2.397),.816),
     ('elephants-face', (-4.779,-1.18,1.48),(-4.803,6.38,1.509),1.231),
-    ('chital-face', (4.91,-3.36,1.121),(5.309,5.387,1.502),1.235)
+    ('chital-face', (4.91,-3.36,1.121),(5.309,5.387,1.502),1.235),
+    ('chital-shoulder',(5.19,-2.75,1.293),(5.429,5.48,1.118),1.679),
+    ('elephants-shoulder',(-5.45,-1.21,1.15),(-5.215,5.85,.592),1.528)
 ]
 start, *paths=sys.argv[sys.argv.index('--')+1:]
 for rev, path in enumerate(paths, start=int(start)):
@@ -38,6 +40,10 @@ for rev, path in enumerate(paths, start=int(start)):
         for d in p.devices:
             d.use = d.type == 'METAL'
     for name, position, target, width in studies:
+        if name.endswith('-shoulder') and rev<24:
+            continue
+        if rev==24 and not name.endswith('-shoulder'):
+            continue
         if name == 'feathers' and rev < 12:
             continue
         if name.endswith('-face') and rev<18:
@@ -46,7 +52,9 @@ for rev, path in enumerate(paths, start=int(start)):
             continue
         if rev == 12 and name != 'feathers':
             continue
-        s.frame_set({'peacock-face':345,'elephants-face':42,'chital-face':281}.get(name,default_frame))
+        # Freeze both shoulders at the exact instant of transfer.
+        s.render.use_motion_blur=not name.endswith('-shoulder')
+        s.frame_set({'peacock-face':345,'elephants-face':42,'chital-face':281,'chital-shoulder':265,'elephants-shoulder':114}.get(name,default_frame))
         c.data.dof.aperture_fstop = 6 if name == 'feathers' or name.endswith('-face') else 3.8
         c.location = position
         focus = Vector(target) - c.location

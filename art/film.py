@@ -51,7 +51,7 @@ def web_copies(master, target):
     base = ['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y']
     subprocess.run(base + [
         '-i', str(master), '-vf', 'scale=1920:1080:flags=lanczos', '-c:v', 'libx264',
-        '-crf', '19.5', '-preset', 'slow', '-c:a', 'copy', '-movflags', '+faststart', str(main)
+        '-crf', '20.75', '-preset', 'slow', '-c:a', 'copy', '-movflags', '+faststart', str(main)
     ], check=True)
     subprocess.run(base + [
         '-i', str(main), '-i', str(MEDIA / 'iii/marsh.mp3'),

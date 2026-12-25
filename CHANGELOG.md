@@ -1,6 +1,21 @@
 # First Light · Visual changelog
 
-[Compare the lake in versions 18 and 24](https://nipunbatra.github.io/indian-wildlife/#compare=18-24) · [Open the portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Play the matched motion studies](https://nipunbatra.github.io/indian-wildlife/#movement)
+[Compare 24 and 30](https://nipunbatra.github.io/indian-wildlife/#compare=24-30) · [Portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=shoulder,24-30) · [All thirty versions](https://nipunbatra.github.io/indian-wildlife/#changelog)
+
+## Studies 25–30 · A watchful morning
+
+| Study | What changed | Compare |
+| --- | --- | --- |
+| 25 · Under the coat | Joined the chital’s neck, chest and forelegs in one mesh. The skin and hairs follow two arcs as the neck turns and the shoulder blade rises. | [24 ↔ 25](https://nipunbatra.github.io/indian-wildlife/#compare=24-25,chital-shoulder) · [Lift](https://nipunbatra.github.io/indian-wildlife/#movement=shoulder,24-30,25) |
+| 26 · Taking weight | Moved the elephant’s shoulder blade ahead of the folds behind the elbow. The calf settles over its forefoot. Changed how skin wraps around the bridge of the trunk. | [25 ↔ 26](https://nipunbatra.github.io/indian-wildlife/#compare=25-26,elephants-shoulder) · [Step](https://nipunbatra.github.io/indian-wildlife/#movement=step,24-30,15) |
+| 27 · Finer barbs | Curved and tapered the fibres flanking each eyespot. Thinned the shafts and separated the loose tips into smaller groups. | [26 ↔ 27](https://nipunbatra.github.io/indian-wildlife/#compare=26-27,feathers) |
+| 28 · After the lift | Added a damped spring to each shaft and a separate twist across its vanes. Longer shafts settle more slowly. The movement is easiest to see in the paired films. | [27 ↔ 28](https://nipunbatra.github.io/indian-wildlife/#compare=27-28,feathers) · [Quills in motion](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,27-28) |
+| 29 · A living gaze | Gave the eyes a reflective layer and damp lower edge. The doe swallows between bites, the ear lining has finer hairs and the crest tips continue moving after the head stops. | [28 ↔ 29](https://nipunbatra.github.io/indian-wildlife/#compare=28-29,peacock-face) · [Doe](https://nipunbatra.github.io/indian-wildlife/#compare=28-29,chital-face) |
+| 30 · A watchful morning | Moved closer to the elephant’s eye, lowered the camera beside the grazing doe and softened the zoom on the bird. Added rim light, textured eyelids, a darker lower breast and a breeze through the sedges. | [29 ↔ 30](https://nipunbatra.github.io/indian-wildlife/#compare=29-30) · [24 ↔ 30](https://nipunbatra.github.io/indian-wildlife/#compare=24-30,chital-shoulder) |
+
+The gallery now has 1,782 still comparisons. It includes 435 wide pairs, 900 animal pairs from 06, 171 eyespot pairs from 12, 234 portraits from 18 and 42 shoulder pairs from 24. The shoulder plates show the [doe at frame 265](https://nipunbatra.github.io/indian-wildlife/#compare=24-30,chital-shoulder) and the [calf at frame 114](https://nipunbatra.github.io/indian-wildlife/#compare=24-30,elephants-shoulder) without motion blur.
+
+Seven pairs of motion clips compare 24 and 30. [27 and 28](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,27-28) isolate the new quill movement with the same plumage and lighting. The selector also plays the earlier [18 and 24](https://nipunbatra.github.io/indian-wildlife/#movement=elephants,18-24) and [12 and 18](https://nipunbatra.github.io/indian-wildlife/#movement=elephants,12-18) collections. Each comparison uses one video stream to keep the two views in sync.
 
 ## Release 4.0 · A closer look
 
@@ -10,17 +25,17 @@
 - Watch the [train rise and open](https://nipunbatra.github.io/indian-wildlife/#film=24,16) in a continuous shot. A [macro view](https://nipunbatra.github.io/indian-wildlife/#film=24,25.5) catches the quills twisting before the camera returns to the [pond](https://nipunbatra.github.io/indian-wildlife/#film=24,28.5).
 - Rendered all 768 frames at 3840 × 2160 and 24 fps. The player streams 1080p and keeps the playhead in place when you switch between 06, 12, 18 and 24.
 - Kept the **Field mix** and **Pond only** tracks from edition III. Packed the original Sound tracks and three ImageGen texture sheets in the Blender file.
-- Pause the motion comparison to link to an individual frame, such as [the blink at frame 31](https://nipunbatra.github.io/indian-wildlife/#movement=blink,31).
+- Pause the motion comparison to link to an individual frame, such as [the blink at frame 31](https://nipunbatra.github.io/indian-wildlife/#movement=blink,18-24,31).
 
 ## Studies 19–24 · A closer look
 
 | Study | What changed | Compare |
 | --- | --- | --- |
 | 19 · Around the eye | Rebuilt the peacock’s head in cross sections. The bill has a hinged lower half. A textured eye moves between two curved lids. | [18 ↔ 19](https://nipunbatra.github.io/indian-wildlife/#compare=18-19,peacock-face) |
-| 20 · Flexible quills | Aligned the neck feathers with the sweep of the throat. Added a new copper and indigo pattern to the paired barbs. Individual shafts now bend, overshoot and settle during the lift. | [19 ↔ 20](https://nipunbatra.github.io/indian-wildlife/#compare=19-20,feathers) · [Shiver](https://nipunbatra.github.io/indian-wildlife/#movement=feathers) |
-| 21 · Folds and freckles | Reshaped the forehead and trunk root. The ears have mottled rims and the creases change direction around the eye, flank and legs. The damp trunk tip reflects the sky. | [20 ↔ 21](https://nipunbatra.github.io/indian-wildlife/#compare=20-21,elephants-face) · [Blink](https://nipunbatra.github.io/indian-wildlife/#movement=blink) |
+| 20 · Flexible quills | Aligned the neck feathers with the sweep of the throat. Added a new copper and indigo pattern to the paired barbs. Individual shafts now bend, overshoot and settle during the lift. | [19 ↔ 20](https://nipunbatra.github.io/indian-wildlife/#compare=19-20,feathers) · [Shiver](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,18-24) |
+| 21 · Folds and freckles | Reshaped the forehead and trunk root. The ears have mottled rims and the creases change direction around the eye, flank and legs. The damp trunk tip reflects the sky. | [20 ↔ 21](https://nipunbatra.github.io/indian-wildlife/#compare=20-21,elephants-face) · [Blink](https://nipunbatra.github.io/indian-wildlife/#movement=blink,18-24) |
 | 22 · A summer coat | Tapered the chital’s muzzle and modelled the eye socket, jaw and whiskers. Short hairs line the ears. Separate textures cover the face and spotted flanks. | [21 ↔ 22](https://nipunbatra.github.io/indian-wildlife/#compare=21-22,chital-face) |
-| 23 · A change of footing | Added a forefoot lift, knee bend and weight transfer to the calf and doe. Linked the adult elephant’s eyes, ears and trunk to the neck. The doe pauses her chewing when she looks up. | [22 ↔ 23](https://nipunbatra.github.io/indian-wildlife/#compare=22-23,elephants) · [Drinking](https://nipunbatra.github.io/indian-wildlife/#movement=elephants) · [Listening](https://nipunbatra.github.io/indian-wildlife/#movement=chital) |
+| 23 · A change of footing | Added a forefoot lift, knee bend and weight transfer to the calf and doe. Linked the adult elephant’s eyes, ears and trunk to the neck. The doe pauses her chewing when she looks up. | [22 ↔ 23](https://nipunbatra.github.io/indian-wildlife/#compare=22-23,elephants) · [Drinking](https://nipunbatra.github.io/indian-wildlife/#movement=elephants,18-24) · [Listening](https://nipunbatra.github.io/indian-wildlife/#movement=chital,18-24) |
 | 24 · A closer look | Rebuilt the blink so a textured lid slides over the cornea. Opened on the elephant’s eye, followed the grazing doe into a portrait and refocused the peacock shot through the head turn. Added broken highlights to the rocks and a new ripple at the calf’s foot. | [23 ↔ 24](https://nipunbatra.github.io/indian-wildlife/#compare=23-24) · [18 ↔ 24](https://nipunbatra.github.io/indian-wildlife/#compare=18-24,peacock-face) |
 
 The gallery supports 930 still comparisons. There are 276 wide pairs, 513 animal views from study 06, 78 eyespot pairs from study 12 and 63 portraits from study 18. The portraits use the same camera and frame for each animal across all seven studies. For movement, choose 18 and 24 or [return to 12 and 18](https://nipunbatra.github.io/indian-wildlife/#movement=chital,12-18).

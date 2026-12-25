@@ -122,6 +122,36 @@ def orbit(name,root,origin,centre,h,radii,curve,lid_mat,rim,blink_times,brow=0):
             rows.append(row)
         rings(rows,lid_mat,False,False)
         lid=finish(name+' • sliding lid',root,origin=origin)
+        if name in ('Chital','Peafowl'):
+            # Carry pigment down from the brow and shade the margins as
+            # they meet. This UV strip follows the rolling lid, even in blur.
+            bird=name=='Peafowl'
+            m=pigmented(name+' • eyelid grain','profiles.png',.568,.54,.00043,0,.43)
+            lid.data.materials[0]=m
+            positions=[]
+            for i in range(12):
+                for j in range(43):
+                    u=j/21-1
+                    v=i/11
+                    positions.append((551+58*u,138+28*v+8*u*u) if bird else
+                                     (813+72*u,640+32*v+23*u*u))
+            attach_uv(lid,positions)
+            nt=m.node_tree
+            ink=nt.nodes.new('ShaderNodeVertexColor')
+            ink.layer_name='Lash edge'
+            ink.location=(-725,561)
+            shade=lid.data.color_attributes.new(name=ink.layer_name,type='FLOAT_COLOR',domain='POINT')
+            for i,point in enumerate(shade.data):
+                intensity=(.27 if bird else .484)*(1-.89*((i//43)/11)**4)
+                point.color=(intensity,intensity,intensity,1)
+            mix=nt.nodes.new('ShaderNodeMixRGB')
+            mix.location=(-231,379)
+            mix.blend_type='MULTIPLY'
+            mix.inputs[0].default_value=1
+            base=nt.nodes['Principled BSDF'].inputs[0]
+            nt.links.new(base.links[0].from_socket,mix.inputs[1])
+            nt.links.new(ink.outputs[0],mix.inputs[2])
+            nt.links.new(mix.outputs[0],base)
         delta=np.asarray(closed)-vertex_array(lid)
         close=[]
         for t in blink_times:

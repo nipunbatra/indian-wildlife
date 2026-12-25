@@ -74,19 +74,28 @@ attach_uv(throat,swatches)
 # brings out teal at the edges and deeper blue at the throat.
 nt=blue.node_tree
 p=nt.nodes['Principled BSDF']
-p.inputs['Sheen Weight'].default_value=.106
-p.inputs['Thin Film Thickness'].default_value=334
+p.inputs['Sheen Weight'].default_value=.018
+p.inputs['Thin Film Thickness'].default_value=286
 p.inputs['Thin Film IOR'].default_value=1.498
 layer=nt.nodes.new('ShaderNodeLayerWeight');layer.location=(-1014,611)
 layer.inputs['Blend'].default_value=.35
 scale_hue=nt.nodes.new('ShaderNodeMapRange');scale_hue.location=(-602,600)
 scale_hue.inputs['To Min'].default_value=.504
-scale_hue.inputs['To Max'].default_value=.407
+scale_hue.inputs['To Max'].default_value=.431
 tint=next(q for q in nt.nodes if q.bl_idname=='ShaderNodeHueSaturation')
 nt.links.new(layer.outputs['Facing'],scale_hue.inputs[0])
 nt.links.new(scale_hue.outputs[0],tint.inputs['Hue'])
-tint.inputs['Value'].default_value=.812
-tint.inputs['Saturation'].default_value=.933
+tint.inputs['Value'].default_value=.749
+tint.inputs['Saturation'].default_value=1.024
+# Graduate the lapis feathers into the black lower breast.
+colour=throat.data.color_attributes.new(name='Bib',type='FLOAT_COLOR',domain='POINT')
+v=.134+.866*ease((tz-.969)/.464)
+colour.data.foreach_set('color',np.stack([v,v,v,np.ones_like(v)],axis=1).astype(np.float32).ravel())
+wash=nt.nodes.new('ShaderNodeVertexColor');wash.layer_name='Bib';wash.location=(-549,831)
+blend=nt.nodes.new('ShaderNodeMixRGB');blend.location=(-218,453);blend.blend_type='MULTIPLY'
+blend.inputs[0].default_value=1.
+nt.links.new(wash.outputs[0],blend.inputs[1]);nt.links.new(tint.outputs[0],blend.inputs[2])
+nt.links.new(blend.outputs[0],p.inputs['Base Color'])
 for i,m in enumerate(throat.data.materials):
     if m in breast+flank:throat.data.materials[i]=blue
 for h in (-1,1):

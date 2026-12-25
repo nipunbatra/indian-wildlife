@@ -214,6 +214,6 @@ for h in [-1,1]:
 foreground=finish('Near bank • leaves')
 # Keep small out-of-focus stems at the lower edges of both telephoto shots.
 for pt in foreground.data.vertices:
-    pt.co.z*=.58 if pt.co.x<0 else .463
+    pt.co.z*=.382 if pt.co.x<0 else .463
 source('forest')
 source('shore')

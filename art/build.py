@@ -12,7 +12,7 @@ S.name="First Light | India"
 S.render.engine='CYCLES'
 S.render.fps=24
 S.render.use_motion_blur=True
-S.render.motion_blur_shutter=.415
+S.render.motion_blur_shutter=.507
 S.frame_end=768
 S.render.resolution_percentage=100
 S.render.resolution_x=7680
@@ -25,7 +25,8 @@ S.cycles.max_bounces=5
 S.cycles.diffuse_bounces=2
 S.cycles.glossy_bounces=3
 S.cycles.sample_clamp_indirect=3
-S.cycles.samples=48
+S.cycles.samples=64
+S.cycles.filter_width=1.84
 S.cycles.adaptive_threshold=.025
 S.cycles.use_denoising=True
 S.cycles.denoising_use_gpu=True
@@ -34,7 +35,7 @@ S.world=bpy.data.worlds.new('Skylight')
 S.world.use_nodes=True
 W=S.world.node_tree.nodes.get('Background')
 W.inputs[0].default_value=(.621,.749,.87,1)
-W.inputs[1].default_value=.52
+W.inputs[1].default_value=.467
 X,Y,Z=V((1,0,0)),V((0,1,0)),V((0,0,1))
 def rgb(c):
     return tuple((int(c[i:i+2],16)/255)**2.2 for i in (0,2,4))+(1,)
@@ -198,10 +199,10 @@ def light(name,pt,target,power,col,size,typ='AREA'):
     o.location=pt
     o.rotation_euler=(V(target)-V(pt)).to_track_quat('-Z','Y').to_euler()
     return o
-light('Dawn • rim',(-4.6,12,4.1),(0,0,0),6.02,'ffcf95',3.76,'SUN')
-light('Silk • soft key',(-4,-5,6),(0,0,1.6),331,'fff3de',6)
-light('Water • bounce',(4,-3,3),(0,0,1.65),179,'c5e0fb',5)
-light('Amber • edge',(-1,2,5),(0,0,2),175,'ffca89',4)
+light('Dawn • rim',(-4.6,12,4.1),(0,0,0),5.87,'ffdaaa',3.05,'SUN')
+light('Silk • soft key',(-4,-5,6),(0,0,1.6),276,'fff4d9',5.56)
+light('Water • bounce',(4,-3,3),(0,0,1.65),152,'bee5fb',4.52)
+light('Amber • edge',(-1,2,5),(0,0,2),248,'ffca89',3.16)
 gold=mat('Brushed gold','f5b645',.71,.3,.09,80)
 bright=mat('Champagne','ffe397',.62,.27,.17)
 ink=mat('Obsidian','071221',.1,.2,glaze=.4)
@@ -217,6 +218,7 @@ source('pigment')
 source('peacock')
 source('herd')
 source('lake')
+source('breeze')
 source('shots')
 source('blink')
 S.frame_set(768)

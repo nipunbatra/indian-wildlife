@@ -269,3 +269,35 @@ button:disabled{opacity:.4;cursor:default}
 }
 @media(max-height:520px){#portrait span{display:none}}
 @media(prefers-reduced-motion:reduce){.portraits button:hover img{transform:none}}
+
+/* Keep both framing controls visible beside the animal choices. */
+#shoulder[hidden]{display:none}
+#shoulder:not([hidden]){position:relative}
+#shoulder:before{content:"";height:1em;border-left:1px solid var(--stroke);position:absolute;left:-14px;top:calc(50% - .5em)}
+.subjects{flex-wrap:wrap;column-gap:clamp(17px,2.9vw,44px);row-gap:7px}
+@media(max-width:880px){
+ .subjects{justify-content:center;column-gap:22px}
+ .subjects button{font-size:14px}
+ #shoulder:before{display:none}
+ .lenses:has(#shoulder:not([hidden])){gap:12px}
+ .lenses:has(#shoulder:not([hidden])) button{font-size:12px}
+}
+@media(max-width:600px){
+ .subjects{gap:3px 16px;max-width:379px;margin-inline:auto}
+ .subjects button{padding-block:8px;font-size:13px}
+ .lenses:has(#shoulder:not([hidden])){gap:9px}
+ .lenses:has(#shoulder:not([hidden])) button{font-size:11px}
+}
+@media(max-width:410px) and (min-height:521px){
+ .bench .lenses:has(#shoulder:not([hidden])){max-width:100%;display:grid;grid-template-columns:repeat(5,auto);gap:2px 12px}
+ .lenses:has(#shoulder:not([hidden])) button{font-size:12px}
+ .lenses #shoulder{grid-column:2/4;justify-self:center}
+ .lenses:has(#shoulder:not([hidden])) #portrait{grid-column:4/6;justify-self:start}
+ .lenses:has(#shoulder:not([hidden])) #portrait span{display:inline}
+}
+@media(max-width:355px){
+ .subjects{gap:2px 13px}
+ .subjects button{font-size:12px}
+ .bench .lenses:has(#shoulder:not([hidden])){column-gap:7px}
+ .lenses:has(#shoulder:not([hidden])) button{font-size:11px}
+}

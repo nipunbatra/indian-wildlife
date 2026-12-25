@@ -25,10 +25,16 @@ const revisions = [
   ['Folds and freckles', 'Rounded the bridge of the elephant’s nose. Folds change direction around the knees and forehead. The mottled ear bends along its rim.'],
   ['A summer coat', 'Fitted the chital’s eye into a tapered face. Fine hairs line the ears, pale fur runs beneath the jaw and cream spots wrap around the ribs.'],
   ['A change of footing', 'The calf takes a short step and the adult lifts her chin as her trunk rolls up. The doe shifts her weight, raises her head and pauses mid-chew.'],
-  ['A closer look', 'The elephant’s eyelids meet in a crease below the pupil. The camera follows the calf’s step and the doe’s rising head, then holds on the peacock as the train opens.']
+  ['A closer look', 'The elephant’s eyelids meet in a crease below the pupil. The camera follows the calf’s step and the doe’s rising head, then holds on the peacock as the train opens.'],
+  ['Under the coat', 'Joined the neck and chest into one surface. As the doe lifts her head, the muscle above the foreleg rolls beneath the spots.'],
+  ['Taking weight', 'The calf’s shoulder advances as the foot lifts. A fold settles behind the elbow just after contact. The adult’s skin now wraps around the bridge of the trunk.'],
+  ['Finer barbs', 'Replaced angular strands with slender, curved fibres. Look for split tips in the bronze fringe and patches of sky between the green barbs.'],
+  ['After the lift', 'Long quills take longer to settle. Beside each eyespot, the fine barbs twist in short bursts that travel across the train. Watch at quarter speed.'],
+  ['A living gaze', 'Reflections follow the curved eyes as the heads turn. A damp line follows each lower lid, the doe swallows and the peacock’s crest sways after a quick glance.'],
+  ['A watchful morning', 'Moved closer for the first blink, followed the doe from a lower angle and held the lens steady over two eyespots. Light catches the back of the ears and the moving grass.']
 ];
 const frames=[['blink','First blink'],['elephants','Elephants'],['chital','Chital'],['crown','Peacock'],['feathers','Feathers'],['lake','Full lake']];
-const media={6:'media/',12:'media/ii/',18:'media/iii/',24:'media/iv/'};
+const media={6:'media/',12:'media/ii/',18:'media/iii/',24:'media/iv/',30:'media/v/'};
 const video=$('#film video'), film=$('#film'), viewer=$('#viewer'), bench=$('.bench'), stage=$('.stage');
 const before=$('#before'), after=$('#after'), divider=$('#divider'), left=$('#left'), right=$('#right'), angle=$('#angle');
 const latest=revisions.length;
@@ -44,24 +50,25 @@ for(const [i,[name,note]] of revisions.entries()){
   for(const s of [left,right])s.add(new Option(fmt(i+1)+'  ·  '+name,i+1));
   const btn=document.createElement('button');
   btn.innerHTML='<small>'+fmt(i+1)+'</small><img loading="lazy" alt="" src="media/thumbs/'+fmt(i+1)+'.webp"><strong>'+name+'</strong><span>'+note+'</span>'+icon('split');
-  const start=i===0?1:i===11?6:i===17?12:i===23?18:i, end=i===0?2:i+1;
+  const start=i===0?1:i===11?6:i===17?12:i===23?18:i===29?24:i, end=i===0?2:i+1;
   btn.title='Compare '+fmt(start)+' with '+fmt(end);
   btn.onclick=()=>{
     left.value=start;
     right.value=end;
-    detail=({7:'peacock',9:'elephants',13:'feathers',14:'peacock',15:'elephants',16:'chital',19:'peacock-face',20:'feathers',21:'elephants-face',22:'chital-face',23:'elephants'})[end]||'wide';
+    detail=({7:'peacock',9:'elephants',13:'feathers',14:'peacock',15:'elephants',16:'chital',19:'peacock-face',20:'feathers',21:'elephants-face',22:'chital-face',23:'elephants',25:'chital-shoulder',26:'elephants-shoulder',27:'feathers',28:'feathers',29:'peacock-face',30:'chital-shoulder'})[end]||'wide';
     openView('compare');
   };
-  $(i<6?'#earlier':i<12?'#second':i<18?'#third':'#versions').prepend(btn);
+  $(i<6?'#earlier':i<12?'#second':i<18?'#third':i<24?'#fourth':'#versions').prepend(btn);
 }
-left.value=18;right.value=latest;
+left.value=24;right.value=latest;
 const narrowSelect=matchMedia('(max-width:400px)');
 function optionNames(){
   for(const menu of [left,right])for(const option of menu.options){
     const n=Number(option.value);
     const title=revisions[n-1][0];
     const compact=['Fan','Barbs','Herd','Lotus','Canopy','First Light','Crest','Feathers','Coat','Forest','Lift','Display',
-                   'Eyespots','Alert','Shallows','Grazing','Bank','Waterline','Iris','Quills','Folds','Fur','Footing','Close-up'];
+                   'Eyespots','Alert','Shallows','Grazing','Bank','Waterline','Iris','Quills','Folds','Fur','Footing','Close-up',
+                   'Shoulder','Step','Barbs','Return','Gaze','Morning'];
     option.textContent=fmt(n)+' · '+(narrowSelect.matches?compact[n-1]:title);
   }
 }
@@ -69,7 +76,7 @@ narrowSelect.addEventListener('change',optionNames);
 optionNames();
 for(const [i,[name,label]] of frames.entries()){
   const b=document.createElement('button');
-  b.innerHTML='<div><img loading="lazy" alt="" src="media/iv/'+name+'.webp"></div><span><small>'+fmt(i+1)+'</small>'+label+'</span>';
+  b.innerHTML='<div><img loading="lazy" alt="" src="media/v/'+name+'.webp"></div><span><small>'+fmt(i+1)+'</small>'+label+'</span>';
   b.onclick=()=>{shot=name;openView('view')};
   $('#roll').append(b);
   const c=document.createElement('button');
@@ -78,7 +85,7 @@ for(const [i,[name,label]] of frames.entries()){
 }
 function edition(n){
   if(Number(n)===12)return 'media/ii/cover.webp';
-  if(+n===18||+n===latest)return media[n]+'cover.webp';
+  if(+n>=18&&media[n])return media[n]+'cover.webp';
   return 'media/editions/'+fmt(n)+'.webp';
 }
 function loadInto(el,url,seq){
@@ -101,7 +108,7 @@ function highRes(seq){
   }
 }
 let highTimer;
-// The close-up plates use the same camera across studies 06–24.
+// The close-up plates use the same camera across studies 06–30.
 const observations={
   peacock:[
     [6,'The first crest has smooth oval tips. A gold ring surrounds the eye, above a small ivory cheek patch.'],
@@ -154,7 +161,22 @@ observations.peacock.push([19,revisions[18][1]],[20,'The small blue feathers on 
 observations.feathers.push([20,revisions[19][1]]);
 observations.elephants.push([21,revisions[20][1]],[23,'The calf takes a step, then holds the new stance. Compare the positions of its forefeet.']);
 observations.chital.push([22,revisions[21][1]],[23,'The doe plants her near hoof before she looks up. Look at her shoulder and front legs.']);
-const animal=()=>detail.replace(/-face$/,'');
+observations.chital.push([25,revisions[24][1]],[30,'The stag stands farther up the bank. The backlight separates the doe from the trees behind her.']);
+observations.elephants.push([26,revisions[25][1]]);
+observations.feathers.push([27,revisions[26][1]],[28,revisions[27][1]]);
+observations.peacock.push([29,'The crest responds to head turns. The feathers along the throat pick up different colours as the bird turns.']);
+portraitNotes.elephants.push([26,'The skin creases continue towards the bridge of the trunk. The folds point up around the brow.'],[29,'Look for a narrow glint of moisture under the eye and the fine lashes on the upper lid.']);
+portraitNotes.chital.push([25,'The hairs beneath the jaw follow the arch of the neck down to the chest.'],[29,'A damp rim curves under the eye. The inner ear is darker near its base and lined with fine hairs.']);
+portraitNotes.peacock.push([29,'A reflection travels over the eye. The upper cheek carries a layer of shorter down, and the throat shifts from blue to teal.']);
+observations['chital-shoulder']=[
+  [24,'The tube of the neck crosses into the chest. Look for the line cutting across the coat, just above the foreleg.'],
+  [25,'The coat continues from the neck over the shoulder blade. The outline and the pattern of the hair bend together as the doe rises.']
+];
+observations['elephants-shoulder']=[
+  [24,'The foreleg bends below the still shoulder. Follow the creases from behind the elbow to the lower edge of the ear.'],
+  [26,'The shoulder blade advances above the raised forefoot. The skin behind the elbow follows a fraction later.']
+];
+const animal=()=>detail.replace(/-(face|shoulder)$/,'');
 function annotation(n){
   if(detail==='wide')return revisions[n-1][1];
   const notes=detail.endsWith('-face')?portraitNotes[animal()]:observations[detail];
@@ -165,10 +187,13 @@ function show(){
   const last=Math.max(+left.value,+right.value);
   const canInspect=compare&&first>=6;
   const face=canInspect&&first>=18&&['peacock','elephants','chital'].includes(animal());
-  $('#playpair').hidden=!compare||last-first!==6||![18,24].includes(last);
+  const shoulder=face&&first>=24&&['chital','elephants'].includes(animal());
+  $('#playpair').hidden=!compare||reel[last]?.from!==first||(last===28&&detail!=='feathers');
   const plumes=canInspect&&first>=12;
   $('[data-detail=feathers]').hidden=!plumes;
-  if(!face)detail=animal();
+  if(!face||(!shoulder&&detail.endsWith('-shoulder')))detail=animal();
+  $('#shoulder').hidden=!shoulder;
+  $('#shoulder').setAttribute('aria-pressed',String(detail.endsWith('-shoulder')));
   if(!canInspect||(detail==='feathers'&&!plumes))detail='wide';
   $('#portrait').hidden=!face;
   $('#portrait').setAttribute('aria-pressed',String(detail.endsWith('-face')));
@@ -193,11 +218,11 @@ function show(){
     angle.disabled=!lake;
     angle.style.setProperty("--fill",((a+9)/18*100)+"%");
     $('#deg').textContent=lake?(a>0?'+':'')+a+'°':'—';
-    const url=lake&&!a?edition(latest):shot==='lotus'?'media/iii/views/lotus.webp':'media/iv/views/'+(lake?a:shot)+'.webp';
+    const url=lake&&!a?edition(latest):shot==='lotus'?'media/iii/views/lotus.webp':'media/v/views/'+(lake?a:shot)+'.webp';
     loads.push(loadInto(after,url,seq));
     after.alt=shot==='lotus'?'Lotus':frames.find(([k])=>k===shot)[1];
     pressed('[data-shot]',b=>b.dataset.shot===shot);
-    $('#original').href=lake&&!a?'media/iv/first-light-8k.jpg':url;
+    $('#original').href=lake&&!a?'media/v/first-light-8k.jpg':url;
     $('#original span').textContent=lake?a?'HD':'8K':'4K';
   }
   Promise.all(loads).then(()=>{
@@ -215,20 +240,25 @@ function openView(mode){
   show();
 }
 all('[data-mode]').forEach(b=>b.onclick=()=>{
-  if(!viewer.open){shot='lake';detail='wide';left.value=18;right.value=latest}
+  if(!viewer.open){shot='lake';detail='wide';left.value=24;right.value=latest}
   openView(b.dataset.mode)
 });
 all('[data-detail]').forEach(b=>b.onclick=()=>{
   const keep=detail.endsWith('-face')&&['peacock','chital','elephants'].includes(b.dataset.detail);
-  detail=b.dataset.detail+(keep?'-face':'');
+  const joint=detail.endsWith('-shoulder')&&['chital','elephants'].includes(b.dataset.detail);
+  detail=b.dataset.detail+(keep?'-face':joint?'-shoulder':'');
   resetView();show();
 });
+$('#shoulder').onclick=()=>{
+  detail=detail.endsWith('-shoulder')?animal():animal()+'-shoulder';
+  resetView();show();
+};
 $('#portrait').onclick=()=>{
-  detail=detail.endsWith('-face')?animal():detail+'-face';
+  detail=detail.endsWith('-face')?animal():animal()+'-face';
   resetView();show();
 };
 all('[data-portrait]').forEach(b=>b.onclick=()=>{
-  left.value=18;right.value=24;detail=b.dataset.portrait+'-face';
+  left.value=24;right.value=latest;detail=b.dataset.portrait+'-face';
   openView('compare');
 });
 angle.oninput=show;
@@ -237,12 +267,12 @@ function warm(){
   if(prefetched||navigator.connection?.saveData)return;
   prefetched=true;
   for(let k=1;k<=9;k++)for(const d of [-1,1]){
-    const im=new Image();im.fetchPriority='low';im.src='media/iv/views/'+k*d+'.webp';
+    const im=new Image();im.fetchPriority='low';im.src='media/v/views/'+k*d+'.webp';
   }
 }
 angle.onpointerdown=warm;
 function pair(s,t){
-  if(s.value===t.value)t.value=+s.value===latest?18:latest;
+  if(s.value===t.value)t.value=+s.value===latest?24:latest;
   show();
 }
 left.onchange=()=>pair(left,right);
@@ -367,7 +397,7 @@ function loadCut(version,time,resume){
   if(resume)playFilm();
   else video.pause();
 }
-function openFilm(version=latest,time=0,autoplay=true){
+function openFilm(version=24,time=0,autoplay=true){
   stopPair();fanStop();
   if(!film.open)film.showModal();
   loadCut(version,time,autoplay);
@@ -385,7 +415,7 @@ video.ontimeupdate=highlightShot;
 video.onplaying=()=>$('.notice').textContent='';
 video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.';
 $('#watch').onclick=()=>openFilm();
-$('#in-film').onclick=()=>openFilm(latest,16);
+$('#in-film').onclick=()=>openFilm(24,16);
 cut.onchange=()=>switchCut(+cut.value);
 film.onclose=()=>{video.pause();cue=null;setRoute('')};
 all('[data-score]').forEach(b=>b.onclick=()=>{
@@ -409,25 +439,25 @@ function updateLink(){
   setRoute(compare?'compare='+left.value+'-'+right.value+(detail==='wide'?'':','+detail):'view='+shot+(+angle.value?','+angle.value:''));
 }
 function followLink(){
-  const pairLink=location.hash.match(/^#movement=(blink|elephants|chital|peacock|feathers)(,12-18)?(?:,([1-9][0-9]{0,2}))?$/);
+  const pairLink=location.hash.match(/^#movement=(blink|elephants|chital|peacock|feathers|step|shoulder)(?:,(12-18|18-24|27-28|24-30))?(?:,([1-9][0-9]{0,2}))?$/);
   if(pairLink){
-    $('#pairset').value=pairLink[2]?'18':'24';
+    $('#pairset').value=pairLink[2]?pairLink[2].split('-')[1]:String(latest);
     setPair(pairLink[1],Number(pairLink[3]||1)-1);
     $('#movement').scrollIntoView();
     return;
   }
   const f=location.hash.match(/^#film(?:=(6|12|18|24)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
-  const c=location.hash.match(/^#compare(?:=([1-9]|1[0-9]|2[0-4])-([1-9]|1[0-9]|2[0-4])(?:,((?:peacock|elephants|chital)(?:-face)?|feathers))?)?$/);
+  const c=location.hash.match(/^#compare(?:=([1-9]|[12][0-9]|30)-([1-9]|[12][0-9]|30)(?:,((?:peacock|elephants|chital)(?:-face|-shoulder)?|feathers))?)?$/);
   const v=location.hash.match(/^#view=([a-z]+)(?:,(-?[0-9]))?$/);
   if(c){
-    left.value=c[1]||18;right.value=c[2]||latest;
+    left.value=c[1]||24;right.value=c[2]||latest;
     detail=c[3]||'wide';openView('compare');
   }else if(v&&v[1]==='lotus'){
     shot='lotus';openView('view');
   }else if(v&&frames.some(([name])=>name===v[1])){
     shot=v[1];openView('view');angle.value=v[2]||0;show();
   }else if(f){
-    openFilm(+(f[1]||latest),+(f[2]||0),false);
+    openFilm(+(f[1]||24),+(f[2]||0),false);
   }
 }
 viewer.onclose=()=>{
@@ -447,7 +477,7 @@ function fanFrame(index){
   }
   if(!fanCache.has(index)){
     const image=new Image();
-    image.src='media/iv/fan/'+fmt(index)+'.webp';
+    image.src='media/v/fan/'+fmt(index)+'.webp';
     fanCache.set(index,image.decode().then(()=>image).catch(err=>{
       fanCache.delete(index);
       throw err;
@@ -564,17 +594,34 @@ const archiveClips={
   peacock:[72,'Watch the eye, then the crest. The blink comes just before the head turns and the crest follows a fraction later.'],
   feathers:[72,'A brief shiver travels from shaft to shaft. Look for the blue centres turning as the outer strands move.']
 };
-const clips={
+const fourthClips={
   blink:[96,'Watch the elephant’s upper lid at one second, then follow the fold along the top of her ear.'],
   elephants:[120,'The calf lifts its near forefoot and sets it down in the shallows. The adult raises her chin as the tip of her trunk curls back.'],
   chital:[96,'Watch the front hoof before the doe lifts her head. The ears turn at different times and her jaw pauses as she listens.'],
   peacock:[72,'The eyes move first. Look for the blink, the small movement of the bill and the way the crest follows the turn.'],
   feathers:[72,'Look at the copper rims. The quills twist at slightly different rates as the shiver crosses the train.']
 };
+const clips={
+  ...fourthClips,
+  shoulder:[72,'Look above the doe’s front leg as she lifts her head. In 24, the neck cuts into the spots. In 30, the skin stretches across the moving shoulder blade.'],
+  step:[72,'Follow the fold behind the calf’s elbow. The shoulder swings forward, the foot meets the ground and the weight settles through the leg.'],
+  blink:[96,'Watch the upper lid roll down. The damp lower rim catches the light, and the creases continue across the bridge of the trunk.'],
+  peacock:[72,'Watch the eye as the bird turns. The head comes to rest before the ends of the crest.'],
+  feathers:[72,'At quarter speed, follow one eyespot and the green fibres around it. A little twist runs out towards the tips before the quills settle.']
+};
+const quillClips={
+  feathers:[72,'Follow the blue centre of one eyespot. In 27 the fibres move together. In 28 the edges twist and relax after the shaft changes direction.']
+};
+const reel={
+  18:{from:12,subjects:archiveClips},
+  24:{from:18,subjects:fourthClips},
+  28:{from:27,subjects:quillClips,folder:media[30]+'movement/27-28/'},
+  30:{from:24,subjects:clips}
+};
 const pairset=$('#pairset');
 const stillFrame=$('#still-frame');
 function pairRoute(frame=0){
-  setRoute('movement='+subject+(pairset.value==='18'?',12-18':'')+(frame?','+(frame+1):''));
+  setRoute('movement='+subject+','+reel[pairset.value].from+'-'+pairset.value+(frame?','+(frame+1):''));
 }
 function pausedFrame(){
   const n=+sequence.value;
@@ -582,7 +629,7 @@ function pausedFrame(){
   stillFrame.textContent=sequence.title;
 }
 const narrow=matchMedia('(max-width:660px)');
-let subject='elephants',tick,seekWhenReady=0;
+let subject='shoulder',tick,seekWhenReady=0;
 function pairTime(frame){
   const n=clamp(frame,0,Number(sequence.max));
   sequence.value=n;
@@ -609,18 +656,18 @@ function setPair(name,at=0){
   stopPair();
   subject=name;
   const last=+pairset.value;
-  const directory=media[last]+'movement/';
-  $('[data-behaviour="blink"]').hidden=last===18;
-  if(last===18&&subject==='blink')subject='elephants';
-  $('.tag-old').textContent=last-6;
+  const {from,subjects:available,folder:directory=media[last]+'movement/'}=reel[last];
+  all('[data-behaviour]').forEach(b=>b.hidden=!available[b.dataset.behaviour]);
+  if(!available[subject])subject=last===28?'feathers':subject==='shoulder'?'chital':'elephants';
+  $('.tag-old').textContent=from;
   $('.tag-new').textContent=last;
-  const [frames,caption]=(last===18?archiveClips:clips)[subject];
+  const [frames,caption]=available[subject];
   at=clamp(at,0,frames-1);
   pressed('[data-behaviour]',b=>b.dataset.behaviour===subject);
   $('#cue').textContent=caption;
   $('.duetstatus').textContent='';
   $('#total').textContent='00:'+fmt(frames/24);
-  duet.setAttribute('aria-label','Version '+(last-6)+' and version '+last+', '+subject);
+  duet.setAttribute('aria-label','Version '+from+' and version '+last+', '+subject);
   duet.poster=directory+subject+(narrow.matches?'-mobile':'')+'.jpg';
   duet.preload=at?'auto':'none';
   duet.src=directory+subject+(narrow.matches?'-v':'-h')+'.mp4';
@@ -681,14 +728,16 @@ $('#restart').onclick=()=>{sequence.value=0;sequence.oninput();pairRoute()};
 $('#playpair').onclick=()=>{
   viewer.close();
   pairset.value=Math.max(+left.value,+right.value);
-  setPair(detail==='wide'?'elephants':detail==='elephants-face'?'blink':animal());
+  const pairSubjects={'elephants-shoulder':'step','chital-shoulder':'shoulder','elephants-face':'blink'};
+  setPair(pairSubjects[detail]||(detail==='wide'?+pairset.value===30?'shoulder':'elephants':animal()));
   pairRoute();
   $('#movement').scrollIntoView();
   both.focus({preventScroll:true});
 };
 $('#inspect').onclick=()=>{
-  left.value=+pairset.value-6;right.value=pairset.value;
-  detail=subject==='blink'?'elephants-face':subject;
+  left.value=reel[pairset.value].from;right.value=pairset.value;
+  const stills={blink:'elephants-face',step:'elephants-shoulder',shoulder:'chital-shoulder'};
+  detail=stills[subject]||subject;
   openView('compare');
 };
 all('[data-behaviour]').forEach(b=>b.onclick=()=>{
