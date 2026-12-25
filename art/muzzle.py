@@ -47,7 +47,11 @@ def chital_head(parent,pivot,coat,stag):
             # Keep the pale ground beyond the atlas silhouette off the chin.
             pixels.append((u+max(0,133-u)*min(1,max(0,(1.656-z)/.014)),tex))
             chin=min(1,max(0,(line-z)/.021))*min(1,max(0,(-x-.94)/.084))
-            light=(1-.68*groove)*(1+.71*chin)
+            # The short pale hairs under the lips continue to the jaw.
+            white=min(1.,max(0.,(b+.037+.012*sin(47*x)-z)/.033))
+            white*=min(1.,max(0.,(-.893-x)/.127))*min(1.,max(0.,(x+1.204)/.05))
+            chin=max(chin,white)
+            light=(1-.68*groove)*(1+1.31*chin)
             dye.append((light,light*(1+.073*chin),light*(1+.19*chin),1))
             hinges.append(float(line))
         rows.append(row)

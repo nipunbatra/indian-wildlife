@@ -1,5 +1,9 @@
 # First Light · Visual changelog
 
+## Study 34 · From grazing to alert
+
+The rear cheek and throat now share a sculpted surface. A three-bone rig carries the coat and guard hairs through the head lift. The ears have a cupped lining with pale hairs along the rim. The muzzle keeps its own chewing motion.
+
 [Compare 30 and 33](https://nipunbatra.github.io/indian-wildlife/#compare=30-33) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=jaw,30-33) · [All 33 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
 
 ## Release 6.0 · A ripple at dawn

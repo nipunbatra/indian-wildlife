@@ -249,7 +249,9 @@ def deer(loc,size,ang,stag=True):
                 tube([(-.469,y,1.266),(-.463,y,.985),(-.466+dx*.32,y,.741),(-.491+dx*.53,y,.506),(-.494+dx*.57,y,.456),(-.483+dx,y,.15),(-.508+dx,y,.086)],[.125,.112,.052,.033,.042,.027,.034],coat,20,5,1.08,Y)
     add_scruff()
     body_obj=sculpt('Dappled coat',root,.0062)
+    state=random.getstate()
     guard=deer_coat(body_obj)
+    random.setstate(state)
     for part in (body_obj,guard):
         flex(part,'Breathing',lambda x,y,z:(0,.059*y*np.exp(-11*x**2-8*(z-1.08)**2),
              .009*np.exp(-9*x**2-11*(z-1.16)**2)),[(i*.44,cos(i*1.49+ang*19+.21*sin(.9*i))) for i in range(75)])
@@ -277,16 +279,18 @@ def deer(loc,size,ang,stag=True):
            (11.9,-.27),(13,-.36),(19,.09),(21,.71),(24.1,.44),(25.57,-.25),(32,.03)])
     def shoulders(x,y,z):
         w=ease((.42-x)/.74)*ease((z-.17)/.72)
+        w*=1-ease((-x-.423)/.509)*ease((z-.741)/.292)
         return -.039*w,.026*w,-.032*w
     for part in (body_obj,guard):flex(part,'Balance',shoulders,load)
     anchor=withers
     throat=rig('Cervical hinge',anchor,root)
     for t,val in load:key(throat,'location',t,anchor+V((-.039,.026,-.032))*val)
-    for part in (body_obj,guard):cervical_skin(part,throat)
-    pivot=V((-.776,0,1.712))
+    pivot=poll
     neck=rig('Listening',pivot-anchor,throat)
+    cervical_skin(root,throat,neck,(body_obj,guard))
     facecoat=pigmented('Chital • short facial fur','profiles.png',.69,.79,.00168,0,.91)
     chital_head(neck,pivot,facecoat,stag)
+    ear_rng=random.Random(461)
     for h in [-1,1]:
         centre=V((-.926,h*(.103 if h<0 else .093),1.849))
         radius=(.0291,.00925,.0182)
@@ -299,12 +303,12 @@ def deer(loc,size,ang,stag=True):
         ear=V((-.786,h*.077,1.872))
         side=V((.67,h*.253,-.673)).normalized()
         axis=V((.114,h*.216,.173))
-        normal=side.cross(axis).normalized()*h
+        normal=axis.cross(side).normalized()*h
         strips=[]
         for i in range(23):
             t=i/22
-            w=.078*max(.012,sin(pi*t))**.825
-            strips.append([ear+axis*t+side*w*a+normal*(w*(a*a-.63)+.034*t*t+.006*sin(pi*3*t+a)) for a in np.linspace(-1,1,11)])
+            w=.078*max(.012,sin(pi*t))**.69*(1.114-.28*t)
+            strips.append([ear+axis*t+side*w*a+normal*(w*(.79*a*a-.34)+.015*t*t+.0025*sin(pi*3*t+a)) for a in np.linspace(-1,1,11)])
         lining=pigmented('Chital • velvet ears','profiles.png',.72,.78,.0012,0,.71)
         rings(strips,lining,False,False)
         uv=[];dye=[]
@@ -312,15 +316,25 @@ def deer(loc,size,ang,stag=True):
             for j in range(11):
                 f=i/22;v=(j-5)/5
                 uv.append((324+243*f,885+74*v+21*sin(4*f+v)))
-                cream=max(0,1-abs(v)**2.6)*min(1,f*2.25)
-                q=.305+cream**2*.556+.19*sin(pi*f)
-                dye.append((q,q+cream*.441,q+cream*.61,1))
+                rim=exp(-((abs(v)-.69)/.219)**2)*sin(pi*f)**.41
+                q=.192+.537*f+.97*rim-.112*v+.109*sin(3*pi*f)
+                dye.append((q,q*(.96+rim*.86),q*(.96+rim*1.27),1))
         for j in range(2180):
             a=random.randrange(2,22);b=random.randrange(11)
-            q=strips[a][b].lerp(strips[a+1][b],rand())
-            d=axis*R(.018,.093)+normal*R(-.004,.012)+side*R(-.006,.006)
-            c=pick([milk,fur_tan[3],fur_tan[1]]) if 2<b<8 and a>4 else pick(fur_dark+fur_tan)
-            ribbon([q,q+d*.72+normal*.002,q+d],[side*.00055,side*.0004,side*.00004],c)
+            f=rand()
+            b=min(b,9)
+            tip=strips[a][b].lerp(strips[a+1][b],f)
+            edge=strips[a][b+1].lerp(strips[a+1][b+1],f)
+            q=tip.lerp(edge,ear_rng.random())
+            d=axis*R(.012,.064)+normal*R(-.002,.006)+side*R(-.004,.004)
+            c=pick([milk,milk,fur_tan[3]]) if b in (1,2,7,8) and 3<a<20 else pick(fur_dark+fur_tan)
+            d+=side*((4.5-b)*.0015)+normal*.0021
+            ribbon([q,q+d*.72+normal*.002,q+d],[side*.000295,side*.00021,side*.000017],c)
+            for strand in range(2):
+                o=tip.lerp(edge,ear_rng.random())
+                tuft=d*.74+side*ear_rng.uniform(-.002,.002)
+                ribbon([o,o+tuft*.4+normal*.0014,o+tuft],
+                       [side*.00018,side*.00013,side*.000012],c)
         pin=anchored('Ear • swivel',neck,ear,pivot)
         count=len(pin.data.vertices)-len(uv)
         attach_uv(pin,uv+[(410,944)]*count)
@@ -329,7 +343,7 @@ def deer(loc,size,ang,stag=True):
                  if stag else [1.34,5.9,7.62,9.67,10.57,11.89,12.36,14.2,20.37,23.6,27.1,30.19])
         for i,beat in enumerate(listens):
             t=beat+h*(.092+.08*sin(i*1.84))
-            flick=R(-.53,.57)*(.41 if i%4==1 and h==1 else 1)
+            flick=ear_rng.uniform(-.45,.43)*(.41 if i%4==1 and h==1 else 1)
             for dt,turn in [(-.24,.14),(-.07,1),(.04,1.13),(.32,-.18),(.6,0)]:
                 key(pin,'rotation_euler',t+dt,(-.182*h+.214*h*turn,.08+flick*turn,
                     h*(turn*.492-.27)+.21*sin(i*1.89)))

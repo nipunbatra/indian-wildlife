@@ -99,6 +99,57 @@ def deer_coat(obj):
     tonelevel=(.79-.61*back-.25*ease((.69-z)/.61))*(1-.4*ease((.22-z)/.126))
     wash=np.stack([tonelevel+cream*1.02,tonelevel+cream*2.16,tonelevel+cream*3.45,
                    np.ones_like(x)],axis=1)
+    # Map the facial pigment continuously onto the underside of the jaw.
+    xx,_,zz=upright(x,y,z)
+    upper=mane*ease((zz-1.12)/.272)
+    chart=np.array([[-.978,1.628,1.863,666,641,1192],[-.93,1.637,1.902,823,608,1197],
+                    [-.858,1.653,1.945,996,612,1213],[-.775,1.686,1.936,1130,623,1226],
+                    [-.706,1.734,1.912,1205,645,1195],[-.648,1.813,1.82,1248,794,842]])
+    low,high,fu,top,bot=[np.interp(xx,chart[:,0],col) for col in chart.T[1:]]
+    fv=bot+(top-bot)*np.clip((zz-low)/(high-low),.025,1)
+    cheek=ease((zz-low+.018)/.053)*ease((-.655-xx)/.066)*upper
+    # Broad, curved strokes run from the ear to the shoulder. Avoid a
+    # mirrored repeat at the jaw line, even when the animal looks away.
+    flow=(xx+.672)*1.571+(zz-1.56)*.69
+    across=(xx+.672)*.737-(zz-1.56)*1.881
+    neck_u=407+173*np.sin(2.91*across+.33*flow+.056*np.sin(49*z))
+    neck_v=867+96*np.sin(-3.3*flow+1.12*across+.034*np.sin(61*y))
+    # Keep two UV maps. Interpolating their coordinates instead of the
+    # pigment colours would stretch individual hairs into horizontal bands.
+    neck_uv=np.stack([neck_u/1254,1-neck_v/1254],axis=1)[order]
+    mesh.uv_layers.new(name='Nape').data.foreach_set('uv',neck_uv.astype(np.float32).ravel())
+    throat=ease((1.627-zz)/.18)*ease((-.691-.49*(zz-1.54)-xx)/.101)
+    warm=np.stack([.96+.71*throat,.96+1.45*throat,.97+2.35*throat,np.ones_like(x)],axis=1)
+    wash=wash*(1-upper[:,None])+warm*upper[:,None]
+    coords=np.stack([fu/1254,1-fv/1254],axis=1)[order]
+    mesh.uv_layers.new(name='Cheek').data.foreach_set('uv',coords.astype(np.float32).ravel())
+    mesh.uv_layers[0].active_render=True
+    main=next(node for node in nt.nodes if node.type=='HUE_SAT')
+    uv=nt.nodes.new('ShaderNodeUVMap');uv.uv_map='Nape';uv.location=(-1601,1094)
+    sample=nt.nodes.new('ShaderNodeTexImage');sample.image=atlas('profiles.png');sample.location=(-1320,1094)
+    tint=nt.nodes.new('ShaderNodeMixRGB');tint.location=(-935,1080)
+    tint.inputs[2].default_value=rgb('783f1e')
+    face=nt.nodes.new('ShaderNodeMixRGB');face.location=(-635,908)
+    def mask_input(label,data,socket,location):
+        att=mesh.color_attributes.new(name=label,type='FLOAT_COLOR',domain='POINT')
+        att.data.foreach_set('color',np.repeat(data.astype(np.float32),4))
+        attr=nt.nodes.new('ShaderNodeVertexColor');attr.layer_name=label;attr.location=location
+        nt.links.new(attr.outputs[0],socket)
+    tint.inputs[0].default_value=.48
+    part=nt.nodes.new('ShaderNodeUVMap');part.uv_map='Cheek';part.location=(-1710,1574)
+    profile=nt.nodes.new('ShaderNodeTexImage');profile.image=atlas('profiles.png');profile.location=(-1462,1564)
+    sweep=nt.nodes.new('ShaderNodeMixRGB');sweep.location=(-802,1511)
+    mask_input('Scruff',cheek,sweep.inputs[0],(-1234,1722))
+    nt.links.new(part.outputs[0],profile.inputs[0])
+    nt.links.new(tint.outputs[0],sweep.inputs[1])
+    nt.links.new(profile.outputs[0],sweep.inputs[2])
+    mask_input('Throat',upper,face.inputs[0],(-969,1350))
+    nt.links.new(uv.outputs[0],sample.inputs[0])
+    nt.links.new(sample.outputs[0],tint.inputs[1])
+    nt.links.new(sweep.outputs[0],face.inputs[2])
+    nt.links.new(mix.outputs[0],face.inputs[1])
+    nt.links.new(face.outputs[0],main.inputs['Color'])
+    nt.links.new(face.outputs[0],nt.nodes['Bump'].inputs['Height'])
     tone(obj,m,wash)
     # Lay a separate coat of real strands along the contour. Thin these
     # over the flanks so the short spotted undercoat remains visible.
@@ -111,12 +162,28 @@ def deer_coat(obj):
         u=tangent.cross(n).normalized()
         d=(tangent-n*tangent.dot(n))*R(.01,.027)
         if o.x<-.588 and o.z>.94:
-            d=V((.009,-.001,.003))*R(.45,1.11)
+            d=V((.012,-.001,-.001))*R(.45,1.11)
             d-=n*d.dot(n)
             u=d.cross(n).normalized()
         col=milk if cream[k]>.6 else (pick(fur_dark) if tonelevel[k]<.48 else pick(fur_tan))
         ribbon([o-n*.001,o+.65*d+n*.003,o+d+n*R(.002,.0065)],
                [u*.000248,u*.000191,u*.00002],col)
+    # Root soft underfur between vertices so the voxel lattice cannot
+    # imprint whorls in the coat. All strands share the skin's joint weights.
+    rng=random.Random(377)
+    for k in np.flatnonzero((upper>.07)&(nc[:,1]<.24)):
+        n=V(nc[k]);o=V(xyz[k])
+        for j in range(6):
+            tangent=V((1,rng.uniform(-.26,.26),.37*cheek[k]+rng.uniform(-.42,.29)))
+            d=(tangent-n*tangent.dot(n)).normalized()
+            u=n.cross(d).normalized()
+            root=o+u*rng.uniform(-.0038,.0038)+d*rng.uniform(-.0038,.0038)-n*.0003
+            col=rng.choice(fur_tan+fur_dark)
+            if rng.random()<throat[k]*.71:col=milk
+            length=rng.uniform(.006,.018)*(1-.46*cheek[k])
+            tip=d*length+u*rng.uniform(-.0016,.0016)
+            ribbon([root,root+tip*.44+n*.0019,root+tip+n*rng.uniform(.0018,.0044)],
+                   [u*.000167,u*.000134,u*.000009],col)
     hairs=finish('Directional guard hairs',obj.parent)
     hairs.location=obj.location.copy()
     return hairs

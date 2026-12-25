@@ -20,8 +20,17 @@ for obj in quills:
     for name in ('Shaft flex', 'Vane flutter', 'Elastic return'):
         assert name in obj.data.shape_keys.key_blocks
 assert not any(obj.name.startswith('Neck • guard coat') for obj in scene.objects)
-doe = scene.objects['Dappled coat.001'].data.shape_keys
-assert len(doe.animation_data.drivers) == 6
+doe = scene.objects['Dappled coat.001']
+spine = doe.modifiers['Volume through the turn'].object
+assert spine.type == 'ARMATURE'
+assert doe.modifiers['Volume through the turn'].use_deform_preserve_volume
+assert scene.objects['Directional guard hairs.001'].modifiers['Volume through the turn'].object == spine
+assert all(name in doe.vertex_groups for name in ('Withers','Chest','Atlas'))
+atlas = spine.pose.bones['Atlas']
+hinge = scene.objects['Cervical hinge.001']
+chin = scene.objects['Listening.001']
+assert atlas.constraints[0].target == chin
+assert spine.pose.bones['Withers'].constraints[0].target == hinge
 calf = scene.objects['Hide • calf'].data.shape_keys.key_blocks
 assert 'Take weight' in calf and 'Advance scapula' in calf
 muzzle = scene.objects['Chital • cheeks, poll and muzzle.001'].data.shape_keys.key_blocks
@@ -47,7 +56,11 @@ try:
         if 271 <= frame < 313:
             chew.append([muzzle[key].value for key in ('Lower mandible','Grinding stroke','Masseter')])
         if frame in (225, 282):
-            flexion.append(doe.key_blocks['Nape • arc'].value)
+            flexion.append(hinge.rotation_euler.y)
+        # The poll must follow all three axes of the face, even mid-turn.
+        attached = spine.matrix_world @ atlas.matrix
+        assert (attached.translation-chin.matrix_world.translation).length < .0001, frame
+        assert abs(attached.to_quaternion().dot(chin.matrix_world.to_quaternion())) > .99999, frame
         if frame == 122:
             assert calf['Take weight'].value > .61
         if 613 <= frame < 685:
@@ -85,9 +98,9 @@ assert max(water)>.9 and min(water)>.01
 assert max(c[0] for c in chew[:10])<.06
 assert all(max(track)-min(track)>.6 for track in zip(*chew))
 print('Verified a feeding pause, grinding stroke, lotus sway and traveling wakes')
-assert flexion[0]<-.7 and flexion[1]>.58, flexion
+assert flexion[0]<-1.8 and flexion[1]>-.27, flexion
 assert max(tremor)>1 and min(tremor)<.05, (max(tremor),min(tremor))
-print('Neck drivers and quill response verified',flexion,max(tremor))
+print('Skull attachment and quill response verified',flexion,max(tremor))
 assert poses[385][0] < -90 and poses[385][1] < 10
 assert abs(poses[601][0]) < 2 and poses[601][1] > 180
 assert abs(poses[768][0]) < 2 and poses[768][1] > 180
