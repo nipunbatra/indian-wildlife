@@ -6,7 +6,7 @@ scene = bpy.context.scene
 train = scene.objects['Train • lift from rump']
 quills = list(train.children)
 cuts = {m.frame: m.camera for m in scene.timeline_markers if m.camera}
-assert sorted(cuts) == [1, 97, 217, 313, 385, 613, 685], 'Check shot times against the web player'
+assert sorted(cuts) == [1, 49, 97, 181, 217, 313, 385, 613, 685], 'Check shot times against the web player'
 assert (scene.frame_start, scene.frame_end, scene.render.fps) == (1, 768, 24)
 assert len(quills) == 157 and all(q.animation_data and q.type == 'MESH' for q in quills)
 assert len(bpy.data.sounds) == 3 and all(s.packed_file for s in bpy.data.sounds)
@@ -24,6 +24,14 @@ doe = scene.objects['Dappled coat.001'].data.shape_keys
 assert len(doe.animation_data.drivers) == 6
 calf = scene.objects['Hide • calf'].data.shape_keys.key_blocks
 assert 'Take weight' in calf and 'Advance scapula' in calf
+muzzle = scene.objects['Chital • cheeks, poll and muzzle.001'].data.shape_keys.key_blocks
+assert not any(o.name.startswith('Chital • working jaw') for o in scene.objects)
+assert all(name in muzzle for name in ('Lower mandible','Grinding stroke','Masseter','Swallow'))
+waves = scene.objects['Lake • wave field'].data.shape_keys.key_blocks
+wake = [key for key in waves if key.name.startswith('Wake •')]
+assert len(wake)>32
+flower = scene.objects['Lotus • nod']
+chew, water, stalk = [], [], []
 flexion, tremor = [], []
 
 poses = {}
@@ -32,6 +40,12 @@ original = scene.frame_current
 try:
     for frame in range(1, scene.frame_end + 1):
         scene.frame_set(frame)
+        if 49 <= frame < 97:
+            stalk.append(flower.rotation_euler.x)
+        if 181 <= frame < 217:
+            water.append(max(key.value for key in wake))
+        if 271 <= frame < 313:
+            chew.append([muzzle[key].value for key in ('Lower mandible','Grinding stroke','Masseter')])
         if frame in (225, 282):
             flexion.append(doe.key_blocks['Nape • arc'].value)
         if frame == 122:
@@ -66,6 +80,11 @@ try:
 finally:
     scene.frame_set(original)
 
+assert max(stalk)-min(stalk)>.018
+assert max(water)>.9 and min(water)>.01
+assert max(c[0] for c in chew[:10])<.06
+assert all(max(track)-min(track)>.6 for track in zip(*chew))
+print('Verified a feeding pause, grinding stroke, lotus sway and traveling wakes')
 assert flexion[0]<-.7 and flexion[1]>.58, flexion
 assert max(tremor)>1 and min(tremor)<.05, (max(tremor),min(tremor))
 print('Neck drivers and quill response verified',flexion,max(tremor))

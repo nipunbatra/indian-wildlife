@@ -6,7 +6,12 @@ from mathutils import Vector
 
 root = Path(__file__).resolve().parents[1] / 'docs/media/details'
 root.mkdir(parents=True, exist_ok=True)
-studies = [
+inserts = {
+    'jaw': (301, (6.87,1.04,1.362), (5.243,5.41,1.407), .61, 7.8),
+    'lotus': (74, (-1.92,-2.95,.946), (-2.18,-1.16,.351), .94, 6.7),
+    'water': (184, (-2.89,-1.96,.65), (-4.729,5.84,.084), 2.172, 6.95),
+}
+studies = [(name,*data[1:4]) for name,data in inserts.items()] + [
     ('peacock', (.66,-5.72,2.525), (.076,-.562,2.387), 2.07),
     ('elephants', (-5.74,-1.28,1.52), (-5.36,6.391,.987), 3.953),
     ('chital', (5.64,-2.51,2.15), (5.048,6.161,1.439), 5.599),
@@ -40,6 +45,8 @@ for rev, path in enumerate(paths, start=int(start)):
         for d in p.devices:
             d.use = d.type == 'METAL'
     for name, position, target, width in studies:
+        if (rev<30 and name in inserts) or (rev==30 and name not in inserts):
+            continue
         if name.endswith('-shoulder') and rev<24:
             continue
         if rev==24 and not name.endswith('-shoulder'):
@@ -56,6 +63,9 @@ for rev, path in enumerate(paths, start=int(start)):
         s.render.use_motion_blur=not name.endswith('-shoulder')
         s.frame_set({'peacock-face':345,'elephants-face':42,'chital-face':281,'chital-shoulder':265,'elephants-shoulder':114}.get(name,default_frame))
         c.data.dof.aperture_fstop = 6 if name == 'feathers' or name.endswith('-face') else 3.8
+        if name in inserts:
+            s.frame_set(inserts[name][0])
+            c.data.dof.aperture_fstop = inserts[name][4]
         c.location = position
         focus = Vector(target) - c.location
         c.rotation_euler = focus.to_track_quat('-Z','Y').to_euler()

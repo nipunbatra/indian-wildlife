@@ -1,6 +1,16 @@
 # First Light · Visual changelog
 
-[Compare 24 and 30](https://nipunbatra.github.io/indian-wildlife/#compare=24-30) · [Portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=shoulder,24-30) · [All thirty versions](https://nipunbatra.github.io/indian-wildlife/#changelog)
+[Compare 30 and 33](https://nipunbatra.github.io/indian-wildlife/#compare=30-33) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=jaw,30-33) · [All 33 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
+
+## Studies 31–33 · A ripple at dawn
+
+| Study | First pass | Second pass | Compare |
+| --- | --- | --- | --- |
+| 31 · A mouthful of grass | Joined the muzzle, cheek and jaw. The lip crease stays closed through the grinding stroke. | Tuned the timing of the cheek, chew and swallow. Shortened the hairs on the throat, adjusted the catchlights and brought the doe closer in the frame. | [30 ↔ 31](https://nipunbatra.github.io/indian-wildlife/#compare=30-31,jaw) · [Chewing](https://nipunbatra.github.io/indian-wildlife/#movement=jaw,30-33,31) |
+| 32 · Steadier eyespots | Connected the central vanes of each eyespot. The outer fibres still separate. Broadened the pixel filter and softened sharp reflections. | Damped the central movement and kept more twist at the edges. Separated the fine green strands below each eyespot. | [31 ↔ 32](https://nipunbatra.github.io/indian-wildlife/#compare=31-32,feathers) · [Quills](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,30-33) |
+| 33 · A ripple at dawn | Replaced the flat pond and separate rings with a moving surface. Drips and rising trunks send waves through the reflections. | Built new lotus petals, stamens, seed cups, buds and floating leaves. Added sedge seed heads, moving reeds, wet stones and two close-up shots. | [32 ↔ 33](https://nipunbatra.github.io/indian-wildlife/#compare=32-33,lotus) · [Water](https://nipunbatra.github.io/indian-wildlife/#movement=water,30-33,16) |
+
+Six paired motion clips put 30 beside 33 from a fixed camera. The gallery now supports 2,361 still comparisons, including 528 wide views, 1,134 animal comparisons, 231 eyespot pairs, 360 portraits, 90 shoulder pairs and 18 pairs showing the jaw, flower or water. Earlier film cuts and comparisons remain in the player. The [archive](archive/media) keeps the previous camera studies and display sequences.
 
 ## Release 5.0 · A watchful morning
 
@@ -89,7 +99,7 @@ Every study has its own Blender render. The new close-ups use matching cameras s
 | 11 · Rising train | Moved the first four cameras closer to water and eye level. The last shot starts from the side of the folded train and arcs back as the feathers rise. | [10 ↔ 11](https://nipunbatra.github.io/indian-wildlife/#compare=10-11) |
 | 12 · Full spread | Reframed the crest and the deer’s feet, extended the sky past the widest angle, filled out the wings and softened glare on the eyespots. | [11 ↔ 12](https://nipunbatra.github.io/indian-wildlife/#compare=11-12) · [06 ↔ 12](https://nipunbatra.github.io/indian-wildlife/#compare=6-12) |
 
-The [second edition’s fixed-camera study](docs/media/ii/display.mp4) plays all 217 frames from 385 through 601 at 24 fps. Drag to inspect 49 individual poses. The camera stays still so you can follow individual feathers through the lift and spread.
+The [second edition’s fixed-camera study](archive/media/ii/display.mp4) plays all 217 frames from 385 through 601 at 24 fps. Drag to inspect 49 individual poses. The camera stays still so you can follow individual feathers through the lift and spread.
 
 ## Studies 01–06
 
@@ -107,6 +117,6 @@ The [second edition’s fixed-camera study](docs/media/ii/display.mp4) plays all
 ## Release 1.0
 
 - Five animated camera moves and two instrumental scores in the [original film](https://nipunbatra.github.io/indian-wildlife/#film=6).
-- [19 camera angles](https://github.com/nipunbatra/indian-wildlife/tree/v1.0/docs/media/views) and four detail views, including the [crest](docs/media/views/crown.webp).
+- [19 camera angles](https://github.com/nipunbatra/indian-wildlife/tree/v1.0/docs/media/views) and four detail views, including the [crest](archive/media/views/crown.webp).
 - [The Blue Hour](docs/media/blue-hour.svg), an independent vector print with reusable plume, flower and elephant motifs.
 - [Download the Blender scene, 4K master and 16-bit PNG](https://github.com/nipunbatra/indian-wildlife/releases/tag/v1.0).

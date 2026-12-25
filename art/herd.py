@@ -14,6 +14,7 @@ source('pacing')
 random.seed(374)
 group('04   /   Elephants • western shallows')
 hide=mat('Warm slate','54514e',0,.72,0,78)
+splash_points=[]
 bead=mat('Water on trunk','c6cfcd',.22,.13,.11,0,0,.43)
 earmat=mat('Folded ears','59504a',0,.7,0,49)
 fold=mat('Wrinkles','473638',0,.74)
@@ -214,6 +215,7 @@ def elephant(loc,size,ang,baby=False):
         ball((0,0,0),R(.002,.006),bead,9)
         drop=finish('Bead • gravity')
         dt=sqrt(2*point.z/9.81)
+        splash_points.append((point.x+.04,point.y-.012,start+dt,.00263))
         for u in (0,.5,1):
             key(drop,'location',start+dt*u,point+V((.04*u,-.012*u,-point.z*u*u)))
         for t,k in [(start-.048,0),(start,1),(start+dt,.9),(start+dt+.045,0)]:

@@ -31,17 +31,3 @@ for i in range(418):
     s=R(.006,.032)
     ball(pos,(s,.86*s,.568*s),pick(silt),7,rough=.32)
 finish('Grit and scree')
-# Radial waves grow and flatten, reflecting skylight as the tips leave the pond.
-for x,y,t in [(-5.16,5.78,5.03),(-4.346,6.41,4.64),(-4.32,6.44,5.74),(-4.821,5.72,6.31),(-4.81,5.72,7.44),(-4.81,5.72,7.74),(-4.82,5.69,21.88),(-4.36,6.42,28.43)]:
-    for j in range(3):
-        points=[]
-        for k in range(112):
-            a=2*pi*k/112
-            v=V((cos(a),sin(a),0))
-            r=1+.008*sin(7*a+j)+.013*cos(5*a)
-            points.append([v*(r+d)+Z*z for d,z in [(-.054,-.002),(-.031,.0025),(0,.0048),(.047,.001),(.086,-.001)]])
-        rings(points,water,True,False)
-        wave=finish('Trunk • pressure wave')
-        wave.location=(x,y,0)
-        for dt,r,h in [(-.06,.02,0),(0,.09,.25),(.29,.341,.78),(.67,.56,.36),(1.47,.942,0)]:
-            key(wave,'scale',t+dt+j*.16,(r if h else 0,r if h else 0,h))

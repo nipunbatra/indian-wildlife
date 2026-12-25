@@ -1,4 +1,4 @@
-"""Render the physical camera arc and five individual studies from the final scene."""
+"""Render the physical camera arc and seven individual studies from the final scene."""
 import bpy,sys,math
 from mathutils import Vector
 from pathlib import Path
@@ -20,7 +20,7 @@ def write(name,width):
     s.render.resolution_y=width*9//16
     s.render.filepath=str(out/name)
     bpy.ops.render.render(write_still=True)
-for name,frame in [('blink',48),('elephants',148),('chital',281),('crown',345),('feathers',622)]:
+for name,frame in [('blink',41),('lotus',74),('elephants',148),('water',187),('chital',281),('crown',345),('feathers',622)]:
     s.frame_set(frame)
     write(name,3840)
 s.timeline_markers.clear()
