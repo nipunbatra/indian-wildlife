@@ -13,7 +13,15 @@ assert len(bpy.data.sounds) == 3 and all(s.packed_file for s in bpy.data.sounds)
 for resource in ('Ocellus • pigment field','profiles.png','hide.png'):
     assert bpy.data.images[resource].packed_file, resource
 for species in ('Elephant','Chital','Peafowl'):
-    assert len([o for o in scene.objects if o.name.startswith(species+' • cornea')])>=2
+    cups=[o for o in scene.objects if o.name.startswith(species+' • cornea')]
+    assert len(cups)==(2 if species=='Peafowl' else 4)
+    for cup in cups:
+        assert 'Iris' in cup.data.color_attributes
+        assert all(n in cup.data.shape_keys.key_blocks for n in ('Left glance','Right glance','Aperture'))
+        assert not any(n.type=='TEX_IMAGE' for n in cup.active_material.node_tree.nodes)
+assert not scene.objects['Far bank • reflected canopy'].visible_camera
+assert len([o for o in scene.objects if o.name.startswith('Ground mist')])==3
+glances=[]
 for name in ('Hide • calf','Dappled coat.001'):
     assert 'Flex knee' in scene.objects[name].data.shape_keys.key_blocks
 for obj in quills:
@@ -49,6 +57,8 @@ original = scene.frame_current
 try:
     for frame in range(1, scene.frame_end + 1):
         scene.frame_set(frame)
+        keys=scene.objects['Peafowl • cornea'].data.shape_keys.key_blocks
+        glances.append(keys['Right glance'].value-keys['Left glance'].value)
         if 49 <= frame < 97:
             stalk.append(flower.rotation_euler.x)
         if 181 <= frame < 217:
@@ -93,6 +103,7 @@ try:
 finally:
     scene.frame_set(original)
 
+assert max(glances)>.9 and min(glances)<-.9
 assert max(stalk)-min(stalk)>.018
 assert max(water)>.9 and min(water)>.01
 assert max(c[0] for c in chew[:10])<.06

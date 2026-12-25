@@ -85,7 +85,7 @@ scale_hue.inputs['To Max'].default_value=.431
 tint=next(q for q in nt.nodes if q.bl_idname=='ShaderNodeHueSaturation')
 nt.links.new(layer.outputs['Facing'],scale_hue.inputs[0])
 nt.links.new(scale_hue.outputs[0],tint.inputs['Hue'])
-tint.inputs['Value'].default_value=.749
+tint.inputs['Value'].default_value=.656
 tint.inputs['Saturation'].default_value=1.024
 # Graduate the lapis feathers into the black lower breast.
 colour=throat.data.color_attributes.new(name='Bib',type='FLOAT_COLOR',domain='POINT')
@@ -171,6 +171,23 @@ def bird_skin(name,table,m,num=0):
     o.location=-pivot
     return o
 bird_skin('Face • folded blue and bare cheek',cranium,plume,29500)
+# Short nape feathers overlap the longer vanes on the moving throat.
+tufts=random.Random(310)
+for _ in range(3950):
+    az=tufts.uniform(-3.324,-.95)
+    frac=tufts.uniform(.08,.82)
+    side=V((-sin(az),cos(az),0))
+    axis=V((cos(az),sin(az),0))
+    root=V((.081,-.55,2.357))+axis*tufts.uniform(.075,.088)
+    root.z+=tufts.uniform(-.035,.014)
+    length=tufts.uniform(.021,.083)
+    tip=V((.079,-.539,root.z-length))+axis*(.091+.007*frac+tufts.uniform(-.006,.007))
+    tip+=side*tufts.uniform(-.003,.024)
+    centre=root.lerp(tip,.55)+axis*tufts.uniform(.008,.019)
+    width=tufts.uniform(.00019,.00062)
+    tint=tufts.choice(indigo+breast+flank[:2])
+    ribbon([root,centre,tip],[side*width*.42,side*width,side*width*.031],tint)
+headpart('Nape • trailing down')
 bird_skin('Culmen • nostrils and hook',[
     (.24,2.35,2.386,.058,784,280,368),(.281,2.353,2.405,.053,854,223,355),
     (.321,2.356,2.391,.054,945,254,352),(.367,2.351,2.376,.037,1051,303,369),

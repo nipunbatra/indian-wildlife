@@ -292,7 +292,7 @@ def deer(loc,size,ang,stag=True):
     chital_head(neck,pivot,facecoat,stag)
     ear_rng=random.Random(461)
     for h in [-1,1]:
-        centre=V((-.926,h*(.103 if h<0 else .093),1.849))
+        centre=V((-.926,h*.107,1.849))
         radius=(.0291,.00925,.0182)
         globe('Chital',neck,pivot,centre,radius,h,.014,.002)
         orbit('Chital',neck,pivot,centre,h,radius,.014,muzzle,orbital,
@@ -388,5 +388,5 @@ def deer(loc,size,ang,stag=True):
               [2.11,4.63,8.46,9.55,12.61,17.12,21.7,25.22,28.45,31.65]):
         for dt,v in [(-.18,0),(0,.86),(.17,.19),(.31,.62),(.58,0)]:
             key(flag,'rotation_euler',t+dt,(v*(.52 if stag else -.76),-.61*v,.117*v))
-deer((4.964,7.317,.066),.965,.245)
+deer((5.891,7.285,.066),.965,.334)
 deer((5.995,5.73,.067),.793,.272,False)

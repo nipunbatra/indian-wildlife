@@ -61,8 +61,8 @@ rail('V • Alert',[
     (12.35,(2.584,-2.633,.974),(5.231,5.399,1.509),1.363),
     (13,(2.623,-2.61,.981),(5.225,5.404,1.511),1.314)],2.986)
 rail('VI • Listening',[
-    (13,(-.066,-5.66,2.347),(.151,-.666,2.372),.864),
-    (13.49,(-.031,-5.642,2.343),(.174,-.672,2.4),.883),
+    (13,(-.066,-5.66,2.347),(.156,-.666,2.397),.862),
+    (13.49,(-.031,-5.642,2.343),(.174,-.672,2.422),.882),
     (13.962,(.01,-5.629,2.351),(.252,-.692,2.426),.924),
     (14.683,(.088,-5.603,2.355),(.269,-.723,2.467),.986),
     (15.14,(.141,-5.593,2.357),(.235,-.738,2.481),1.034),
@@ -85,6 +85,12 @@ rail('IX • The pool',[
     (28.5,(-.11,-16.296,3.079),(-.081,.171,2.16),10.249),
     (30.29,(-.083,-16.393,3.135),(-.051,.168,2.137),10.401),
     (32,(-.041,-16.491,3.194),(.009,.175,2.13),10.54)],2.971)
+
+# A longer exposure over the train smooths the fastest changes in the
+# fine fringe. Return to the shorter shutter for the final wide shot.
+for frame,shutter in [(1,.569),(598,.569),(613,.774),(683,.774),(696,.569)]:
+    S.render.motion_blur_shutter=shutter
+    S.render.keyframe_insert(data_path='motion_blur_shutter',frame=frame)
 
 # Keep the former Ripples cue available, muted. The other two strips
 # reproduce the field mix. Mute channel one to isolate pond ambience.

@@ -1,10 +1,17 @@
 # First Light · Visual changelog
 
-## Study 34 · From grazing to alert
+[Compare 33 and 35](https://nipunbatra.github.io/indian-wildlife/#compare=33-35) · [The doe’s head lift](https://nipunbatra.github.io/indian-wildlife/#movement=chital,33-35) · [All 35 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
 
-The rear cheek and throat now share a sculpted surface. A three-bone rig carries the coat and guard hairs through the head lift. The ears have a cupped lining with pale hairs along the rim. The muzzle keeps its own chewing motion.
+## Studies 34–35 · A glint of sky
 
-[Compare 30 and 33](https://nipunbatra.github.io/indian-wildlife/#compare=30-33) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=jaw,30-33) · [All 33 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
+| Study | Changes | Look closer |
+| --- | --- | --- |
+| 34 · From grazing to alert | Sculpted the rear cheek and throat together. A three-bone rig carries the coat and guard hairs through the head lift. The ears have a cupped lining with pale hairs along the rim. The muzzle keeps its own chewing motion. | [Neck and ears](https://nipunbatra.github.io/indian-wildlife/#compare=33-34,chital-face) · [Jaw](https://nipunbatra.github.io/indian-wildlife/#compare=33-34,jaw) |
+| 35 · A glint of sky | Rebuilt the irises, pupil shapes and eye movements of all three species. The reflection moves across the cornea. Short down overlaps the peacock’s nape. Mist drifts over the water. A longer exposure softens the fastest feather movement. Moved the stag clear of the fan. | [Peacock](https://nipunbatra.github.io/indian-wildlife/#compare=34-35,peacock-eye) · [Doe](https://nipunbatra.github.io/indian-wildlife/#compare=34-35,chital-eye) · [Elephant](https://nipunbatra.github.io/indian-wildlife/#compare=34-35,elephants-eye) · [Full lake](https://nipunbatra.github.io/indian-wildlife/#movement=dawn,33-35) |
+
+**Gallery.** Three eye views start at study 33. The 35 studies now provide 2,821 still comparisons. Nine new pairs of motion clips show the head lift, chewing, three eye movements, the lotus, ripples, feathers and the open fan. Play them side by side or stacked on phones. Pause to share an individual frame.
+
+**Archive.** Editions I–IV share the video data between soundtracks. On the first switch to an alternate mix, the browser loads the complete cut and its alternate audio. The original MP4s are in [archive/media](archive/media). The player reconstructs them byte for byte.
 
 ## Release 6.0 · A ripple at dawn
 

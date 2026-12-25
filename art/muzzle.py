@@ -45,7 +45,12 @@ def chital_head(parent,pivot,coat,stag):
             breadth+=fold*(.0033*exp(-((s+.009)/.007)**2)-.0069*exp(-(s/.005)**2))
             row.append(V((x,(1 if i<72 else -1)*breadth,z)))
             # Keep the pale ground beyond the atlas silhouette off the chin.
-            pixels.append((u+max(0,133-u)*min(1,max(0,(1.656-z)/.014)),tex))
+            # Keep the entire painted iris underneath the articulated eye.
+            a=(x+.926)/.0291
+            b0=(z-1.849-.002*a)/.0182
+            zone=exp(-((a+.16)/1.69)**2-((b0+.78)/1.89)**2)
+            base=u+max(0,133-u)*min(1,max(0,(1.656-z)/.014))
+            pixels.append((base-10*zone,tex+22*zone))
             chin=min(1,max(0,(line-z)/.021))*min(1,max(0,(-x-.94)/.084))
             # The short pale hairs under the lips continue to the jaw.
             white=min(1.,max(0.,(b+.037+.012*sin(47*x)-z)/.033))

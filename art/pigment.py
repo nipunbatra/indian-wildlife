@@ -88,7 +88,7 @@ def orbit(name,root,origin,centre,h,radii,curve,lid_mat,rim,blink_times,brow=0):
     # travel along its surface, closing on a seam below the centre.
     w,deep,tall=radii
     def at(u,v,f):
-        return centre+V((w*u,h*(deep*f+curve*u-(.665*tall*v if name=="Chital" else 0)),tall*v+brow*u))
+        return centre+V((w*u,h*(deep*f+curve*u-(.439*tall*v if name=="Chital" else 0)),tall*v+brow*u))
     for edge in [-1,1]:
         line=[]
         for u in np.linspace(-1,1,45):
@@ -161,25 +161,7 @@ def orbit(name,root,origin,centre,h,radii,curve,lid_mat,rim,blink_times,brow=0):
 
 orbital=mat('Waterline • pigment','221c15',0,.38,grain=260)
 def globe(name,parent,origin,point,radii,h,curve,brow):
-    # The corneal cap has its own highlights and iris pigment. A small
-    # saccade moves the cap under the independent lids.
     w,d,t=radii
-    sheet,u,v,r,s={
-        'Peafowl':('profiles.png',535,244,75,51),
-        'Chital':('profiles.png',823,735,70,46),
-        'Elephant':('hide.png',853,398,30,20)
-    }[name]
-    m=pigmented(name+' • iris',sheet,.194,1.19 if name=='Elephant' else 1.27,0,.03)
-    # Keep the diffuse iris under a layer of tear fluid so reflections
-    # track the lights as the animal looks around.
-    surface=m.node_tree.nodes['Principled BSDF']
-    surface.inputs['IOR'].default_value=1.376
-    surface.inputs['Specular IOR Level'].default_value=.174
-    surface.inputs['Coat Weight'].default_value=.348
-    surface.inputs['Coat Roughness'].default_value=.063
-    surface.inputs['Coat IOR'].default_value=1.336
-    surface.inputs['Roughness'].default_value=.235
-    next(n for n in m.node_tree.nodes if n.bl_idname=='ShaderNodeHueSaturation').inputs['Saturation'].default_value=1.185
     # A narrow damp margin at the lower lid catches skylight.
     if h==-1:
         margin=mat(name+' • tear film','241c16',.015,.185,glaze=.45)
@@ -188,25 +170,10 @@ def globe(name,parent,origin,point,radii,h,curve,brow):
             a=(j/40-.5)*2.39
             along=sin(a);fall=-cos(a)
             path.append(point+V((w*along,h*(d*.159*cos(a)+curve*along-
-                        (.665*t*fall if name=='Chital' else 0)),t*.93*fall+brow*along)))
+                        (.439*t*fall if name=='Chital' else 0)),t*.93*fall+brow*along)))
             width.append(t*(.006+.021*sin(j*pi/40)))
         tube(path,width,margin,6)
         finish(name+' • wet edge',parent,origin=origin)
-    rows=[];pixels=[]
-    for f in np.linspace(.001,1.115,27):
-        row=[]
-        for j in range(64):
-            theta=2*pi*j/64
-            a,b=cos(theta)*f,sin(theta)*f
-            q=point+V((w*a,h*(curve*a+d*(.81-.78*f*f)-(.665*t*b if name=="Chital" else 0)),t*b+brow*a))
-            row.append(q)
-            pixels.append((u+r*a,v-s*b))
-        rows.append(row)
-    rings(rows,m,True,False)
-    eye=anchored(name+' • cornea',parent,point,origin)
-    attach_uv(eye,pixels)
-    for time,turn in [(0,0),(4.7,0),(4.81,.065),(6.39,.074),(6.5,-.035),(9.56,-.025),
-                      (9.64,.065),(10.39,.068),(10.52,-.031),(12.1,-.025),(12.25,0),
-                      (13.4,.008),(13.51,.096),(13.66,.013),(14.52,.011),(14.65,-.094),
-                      (14.81,0),(16,0),(24,.045),(24.25,-.013),(32,0)]:
-        key(eye,'location',time,point-origin+X*w*turn)
+    eye_shell(name,parent,origin,point,radii,h,curve,brow)
+
+source('iris')

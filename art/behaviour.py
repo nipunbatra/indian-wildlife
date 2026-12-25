@@ -1,6 +1,6 @@
 """Compare behaviour from a locked viewpoint at the same frame in each scene.
 
-Pass a scratch folder and the scenes from studies 30 and 33.
+Pass a scratch folder and the scenes from studies 33 and 35.
 The --reference option renders the first half for a later paired encode.
 """
 from pathlib import Path
@@ -12,15 +12,18 @@ from mathutils import Vector
 
 
 studies = {
+    'chital': (249,306,(5.03,-1.79,1.088),(5.237,5.411,1.09),2.799),
     'jaw': (271,312,(6.87,1.04,1.362),(5.243,5.41,1.407),.61),
     'lotus': (49,96,(-1.92,-2.95,.946),(-2.18,-1.16,.351),.94),
     'water': (169,216,(-2.89,-1.96,.65),(-4.729,5.84,.084),2.172),
-    'blink': (1,48,(-4.779,-1.18,1.48),(-4.803,6.38,1.509),1.231),
-    'peacock': (313,384,(.42,-5.45,2.482),(.17,-.667,2.501),1.296),
+    'gaze': (271,312,(6.29,2.09,1.51),(5.303,5.4,1.503),.355),
+    'blink': (1,48,(-5.18,2.3,1.494),(-4.688,6.385,1.518),.31),
+    'peacock': (313,384,(.36,-3.212,2.416),(.169,-.7,2.403),.452),
+    'dawn': (513,584,(0,-16,3.85),(0,.15,2.13),10.42),
     'feathers': (613,684,(.42,-4.36,3.56),(.43,.37,3.45),1.24)
 }
 args = sys.argv[sys.argv.index('--')+1:]
-versions = ('30','33')
+versions = ('33','35')
 reference = args[0] == '--reference'
 if reference:
     work, older = args[1:]
@@ -29,7 +32,7 @@ else:
     work, *sources = args
     assert len(sources) == len(versions)
 work = Path(work).resolve()
-destination = Path(__file__).resolve().parents[1]/'docs/media/vi/movement'
+destination = Path(__file__).resolve().parents[1]/'docs/media/vii/movement'
 destination.mkdir(exist_ok=True, parents=True)
 for study, source in zip(versions, sources):
     bpy.ops.wm.open_mainfile(filepath=str(Path(source).resolve()))
@@ -48,12 +51,12 @@ for study, source in zip(versions, sources):
         for device in pref.devices:
             device.use = device.type == 'METAL'
     for name, (first, last, eye, aim, width) in studies.items():
-        scene.cycles.samples = 12 if name in ('feathers','water','lotus') else 9
+        scene.cycles.samples = 12 if name in ('feathers','dawn','blink','peacock','gaze','water','lotus') else (9 if name=='jaw' else 10)
         camera.location = eye
         direction = Vector(aim)-camera.location
         camera.rotation_euler = direction.to_track_quat('-Z','Y').to_euler()
         camera.data.dof.focus_distance = direction.length
-        camera.data.dof.aperture_fstop = {'jaw':7.8,'lotus':6.7,'water':6.95}.get(name,5.2)
+        camera.data.dof.aperture_fstop = {'jaw':7.8,'lotus':6.7,'water':6.95,'gaze':12,'peacock':12,'blink':15,'dawn':3.18}.get(name,5.2)
         camera.data.lens = direction.length*36/width
         scene.frame_start = first
         scene.frame_end = last
