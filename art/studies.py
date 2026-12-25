@@ -6,11 +6,17 @@ from mathutils import Vector
 
 root = Path(__file__).resolve().parents[1] / 'docs/media/details'
 root.mkdir(parents=True, exist_ok=True)
+eyes = {
+    'chital-eye': (288, (6.29,2.09,1.51), (5.282,5.396,1.493), .22, 16),
+    'elephants-eye': (23, (-5.18,2.3,1.494), (-4.688,6.385,1.518), .253, 17),
+    'peacock-eye': (345, (.36,-3.212,2.416), (.212,-.704,2.426), .213, 16),
+}
 inserts = {
     'jaw': (301, (6.87,1.04,1.362), (5.243,5.41,1.407), .61, 7.8),
     'lotus': (74, (-1.92,-2.95,.946), (-2.18,-1.16,.351), .94, 6.7),
     'water': (184, (-2.89,-1.96,.65), (-4.729,5.84,.084), 2.172, 6.95),
 }
+inserts.update(eyes)
 studies = [(name,*data[1:4]) for name,data in inserts.items()] + [
     ('peacock', (.66,-5.72,2.525), (.076,-.562,2.387), 2.07),
     ('elephants', (-5.74,-1.28,1.52), (-5.36,6.391,.987), 3.953),
@@ -45,6 +51,8 @@ for rev, path in enumerate(paths, start=int(start)):
         for d in p.devices:
             d.use = d.type == 'METAL'
     for name, position, target, width in studies:
+        if (rev<33 and name in eyes) or (rev==33 and name not in eyes):
+            continue
         if (rev<30 and name in inserts) or (rev==30 and name not in inserts):
             continue
         if name.endswith('-shoulder') and rev<24:
