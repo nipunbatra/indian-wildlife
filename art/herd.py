@@ -229,6 +229,7 @@ milk=mat('Cream spots','ead2ae',.05,.56,.06)
 muzzle=mat('Sienna','62311d',0,.65)
 antler=mat('Antler','856848',.01,.77,0,87)
 source('cervical')
+source('muzzle')
 def deer(loc,size,ang,stag=True):
     root=rig('Stag' if stag else 'Hind',loc)
     root.scale=(size,)*3
@@ -283,30 +284,7 @@ def deer(loc,size,ang,stag=True):
     pivot=V((-.776,0,1.712))
     neck=rig('Listening',pivot-anchor,throat)
     facecoat=pigmented('Chital • short facial fur','profiles.png',.69,.79,.00168,0,.91)
-    chin=pigmented('Chital • chin','profiles.png',.72,.82,.0012)
-    bridge=[(-1.214,1.673,1.681,.011,60,1032,1061),
-            (-1.201,1.643,1.711,.052,111,975,1124),
-            (-1.173,1.638,1.726,.066,180,948,1127),
-            (-1.106,1.651,1.766,.071,345,846,1110),
-            (-1.029,1.671,1.819,.083,498,765,1091),
-            (-.978,1.662,1.863,.106,666,641,1154),
-            (-.93,1.655,1.902,.127,823,608,1184),
-            (-.858,1.667,1.945,.142,996,612,1222),
-            (-.775,1.694,1.936,.127,1130,623,1226),
-            (-.706,1.734,1.912,.088,1205,645,1195),
-            (-.648,1.813,1.82,.002,1248,794,842)]
-    # Raise the orbit relative to the muzzle, retaining the white tear duct.
-    contour_skin('Chital • cheeks, poll and muzzle',bridge,pivot,neck,facecoat,34400)
-    jaw=contour_skin('Chital • working jaw',[
-        (-1.19,1.631,1.641,.025,166,1131,1153),
-        (-1.159,1.609,1.643,.054,221,1133,1173),
-        (-1.11,1.604,1.651,.062,324,1122,1199),
-        (-1.041,1.624,1.678,.076,457,1098,1196),
-        (-.96,1.633,1.694,.093,676,1118,1193),
-        (-.897,1.679,1.704,.071,741,1100,1201),
-        (-.868,1.706,1.714,.002,803,1111,1201)],pivot,neck,chin,5200)
-    hinge=V((-.898,0,1.698))
-    jaw.data.transform(Matrix.Translation(-hinge));jaw.location=hinge-pivot
+    chital_head(neck,pivot,facecoat,stag)
     for h in [-1,1]:
         centre=V((-.926,h*(.103 if h<0 else .093),1.849))
         radius=(.0291,.00925,.0182)
@@ -354,9 +332,9 @@ def deer(loc,size,ang,stag=True):
                 key(pin,'rotation_euler',t+dt,(-.182*h+.214*h*turn,.08+flick*turn,
                     h*(turn*.492-.27)+.21*sin(i*1.89)))
         for j in range(25):
-            q=V((-1.102,h*.07,1.688+R(-.024,.023)))
-            end=q+V((R(-.079,-.021),h*R(.046,.084),R(-.062,.037)))
-            ribbon([q,end],[Z*.00044,Z*.00004],pick([milk,muzzle]))
+            q=V((R(-1.155,-1.098),h*.057,1.683+R(-.017,.014)))
+            end=q+V((R(-.059,-.009),h*R(.028,.089),R(-.043,.035)))
+            ribbon([q,end],[Z*.000222,Z*.000019],pick([milk,muzzle]))
         finish('Whiskers',neck,origin=pivot)
         if stag:
             def tine(pts,r):
@@ -390,21 +368,9 @@ def deer(loc,size,ang,stag=True):
     for t,lean,tilt,az in scan:
         key(throat,'rotation_euler',t,(0,lean,.14*az))
         key(neck,'rotation_euler',t,(.045*sin(2*t),tilt-lean,az*.86))
-    # Short twitch of the chin after swallowing, distinct from the jaw cycle.
-    flex(jaw,'Swallow',lambda x,y,z:(0,0,.0047*ease((x+.31)/.257)),
-         [(0,0),(10.63,0),(10.78,1),(10.95,-.173),(11.15,0),(12.76,.31),(12.93,0)])
     for t in ([1.42,6.31,10.87,15.73,19.18,21.66,27.31,30.8] if stag else
               [2.11,4.63,8.46,9.55,12.61,17.12,21.7,25.22,28.45,31.65]):
         for dt,v in [(-.18,0),(0,.86),(.17,.19),(.31,.62),(.58,0)]:
             key(flag,'rotation_euler',t+dt,(v*(.52 if stag else -.76),-.61*v,.117*v))
-    # The lower jaw travels in small lateral arcs. A chewing bout ends when
-    # the animal listens, then starts again after the pause.
-    for i in range(289):
-        t=i/9
-        phase=2*pi*(1.36*t+.11*sin(3*t))
-        a=.42 if stag else 1
-        if stag and 9.57<t<12.37:a=0
-        if not stag and 10.65<t<11.81:a=.055
-        key(jaw,'rotation_euler',t,(0,-.022*a*(1+cos(phase)),.035*a*sin(phase+.37)))
 deer((4.964,7.317,.066),.965,.245)
 deer((5.995,5.73,.067),.793,.272,False)

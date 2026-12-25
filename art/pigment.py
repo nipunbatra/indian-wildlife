@@ -169,16 +169,16 @@ def globe(name,parent,origin,point,radii,h,curve,brow):
         'Chital':('profiles.png',823,735,70,46),
         'Elephant':('hide.png',853,398,30,20)
     }[name]
-    m=pigmented(name+' • iris',sheet,.194,.86 if name=='Elephant' else 1.15,0,.03)
+    m=pigmented(name+' • iris',sheet,.194,1.19 if name=='Elephant' else 1.27,0,.03)
     # Keep the diffuse iris under a layer of tear fluid so reflections
     # track the lights as the animal looks around.
     surface=m.node_tree.nodes['Principled BSDF']
     surface.inputs['IOR'].default_value=1.376
     surface.inputs['Specular IOR Level'].default_value=.174
-    surface.inputs['Coat Weight'].default_value=.485
-    surface.inputs['Coat Roughness'].default_value=.084
+    surface.inputs['Coat Weight'].default_value=.348
+    surface.inputs['Coat Roughness'].default_value=.063
     surface.inputs['Coat IOR'].default_value=1.336
-    surface.inputs['Roughness'].default_value=.295
+    surface.inputs['Roughness'].default_value=.235
     next(n for n in m.node_tree.nodes if n.bl_idname=='ShaderNodeHueSaturation').inputs['Saturation'].default_value=1.185
     # A narrow damp margin at the lower lid catches skylight.
     if h==-1:

@@ -54,11 +54,13 @@ def deer_coat(obj):
     # blends the two channels below the belly, along the spine and at the legs.
     xyz=vertex_array(obj)
     x,y,z=xyz.T
-    m=pigmented('Chital • undercoat','profiles.png',.79,.857,.00183,0,.853)
+    m=pigmented('Chital • undercoat','profiles.png',.795,.867,.00023,0,.853)
     obj.data.materials[0]=m
-    tissue=x+.076*np.cos(4.5*z)+y*.42
-    attach_uv(obj,np.stack([361+136*mirror(8.1*tissue-z*2.43+.137*np.cos(55*z)),
-                            874+143*mirror(z*10.8+x*1.65+.11*np.sin(x*53+y*35))],axis=1))
+    # Map along the neck in its rest pose. Vary the two sample directions
+    # independently to avoid an engraved herringbone on the extending throat.
+    u=11.97*x+6.83*z-1.182*y+.042*np.sin(27*x-16*z+31*y)
+    v=7.34*x-14.17*z+7.08*y+.033*np.sin(39*z+27*x)
+    attach_uv(obj,np.stack([393+151*mirror(u),890+121*mirror(v)],axis=1))
     mesh=obj.data
     nt=m.node_tree
     nt.nodes['Principled BSDF'].inputs['Sheen Weight'].default_value=.081
@@ -87,7 +89,12 @@ def deer_coat(obj):
     for link in list(base.outputs[0].links):
         nt.links.new(mix.outputs[0],link.to_socket)
     nt.links.new(uv.outputs[0],dapples.inputs[0]);nt.links.new(col.outputs[0],mix.inputs[0])
-    nt.links.new(base.outputs[0],mix.inputs[1]);nt.links.new(dapples.outputs[0],mix.inputs[2])
+    under=nt.nodes.new('ShaderNodeMixRGB')
+    under.location=(-939,308)
+    under.inputs[0].default_value=.652
+    under.inputs[2].default_value=rgb('815036')
+    nt.links.new(base.outputs[0],under.inputs[1])
+    nt.links.new(under.outputs[0],mix.inputs[1]);nt.links.new(dapples.outputs[0],mix.inputs[2])
     cream=np.maximum(cream,.77*rump*ease((.163-np.abs(y))/.087))
     tonelevel=(.79-.61*back-.25*ease((.69-z)/.61))*(1-.4*ease((.22-z)/.126))
     wash=np.stack([tonelevel+cream*1.02,tonelevel+cream*2.16,tonelevel+cream*3.45,
@@ -97,19 +104,19 @@ def deer_coat(obj):
     # over the flanks so the short spotted undercoat remains visible.
     nc=np.empty_like(xyz);mesh.vertices.foreach_get('normal',nc.ravel())
     rng=np.random.default_rng(178)
-    for k in rng.choice(len(x),size=min(39000,len(x)),replace=False):
+    for k in rng.choice(len(x),size=min(69000,len(x)),replace=False):
         n=V(nc[k]);o=V(xyz[k])
-        if n.y>.42 or o.z<.17 or (abs(n.y)>.68 and rng.random()<.83):continue
+        if n.y>.42 or o.z<.17 or (abs(n.y)>.68 and rng.random()<(.27 if o.x<-.73 else .83)):continue
         tangent=V((.78,0,-.51)) if o.z>.88 else -Z
         u=tangent.cross(n).normalized()
         d=(tangent-n*tangent.dot(n))*R(.01,.027)
         if o.x<-.588 and o.z>.94:
-            d=V((.029,-.002,-.008))*R(.51,1.11)
+            d=V((.009,-.001,.003))*R(.45,1.11)
             d-=n*d.dot(n)
             u=d.cross(n).normalized()
         col=milk if cream[k]>.6 else (pick(fur_dark) if tonelevel[k]<.48 else pick(fur_tan))
         ribbon([o-n*.001,o+.65*d+n*.003,o+d+n*R(.002,.0065)],
-               [u*.00066,u*.00048,u*.00002],col)
+               [u*.000248,u*.000191,u*.00002],col)
     hairs=finish('Directional guard hairs',obj.parent)
     hairs.location=obj.location.copy()
     return hairs

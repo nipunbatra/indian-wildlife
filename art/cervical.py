@@ -8,10 +8,10 @@ withers=V((-.505,0,1.132))
 
 def add_scruff():
     points=[(-.402,0,1.068),(-.53,0,1.203),(-.603,0,1.357),
-            (-.689,0,1.54),(-.779,0,1.713),(-.782,0,1.81)]
+            (-.689,0,1.54),(-.779,0,1.713),(-.801,0,1.831)]
     rest=Matrix.Rotation(rest_pitch,3,'Y')
     path=[withers+rest@(V(p)-withers) for p in points]
-    tube(path,[.15,.193,.176,.127,.112,.092],coat,40,8,.929,Y)
+    tube(path,[.15,.193,.176,.13,.128,.101],coat,40,8,.929,Y)
     for h in (-1,1):
         # Long muscle at the front edge of the shoulder blade.
         tube([(-.328,.086*h,1.341),(-.521,.125*h,1.191),
