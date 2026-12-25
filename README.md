@@ -1,10 +1,10 @@
 # First Light · Wild India
 
-[Compare 33 and 35](https://nipunbatra.github.io/indian-wildlife/#compare=33-35) · [Close-ups](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Head lift](https://nipunbatra.github.io/indian-wildlife/#movement=chital,33-35) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Changelog](CHANGELOG.md) · [Watch edition VI](https://nipunbatra.github.io/indian-wildlife/#film=33)
+[Compare 33 and 35](https://nipunbatra.github.io/indian-wildlife/#compare=33-35) · [Close-ups](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Head lift](https://nipunbatra.github.io/indian-wildlife/#movement=chital,33-35) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Changelog](CHANGELOG.md) · [Watch edition VII](https://nipunbatra.github.io/indian-wildlife/#film=35) · [Download the 4K film, 8K print and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v7.0)
 
 ![Indian peafowl displaying at sunrise, with elephants and chital on the banks](docs/media/vii/social.jpg)
 
-*A glint of sky* follows a family of elephants, a pair of chital and an Indian peacock at a lotus pond. It is a Blender animation.
+*A glint of sky* follows a family of elephants, a pair of chital and an Indian peacock at a lotus pond. The 32-second Blender animation was rendered at 3840 × 2160, with 768 individual frames at 24 fps. The web player streams 1080p video. Choose **Field mix** for the score and pond sounds or **Pond only** for the soundscape.
 
 ## Explore studies 34 and 35
 
@@ -31,15 +31,15 @@ The models, illumination, cameras and motion are built in Python. Three texture 
 
 | Time | Frame | Camera movement |
 | --- | --- | --- |
-| 00:00 | 1 | Follow the crease around the adult elephant’s eye. |
-| 00:02 | 49 | Move towards the flower as the stem bends. |
-| 00:04 | 97 | Follow the calf, with the adult behind it. |
-| 00:07.5 | 181 | Track the ripples as the calf lifts its trunk. |
-| 00:09 | 217 | Tilt up from grazing height as the doe lifts her head. |
-| 00:13 | 313 | Follow the bird’s eye through a turn. |
-| 00:16 | 385 | Pull back in an arc as the train rises and opens. |
-| 00:25.5 | 613 | Hold close on two eyespots as the fibres around them move. |
-| 00:28.5 | 685 | Return to the wide view of the pond. |
+| [00:00](https://nipunbatra.github.io/indian-wildlife/#film=35,0) | 1 | Follow the crease around the adult elephant’s eye. |
+| [00:02](https://nipunbatra.github.io/indian-wildlife/#film=35,2) | 49 | Move towards the flower as the stem bends. |
+| [00:04](https://nipunbatra.github.io/indian-wildlife/#film=35,4) | 97 | Follow the calf, with the adult behind it. |
+| [00:07.5](https://nipunbatra.github.io/indian-wildlife/#film=35,7.5) | 181 | Track the ripples as the calf lifts its trunk. |
+| [00:09](https://nipunbatra.github.io/indian-wildlife/#film=35,9) | 217 | Tilt up from grazing height as the doe lifts her head. |
+| [00:13](https://nipunbatra.github.io/indian-wildlife/#film=35,13) | 313 | Follow the bird’s eye through a turn. |
+| [00:16](https://nipunbatra.github.io/indian-wildlife/#film=35,16) | 385 | Pull back in an arc as the train rises and opens. |
+| [00:25.5](https://nipunbatra.github.io/indian-wildlife/#film=35,25.5) | 613 | Stay close to the eyespots as the surrounding fibres move. |
+| [00:28.5](https://nipunbatra.github.io/indian-wildlife/#film=35,28.5) | 685 | Return to the wide view of the pond. |
 
 The field mix combines a pond soundscape with **Still water** at 32% gain. In the Video Sequencer, mute channel one for ambience alone. **Ripples** is packed on channel three and muted by default. All three tracks were generated with OpenAI Sound. The music comes from the first edition. The water and bird sounds come from the third edition.
 
@@ -64,6 +64,8 @@ blender -b build/First-Light-VII.blend --python-exit-code 1 -P art/render.py -- 
 python3 art/film.py build/frames build/First-Light-VII-4K.mp4 --web build/web
 ```
 
+If Blender stops during the film render, keep the completed JPEGs and replace the first frame number in `- 1 768 1` with the first missing or incomplete frame. For example, `- 532 768 1` resumes after `shot0531.jpg`. The encoder waits up to 20 minutes for each frame. If it times out, rerun the assembly command after rendering finishes.
+
 For the silent fixed-camera study, render frames 385–601 inclusive. The interactive slider and video share the camera defined in `art/display.py`.
 
 ```sh
@@ -81,7 +83,7 @@ blender -b --factory-startup --python-exit-code 1 -P art/studies.py -- 33 build/
 
 Build the intermediate scene from [study 34](https://github.com/nipunbatra/indian-wildlife/tree/4d45862) using the same build command with an output path of `build/34.blend`. [Edition VI](https://github.com/nipunbatra/indian-wildlife/tree/v6.0) documents studies 31–33 and earlier comparison sets. Release tags retain their original media paths.
 
-The site serves the earlier films, the comparison sets and 8K zoom images. To keep the site small, editions I–IV store their shared video only once. Selecting the second mix downloads the complete main cut and a small file with alternate audio and MP4 headers. [The player](docs/mixes.js) uses them to restore the original MP4 in memory. Run `python3 art/alternate.py` with Python 3.10+ and FFprobe to rebuild the four files from [the archive](archive/media). The archive also holds superseded camera angles, display videos and scrub frames.
+The site serves all seven films, the comparison sets and 8K zoom images. To keep the site small, editions I–IV store their shared video only once. Selecting the second mix downloads the complete main cut and a small file with alternate audio and MP4 headers. [The player](docs/mixes.js) uses them to restore the original MP4 in memory. Run `python3 art/alternate.py` with Python 3.10+ and FFprobe to rebuild the four files from [the archive](archive/media). The archive also holds superseded camera angles, display videos and scrub frames.
 
 The [original edition](https://github.com/nipunbatra/indian-wildlife/tree/v1.0) has its own build instructions. [The Blue Hour](docs/media/blue-hour.svg) is a separate vector engraving made with [standard Python](art/poster.py).
 

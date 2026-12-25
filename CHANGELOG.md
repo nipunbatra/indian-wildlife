@@ -2,7 +2,13 @@
 
 [Compare 33 and 35](https://nipunbatra.github.io/indian-wildlife/#compare=33-35) · [The doe’s head lift](https://nipunbatra.github.io/indian-wildlife/#movement=chital,33-35) · [All 35 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
 
-## Studies 34–35 · A glint of sky
+## Release 7.0 · A glint of sky
+
+[Watch edition VII](https://nipunbatra.github.io/indian-wildlife/#film=35) · [Download the 4K film, 8K print and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v7.0)
+
+Blender Cycles rendered all 768 frames at 3840 × 2160. The film runs for 32 seconds at 24 fps. Both 1080p streams use the same picture. The field mix includes the original score and pond sounds. The second mix keeps the pond sounds alone.
+
+[First blink](https://nipunbatra.github.io/indian-wildlife/#film=35,0) · [Lotus](https://nipunbatra.github.io/indian-wildlife/#film=35,2) · [Elephants](https://nipunbatra.github.io/indian-wildlife/#film=35,4) · [Ripples](https://nipunbatra.github.io/indian-wildlife/#film=35,7.5) · [Chital](https://nipunbatra.github.io/indian-wildlife/#film=35,9) · [Peacock](https://nipunbatra.github.io/indian-wildlife/#film=35,13) · [Opening](https://nipunbatra.github.io/indian-wildlife/#film=35,16) · [Feathers](https://nipunbatra.github.io/indian-wildlife/#film=35,25.5) · [Full lake](https://nipunbatra.github.io/indian-wildlife/#film=35,28.5)
 
 | Study | Changes | Look closer |
 | --- | --- | --- |
