@@ -1,10 +1,12 @@
 # First Light · Wild India
 
-[Previous film · 24](https://nipunbatra.github.io/indian-wildlife/#film=24) · [Portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Compare movement](https://nipunbatra.github.io/indian-wildlife/#movement) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Compare 24 and 30](https://nipunbatra.github.io/indian-wildlife/#compare=24-30) · [Changelog](CHANGELOG.md) · [Previous release · 24](https://github.com/nipunbatra/indian-wildlife/releases/tag/v4.0)
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film=30) · [Portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Compare movement](https://nipunbatra.github.io/indian-wildlife/#movement) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Compare 24 and 30](https://nipunbatra.github.io/indian-wildlife/#compare=24-30) · [Changelog](CHANGELOG.md) · [4K film, 8K still and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v5.0)
 
 ![Indian peafowl displaying at sunrise, with elephants and chital on the banks](docs/media/v/social.jpg)
 
 *A watchful morning* is a Blender wildlife animation. A calf shifts its weight in the shallows, a chital pauses to listen and a peacock lifts its train. The first close-up follows an elephant’s blink.
+
+The [32-second film](https://nipunbatra.github.io/indian-wildlife/#film=30) runs at 24 frames per second. Blender Cycles rendered all 768 frames at 3840 × 2160. The gallery streams a 1080p copy. Choose **Field mix** for the score and pond ambience or **Pond only** to hear the water and birds. The soundtracks reuse audio made with OpenAI Sound for the earlier editions.
 
 ## Explore
 

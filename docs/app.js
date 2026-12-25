@@ -63,6 +63,7 @@ for(const [i,[name,note]] of revisions.entries()){
 left.value=24;right.value=latest;
 const narrowSelect=matchMedia('(max-width:400px)');
 function optionNames(){
+  $('#cut option').textContent=fmt(latest)+' · '+(narrowSelect.matches?'Morning':revisions[latest-1][0]);
   for(const menu of [left,right])for(const option of menu.options){
     const n=Number(option.value);
     const title=revisions[n-1][0];
@@ -347,6 +348,7 @@ const chapters={
   18:[[0,'Lotus'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']],
   24:[[0,'First blink'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']]
 };
+chapters[30]=chapters[24];
 let score='first-light', cue=null;
 function playFilm(){
   $('.notice').textContent='';
@@ -397,7 +399,7 @@ function loadCut(version,time,resume){
   if(resume)playFilm();
   else video.pause();
 }
-function openFilm(version=24,time=0,autoplay=true){
+function openFilm(version=latest,time=0,autoplay=true){
   stopPair();fanStop();
   if(!film.open)film.showModal();
   loadCut(version,time,autoplay);
@@ -415,7 +417,7 @@ video.ontimeupdate=highlightShot;
 video.onplaying=()=>$('.notice').textContent='';
 video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.';
 $('#watch').onclick=()=>openFilm();
-$('#in-film').onclick=()=>openFilm(24,16);
+$('#in-film').onclick=()=>openFilm(latest,16);
 cut.onchange=()=>switchCut(+cut.value);
 film.onclose=()=>{video.pause();cue=null;setRoute('')};
 all('[data-score]').forEach(b=>b.onclick=()=>{
@@ -446,7 +448,7 @@ function followLink(){
     $('#movement').scrollIntoView();
     return;
   }
-  const f=location.hash.match(/^#film(?:=(6|12|18|24)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
+  const f=location.hash.match(/^#film(?:=(6|12|18|24|30)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
   const c=location.hash.match(/^#compare(?:=([1-9]|[12][0-9]|30)-([1-9]|[12][0-9]|30)(?:,((?:peacock|elephants|chital)(?:-face|-shoulder)?|feathers))?)?$/);
   const v=location.hash.match(/^#view=([a-z]+)(?:,(-?[0-9]))?$/);
   if(c){
@@ -457,7 +459,7 @@ function followLink(){
   }else if(v&&frames.some(([name])=>name===v[1])){
     shot=v[1];openView('view');angle.value=v[2]||0;show();
   }else if(f){
-    openFilm(+(f[1]||24),+(f[2]||0),false);
+    openFilm(+(f[1]||latest),+(f[2]||0),false);
   }
 }
 viewer.onclose=()=>{

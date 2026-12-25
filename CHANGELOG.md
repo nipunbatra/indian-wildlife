@@ -2,7 +2,15 @@
 
 [Compare 24 and 30](https://nipunbatra.github.io/indian-wildlife/#compare=24-30) · [Portraits](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=shoulder,24-30) · [All thirty versions](https://nipunbatra.github.io/indian-wildlife/#changelog)
 
-## Studies 25–30 · A watchful morning
+## Release 5.0 · A watchful morning
+
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film=30) · [4K film, 8K still and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v5.0)
+
+The [32-second film](https://nipunbatra.github.io/indian-wildlife/#film=30) runs at 24 frames per second. Blender Cycles rendered all 768 frames at 3840 × 2160. The gallery streams a 1080p copy. Choose **Field mix** for the score and pond ambience or **Pond only** to hear the water and birds. The soundtracks reuse audio made with OpenAI Sound for the earlier editions.
+
+Jump to the [doe lifting her head](https://nipunbatra.github.io/indian-wildlife/#film=30,9), the [peacock opening its train](https://nipunbatra.github.io/indian-wildlife/#film=30,16) or the [feather close-up](https://nipunbatra.github.io/indian-wildlife/#film=30,25.5). All five films are available from the player.
+
+### Studies 25–30
 
 | Study | What changed | Compare |
 | --- | --- | --- |
