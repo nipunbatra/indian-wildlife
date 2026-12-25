@@ -32,10 +32,20 @@ def stained_skin(body,baby):
     v+=.009*np.cos(x*27-z*6)
     attach_uv(body,np.stack([16+601*mirror(u),802+442*mirror(v)],axis=1))
     # A second, specific swatch for the cheek, brow, and twin domes.
-    mask=ease((x-.95)/.322)*ease((z-1.48)/.211)*ease((2.43-z)/.214)*ease((np.abs(y)-.09)/.18)
-    mask*=ease((1.615-x)/.094)*ease((z-1.54)/.08)
-    hand=np.stack([np.clip(853+779*(x-1.447),511,987),
-                   np.clip(398-765*(z-1.901),65,739)],axis=1)
+    # Orthographic chart in the cheek plane. Project the receding
+    # surface across the bridge so it cannot stretch into vertical bands.
+    mask=ease((x-.953)/.307)*ease((z-1.438)/.161)*ease((2.423-z)/.219)
+    mask*=np.maximum(ease((np.abs(y)-.06)/.194),ease((x-1.452)/.132))
+    dx=x-1.447
+    dy=np.abs(y)-.378
+    brow=398-763*(z-1.901)
+    forward=.914*dx-.407*dy
+    forehead=ease((z-1.864)/.382)
+    width=487-182*forehead+177*ease((1.89-z)/.235)+198*ease((.263-forward)/.224)
+    cheek=853+forward*width
+    # Angle the folds up around the brow. Retain local scale at the silhouette.
+    brow+=forward*101-37*dy
+    hand=np.stack([np.maximum(cheek,476),np.clip(brow,42,755)],axis=1)
     mesh=body.data
     order=np.empty(len(mesh.loops),np.int32)
     mesh.loops.foreach_get('vertex_index',order)
@@ -99,8 +109,11 @@ def nose_pigment(obj,points,baby):
     height=mirror((1.81-along)*2.73+.021*np.sin(x*18+y*5))
     u=1022+82*height+73*arc
     v=495+256*height-22*arc+8*np.sin(32*x+11*y)
+    transition=ease((along-1.166)/.328)
+    u=u*(1-transition)+(1088+95*arc-192*np.abs(y))*transition
+    v=v*(1-transition)+np.clip(432-668*(z-1.892),215,763)*transition
     attach_uv(obj,np.stack([u,v],axis=1))
-    wet=(.38+.62*ease((z-.09)/.37))*(1-.31*ease((z-1.24)/.43))
+    wet=(.38+.62*ease((z-.09+.015*np.sin(x*91))/.37))*(1-.27*ease((z-1.24)/.43))
     tone(obj,m,np.stack([wet,wet*1.034,wet*1.051,np.ones_like(x)],axis=1))
     nt=m.node_tree
     matte=nt.nodes.new('ShaderNodeMapRange')

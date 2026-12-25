@@ -53,7 +53,15 @@ def elephant(loc,size,ang,baby=False):
         else:
             a=sin(68*x+9*cos(3*z)+6*sin(y*3)+1.1*sin(z*22))
             b=cos(48*z+6*sin(x*3.1)+1.4*cos(12*y))
-            depth=.006*(.5+.5*a)**4*(.27+.66*abs(x))+.0016*b
+            shoulder=exp(-((x-.43+.21*(z-1.39))/.31)**2-((z-1.48)/.511)**2)
+            groove=sin(x*32+z*5+2.54*cos(z*4.73+y*4)+.23*sin(30*z))
+            depth=.0043*(.5+.5*a)**4*(.27+.66*abs(x))+.0017*b
+            depth+=shoulder*(.014*(.5+.5*groove)**4-.038)
+            # Hummocks at the brow and short radial creases in the socket.
+            r=math.hypot((x-1.447)*.78,z-1.901+.047*(x-1.447))
+            if x>1.13 and abs(y)>.24 and r<.218:
+                roll=sin(164*r+sin(58*x+26*z)+.27*sin(z*133))
+                depth+=(.0029*roll-.0031)*exp(-((r-.091)/.067)**2)
         v.co+=norm*(-depth*(.51 if baby else 1))
     skin.data.update()
     stained_skin(skin,baby)
@@ -80,6 +88,7 @@ def elephant(loc,size,ang,baby=False):
     bristles=finish('Sparse dorsal bristles',root)
     flex(bristles,'Breath',inhale,breath)
     flex(bristles,'Lean',load,pressure)
+    for mesh in (skin,bristles):shoulder_roll(mesh,baby)
     for h in [-1,1]:
         for end in (-1,1):
             for a in [-1.31,-.65,.01,.65,1.31]:
@@ -122,6 +131,11 @@ def elephant(loc,size,ang,baby=False):
             w=ease((1.238-x)/.75)
             return .252*w,.383*w*h,.06*w*(z-1.36)
         flex(pinna,'Flare',wave,curve)
+        def cup(x,y,z):
+            w=ease((1.225-x)/.55)
+            a=(z-1.882)*13.1+x*6.2
+            return -.021*w,.047*h*w*np.cos(a),.019*w*np.sin(a)
+        flex(pinna,'Cartilage recoil',cup,[(t+.155,v) for t,v in curve])
         flex(pinna,'Trailing lobe',lambda x,y,z:(.129*ease((1.977-z)/.61),.098*h*ease((1.915-z)/.52),.075*ease((1.944-z)/.43)),
              [(t+.097,v) for t,v in curve])
     for k in range(36):

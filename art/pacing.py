@@ -52,3 +52,35 @@ def drinking_posture(root,skin,bristles,baby):
         tentative_step(skin,True)
         for foot in root.children:
             if foot.name.startswith('Feet •'):tentative_step(foot,True)
+
+def shoulder_roll(body,baby):
+    # The scapula advances as the near forefoot unloads. A smaller wave
+    # propagates through the axillary skin when the heel takes the load.
+    if baby:
+        phases=[(0,0),(3.88,-.19),(4.18,-.32),(4.48,.7),(4.72,1),
+                (4.94,.36),(5.12,-.23),(5.37,-.083),(5.92,.04),
+                (6.66,-.11),(7.83,.14),(8.34,.32),(9.2,.17),(11,0)]
+    else:
+        phases=[(0,-.07),(1.11,.06),(2.24,.16),(3.16,.03),(4,-.29),
+                (5.21,-.32),(6.22,.06),(7.27,.37),(7.67,.36),
+                (8.25,.15),(9.68,-.27),(11,.04)]
+    phases.extend([(13.68,.13),(16.11,-.15),(18.64,.26),(20.35,.1),
+                   (22.82,-.26),(25.1,.16),(28.66,-.12),(31,.15),(32,.09)])
+    def blade(x,y,z):
+        reach=np.exp(-((x-.512+.28*(z-1.46))/.283)**2-((z-1.53)/.474)**2)
+        reach*=ease((np.abs(y)-.228)/.22)
+        near=np.where(y<0,1,-.56)
+        return .086*near*reach,.075*near*y*reach,.046*near*reach
+    def folds(x,y,z):
+        light=np.exp(-((x-.437+.22*(z-1.31))/.334)**2-((z-1.235)/.473)**2)
+        a=x*45+z*8.9+2.8*np.cos(z*4+y*5)+.53*np.sin(z*24+x*14)
+        bulge=light*(.031-.042*(.5+.5*np.sin(a))**3)
+        return .005*light,bulge*y,-.021*light
+    flex(body,'Advance scapula',blade,phases)
+    flex(body,'Compression behind elbow',folds,[(t+.105,-v) for t,v in phases])
+    if baby:
+        def contact(x,y,z):
+            w=ease((x-.16)/.331)*ease(-y/.21)*ease((z-.056)/.386)*ease((1.73-z)/.485)
+            return .018*w,-.039*w,-.048*w
+        flex(body,'Take weight',contact,[(4.42,0),(4.87,0),(5.035,.93),
+                                        (5.189,.19),(5.36,.34),(5.88,.16),(6.6,0)])
