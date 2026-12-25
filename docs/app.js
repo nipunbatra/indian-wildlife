@@ -43,7 +43,7 @@ const before=$('#before'), after=$('#after'), divider=$('#divider'), left=$('#le
 const latest=revisions.length;
 let detail='wide';
 let shot='lake', compare=false, zoom=1, x=0, y=0, split=50, change=0;
-const fmt=i=>String(i).padStart(2,'0');
+const fmt=i=>i<10?'0'+i:String(i);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const icon=name=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>';
 function pressed(list, active){
@@ -66,7 +66,8 @@ for(const [i,[name,note]] of revisions.entries()){
 left.value=30;right.value=latest;
 const narrowSelect=matchMedia('(max-width:400px)');
 function optionNames(){
-  $('#cut option').textContent=narrowSelect.matches?'30 · Morning':'30 · A watchful morning';
+  $('#cut option[value="30"]').textContent=narrowSelect.matches?'30 · Morning':'30 · A watchful morning';
+  $('#cut option[value="33"]').textContent=narrowSelect.matches?'33 · Dawn':'33 · A ripple at dawn';
   for(const menu of [left,right])for(const option of menu.options){
     const n=Number(option.value);
     const title=revisions[n-1][0];
@@ -381,6 +382,8 @@ const chapters={
   24:[[0,'First blink'],[4,'Elephants'],[9,'Chital'],[13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']]
 };
 chapters[30]=chapters[24];
+chapters[33]=[[0,'First blink'],[2,'Lotus'],[4,'Elephants'],[7.5,'Ripples'],[9,'Chital'],
+              [13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']];
 let score='first-light', cue=null;
 function playFilm(){
   $('.notice').textContent='';
@@ -423,15 +426,19 @@ function loadCut(version,time,resume){
   video.preload='auto';
   if(!time)video.poster=prefix+'cover.webp';
   else video.removeAttribute('poster');
+  cue=null;
   if(video.getAttribute('src')!==source||video.error){
     video.src=source;
+  }else if(!time){
+    video.load();
   }
-  seek(time);
+  // Seeking to zero would hide the poster behind the black frame of the fade-in.
+  if(time)seek(time);
   highlightShot();
   if(resume)playFilm();
   else video.pause();
 }
-function openFilm(version=30,time=0,autoplay=true){
+function openFilm(version=latest,time=0,autoplay=true){
   stopPair();fanStop();
   if(!film.open)film.showModal();
   loadCut(version,time,autoplay);
@@ -449,7 +456,7 @@ video.ontimeupdate=highlightShot;
 video.onplaying=()=>$('.notice').textContent='';
 video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.';
 $('#watch').onclick=()=>openFilm();
-$('#in-film').onclick=()=>openFilm(30,16);
+$('#in-film').onclick=()=>openFilm(latest,16);
 cut.onchange=()=>switchCut(+cut.value);
 film.onclose=()=>{video.pause();cue=null;setRoute('')};
 all('[data-score]').forEach(b=>b.onclick=()=>{
@@ -480,7 +487,7 @@ function followLink(){
     $('#movement').scrollIntoView();
     return;
   }
-  const f=location.hash.match(/^#film(?:=(6|12|18|24|30)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
+  const f=location.hash.match(/^#film(?:=(6|12|18|24|30|33)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
   const c=location.hash.match(/^#compare(?:=([1-9]|[12][0-9]|3[0-3])-([1-9]|[12][0-9]|3[0-3])(?:,((?:peacock|elephants|chital)(?:-face|-shoulder)?|feathers|jaw|lotus|water))?)?$/);
   const v=location.hash.match(/^#view=([a-z]+)(?:,(-?[0-9]))?$/);
   if(c){
@@ -489,7 +496,7 @@ function followLink(){
   }else if(v&&frames.some(([name])=>name===v[1])){
     shot=v[1];openView('view');angle.value=v[2]||0;show();
   }else if(f){
-    openFilm(+(f[1]||30),+(f[2]||0),false);
+    openFilm(+(f[1]||latest),+(f[2]||0),false);
   }
 }
 viewer.onclose=()=>{

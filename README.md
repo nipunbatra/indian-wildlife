@@ -1,12 +1,12 @@
 # First Light · Wild India
 
-[Compare 30 and 33](https://nipunbatra.github.io/indian-wildlife/#compare=30-33,jaw) · [Close-ups](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,30-33) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Changelog](CHANGELOG.md) · [Watch edition V](https://nipunbatra.github.io/indian-wildlife/#film=30)
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film=33) · [Compare 30 and 33](https://nipunbatra.github.io/indian-wildlife/#compare=30-33,jaw) · [Close-ups](https://nipunbatra.github.io/indian-wildlife/#portraits) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,30-33) · [Open the fan](https://nipunbatra.github.io/indian-wildlife/#display) · [Changelog](CHANGELOG.md) · [4K film, 8K still and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v6.0)
 
 ![Indian peafowl displaying at sunrise, with elephants and chital on the banks](docs/media/vi/social.jpg)
 
 *A ripple at dawn* follows a family of elephants, a pair of chital and an Indian peacock at a lotus pond. It is a Blender animation.
 
-
+Blender Cycles rendered all 768 frames of this 32-second film at 3840 × 2160. The gallery streams a 1080p copy at 24 fps. **Field mix** combines the pond soundscape with music. **Pond only** plays just the water and birds. Both options use audio generated with OpenAI Sound for earlier editions.
 
 ## Explore studies 31–33
 

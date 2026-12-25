@@ -315,6 +315,12 @@ button:disabled{opacity:.4;cursor:default}
  .lenses:has([data-detail=lotus]:not([hidden])) button{font-size:12px}
  .chapters:has(:nth-child(9)){grid-template-columns:repeat(5,1fr)}
 }
+@media(min-height:650px) and (max-width:970px){
+ .player:has(.chapters :nth-child(9)) :is(.bar,.scores,video,.chapters){width:min(92vw,calc((100dvh - 285px) * 16 / 9))}
+}
+@media(min-height:565px) and (max-width:490px){
+ .chapters{display:grid}
+}
 @media(max-width:760px){
  .roll{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
  .bench .lenses:has([data-detail=lotus]:not([hidden])){display:flex;flex-wrap:wrap;max-width:100%;gap:1px 17px}

@@ -2,7 +2,15 @@
 
 [Compare 30 and 33](https://nipunbatra.github.io/indian-wildlife/#compare=30-33) · [Movement](https://nipunbatra.github.io/indian-wildlife/#movement=jaw,30-33) · [All 33 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
 
-## Studies 31–33 · A ripple at dawn
+## Release 6.0 · A ripple at dawn
+
+[Watch the film](https://nipunbatra.github.io/indian-wildlife/#film=33) · [4K film, 8K still and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v6.0)
+
+Blender Cycles rendered all 768 frames of this 32-second film at 3840 × 2160. The gallery streams a 1080p copy at 24 fps. **Field mix** combines the pond soundscape with music. **Pond only** plays just the water and birds. Both options use audio generated with OpenAI Sound for earlier editions.
+
+There are nine chapters. Jump to the [lotus](https://nipunbatra.github.io/indian-wildlife/#film=33,2), [ripples beneath the calf’s trunk](https://nipunbatra.github.io/indian-wildlife/#film=33,7.5), [chewing](https://nipunbatra.github.io/indian-wildlife/#film=33,11.5) or [eyespots](https://nipunbatra.github.io/indian-wildlife/#film=33,25.5). The player includes the five earlier films.
+
+### Studies 31–33
 
 | Study | First pass | Second pass | Compare |
 | --- | --- | --- | --- |
