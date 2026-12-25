@@ -61,6 +61,9 @@ def contour_skin(name,sections,origin,parent,m,filaments=0):
         rows.append(row)
     rings(rows,m)
     if filaments:
+        # Use a separate random stream for fine brush along the contours.
+        # Bend the fibres in the tangent plane and fade to very thin tips.
+        rng=random.Random(1729+filaments)
         for k in range(filaments):
             i=random.randrange(4,len(rows)-6)
             j=random.randrange(112)
@@ -69,8 +72,13 @@ def contour_skin(name,sections,origin,parent,m,filaments=0):
             if n.y>.35:continue
             backwards=-1 if origin.y<-.1 else 1
             d=(backwards*X+V((0,R(-.22,.22),R(-.49,.19))))*R(.002,.0068)
-            side=X.cross(n)*R(.00021,.00072)
-            ribbon([q+n*.0003,q+d*.56+n*.0022,q+d+n*.0027],
+            side=X.cross(n)*R(.000164,.00041)
+            d-=n*d.dot(n)
+            length=rng.uniform(.79,1.35)
+            d*=length
+            if origin.y>=-.1 and i>69 and n.z<-.38:
+                d+=V((.006,-.0005,-.005))
+            ribbon([q+n*.0003,q+d*.55+n*.00195,q+d+n*.00168],
                    [side,side*.82,side*.04],m)
             pixels.extend([pixels[i*112+j]]*6)
     return attach_uv(finish(name,parent,origin=origin),pixels)
@@ -88,6 +96,15 @@ def orbit(name,root,origin,centre,h,radii,curve,lid_mat,rim,blink_times,brow=0):
             line.append(at(u,a*edge,.11*a))
         tube(line,[.00019+tall*.087*sin(pi*j/44) for j in range(45)],rim,6)
         if edge==1:
+            lash=random.Random(1945)
+            if h<0 and name!='Peafowl':
+                for j in range(64):
+                    u=lash.uniform(-.931,.94)
+                    a=sqrt(1-u*u)
+                    q=at(u,a,.134*a)
+                    d=V((u*.004+lash.uniform(-.002,.002),h*lash.uniform(.004,.015),
+                         lash.uniform(.004,.014)*a))
+                    tube([q,q+.55*d-Z*.0015,q+d],[.00027,.00019,.00002],rim,4)
             for j in range(32):
                 q=pick(line[3:-3])
                 end=q+V((R(-.003,.004),h*R(.002,.009),R(.002,.01)))
@@ -123,7 +140,28 @@ def globe(name,parent,origin,point,radii,h,curve,brow):
         'Elephant':('hide.png',853,398,30,20)
     }[name]
     m=pigmented(name+' • iris',sheet,.194,.86 if name=='Elephant' else 1.15,0,.03)
-    m.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.085
+    # Keep the diffuse iris under a layer of tear fluid so reflections
+    # track the lights as the animal looks around.
+    surface=m.node_tree.nodes['Principled BSDF']
+    surface.inputs['IOR'].default_value=1.376
+    surface.inputs['Specular IOR Level'].default_value=.174
+    surface.inputs['Coat Weight'].default_value=.485
+    surface.inputs['Coat Roughness'].default_value=.084
+    surface.inputs['Coat IOR'].default_value=1.336
+    surface.inputs['Roughness'].default_value=.295
+    next(n for n in m.node_tree.nodes if n.bl_idname=='ShaderNodeHueSaturation').inputs['Saturation'].default_value=1.185
+    # A narrow damp margin at the lower lid catches skylight.
+    if h==-1:
+        margin=mat(name+' • tear film','241c16',.015,.185,glaze=.45)
+        path=[];width=[]
+        for j in range(41):
+            a=(j/40-.5)*2.39
+            along=sin(a);fall=-cos(a)
+            path.append(point+V((w*along,h*(d*.159*cos(a)+curve*along-
+                        (.665*t*fall if name=='Chital' else 0)),t*.93*fall+brow*along)))
+            width.append(t*(.006+.021*sin(j*pi/40)))
+        tube(path,width,margin,6)
+        finish(name+' • wet edge',parent,origin=origin)
     rows=[];pixels=[]
     for f in np.linspace(.001,1.115,27):
         row=[]

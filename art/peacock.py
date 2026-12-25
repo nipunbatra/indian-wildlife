@@ -67,9 +67,26 @@ for at in range(start,len(tx),109):
     span=slice(at,at+109)
     y=(tz[span]-tz[span].mean())
     radial=tx[span]+.38*ty[span]
-    swatches[span,0]=np.clip(patch_rng.uniform(79,134)-2350*y,13,195)
+    swatches[span,0]=np.clip(patch_rng.uniform(76,121)+2110*y,11,194)
     swatches[span,1]=np.clip(patch_rng.uniform(383,501)-1800*(radial-radial.mean())-1150*y,299,562)
 attach_uv(throat,swatches)
+# Modulate the thin-film colour across the breast. A change of angle
+# brings out teal at the edges and deeper blue at the throat.
+nt=blue.node_tree
+p=nt.nodes['Principled BSDF']
+p.inputs['Sheen Weight'].default_value=.106
+p.inputs['Thin Film Thickness'].default_value=334
+p.inputs['Thin Film IOR'].default_value=1.498
+layer=nt.nodes.new('ShaderNodeLayerWeight');layer.location=(-1014,611)
+layer.inputs['Blend'].default_value=.35
+scale_hue=nt.nodes.new('ShaderNodeMapRange');scale_hue.location=(-602,600)
+scale_hue.inputs['To Min'].default_value=.504
+scale_hue.inputs['To Max'].default_value=.407
+tint=next(q for q in nt.nodes if q.bl_idname=='ShaderNodeHueSaturation')
+nt.links.new(layer.outputs['Facing'],scale_hue.inputs[0])
+nt.links.new(scale_hue.outputs[0],tint.inputs['Hue'])
+tint.inputs['Value'].default_value=.812
+tint.inputs['Saturation'].default_value=.933
 for i,m in enumerate(throat.data.materials):
     if m in breast+flank:throat.data.materials[i]=blue
 for h in (-1,1):
@@ -144,7 +161,7 @@ def bird_skin(name,table,m,num=0):
     o=contour_skin(name,table,cheek,head,m,num)
     o.location=-pivot
     return o
-bird_skin('Face • folded blue and bare cheek',cranium,plume,17050)
+bird_skin('Face • folded blue and bare cheek',cranium,plume,29500)
 bird_skin('Culmen • nostrils and hook',[
     (.24,2.35,2.386,.058,784,280,368),(.281,2.353,2.405,.053,854,223,355),
     (.321,2.356,2.391,.054,945,254,352),(.367,2.351,2.376,.037,1051,303,369),
@@ -177,11 +194,11 @@ for i in range(25):
     v=V((sin(a),R(-.24,.24),cos(a)))
     side=V((cos(a),0,-sin(a)))
     b=V((R(.034,.1),-.55+R(-.029,.029),2.468))
-    p=b+v*R(.226,.265)
-    tube([b,b+v*.124+X*.011,p],[.0026,.00125,.002],mask,6,5)
+    p=b+v*R(.206,.239)
+    tube([b,b+v*.124+X*.011,p],[.00181,.00096,.0012],mask,6,5)
     for k in range(24):
         w=(k-12)/12
-        end=p+v*(.074-.018*w*w+R(-.005,.005))+side*(w*.024)
+        end=p+v*(.068-.022*w*w+R(-.004,.009))+side*(w*.029)
         ribbon([p-v*.023,p.lerp(end,.43),end],[side*.0007,side*.0015,side*.00065],
                lambda k,j:pick(indigo if k==1 else flank+breast))
 spray=anchored('Crest • spring',head,(.065,-.55,2.47),pivot)
@@ -189,3 +206,16 @@ for i,(t,az,tilt,shift,dip) in enumerate(search):
     delta=az-search[max(i-1,0)][1]
     for dt,k in [(0,-.36),(.125,.19),(.245,-.07)]:
         key(spray,'rotation_euler',t+dt,(delta*k,tilt*k+.031*sin(5*t),-delta*k*.25))
+
+# Allow the crest tips to trail a quick turn and sway after the shaft stops.
+def bow(x,y,z):
+    w=ease(z/.246)
+    return -.025*w,.039*w-.097*x*w,.017*w
+wind=[]
+for j in range(384):
+    t=j/12
+    flutter=.116*sin(9.1*t)+.078*sin(4.83*t+.35)
+    for b in (13.54,14.78,16.31,17.92,20.71,22.88,24.04,30.04):
+        if t>b: flutter+=.86*exp(-6*(t-b))*sin(25*(t-b))
+    wind.append((t,flutter))
+flex(spray,'Crest tips',bow,wind)

@@ -296,7 +296,7 @@ def deer(loc,size,ang,stag=True):
             (-.706,1.734,1.912,.088,1205,645,1195),
             (-.648,1.813,1.82,.002,1248,794,842)]
     # Raise the orbit relative to the muzzle, retaining the white tear duct.
-    contour_skin('Chital • cheeks, poll and muzzle',bridge,pivot,neck,facecoat,17800)
+    contour_skin('Chital • cheeks, poll and muzzle',bridge,pivot,neck,facecoat,34400)
     jaw=contour_skin('Chital • working jaw',[
         (-1.19,1.631,1.641,.025,166,1131,1153),
         (-1.159,1.609,1.643,.054,221,1133,1173),
@@ -304,12 +304,12 @@ def deer(loc,size,ang,stag=True):
         (-1.041,1.624,1.678,.076,457,1098,1196),
         (-.96,1.633,1.694,.093,676,1118,1193),
         (-.897,1.679,1.704,.071,741,1100,1201),
-        (-.868,1.706,1.714,.002,803,1111,1201)],pivot,neck,chin,2400)
+        (-.868,1.706,1.714,.002,803,1111,1201)],pivot,neck,chin,5200)
     hinge=V((-.898,0,1.698))
     jaw.data.transform(Matrix.Translation(-hinge));jaw.location=hinge-pivot
     for h in [-1,1]:
-        centre=V((-.931,h*.106,1.847))
-        radius=(.031,.0096,.0189)
+        centre=V((-.926,h*(.103 if h<0 else .093),1.849))
+        radius=(.0291,.00925,.0182)
         globe('Chital',neck,pivot,centre,radius,h,.014,.002)
         orbit('Chital',neck,pivot,centre,h,radius,.014,muzzle,orbital,
                [5,9.748,12.127,22.46,29.9] if stag else [2,8,10.69,12.68,16,23.16,31],.002)
@@ -323,24 +323,24 @@ def deer(loc,size,ang,stag=True):
         strips=[]
         for i in range(23):
             t=i/22
-            w=.073*max(.012,sin(pi*t))**.735
-            strips.append([ear+axis*t+side*w*a+normal*(w*(a*a-.6)+.036*t*t) for a in np.linspace(-1,1,11)])
+            w=.078*max(.012,sin(pi*t))**.825
+            strips.append([ear+axis*t+side*w*a+normal*(w*(a*a-.63)+.034*t*t+.006*sin(pi*3*t+a)) for a in np.linspace(-1,1,11)])
         lining=pigmented('Chital • velvet ears','profiles.png',.72,.78,.0012,0,.71)
         rings(strips,lining,False,False)
         uv=[];dye=[]
         for i in range(23):
             for j in range(11):
                 f=i/22;v=(j-5)/5
-                uv.append((339+145*f,944+72*v))
+                uv.append((324+243*f,885+74*v+21*sin(4*f+v)))
                 cream=max(0,1-abs(v)**2.6)*min(1,f*2.25)
-                q=.37+cream**2*1.06
-                dye.append((q,q+cream*.62,q+cream*1.19,1))
-        for j in range(1440):
+                q=.305+cream**2*.556+.19*sin(pi*f)
+                dye.append((q,q+cream*.441,q+cream*.61,1))
+        for j in range(2180):
             a=random.randrange(2,22);b=random.randrange(11)
             q=strips[a][b].lerp(strips[a+1][b],rand())
             d=axis*R(.018,.093)+normal*R(-.004,.012)+side*R(-.006,.006)
-            c=pick([milk,milk,fur_tan[1]]) if 1<b<9 and a>4 else pick(fur_dark+fur_tan)
-            ribbon([q,q+d*.72+normal*.002,q+d],[side*.00093,side*.0006,side*.00004],c)
+            c=pick([milk,fur_tan[3],fur_tan[1]]) if 2<b<8 and a>4 else pick(fur_dark+fur_tan)
+            ribbon([q,q+d*.72+normal*.002,q+d],[side*.00055,side*.0004,side*.00004],c)
         pin=anchored('Ear • swivel',neck,ear,pivot)
         count=len(pin.data.vertices)-len(uv)
         attach_uv(pin,uv+[(410,944)]*count)
@@ -390,6 +390,9 @@ def deer(loc,size,ang,stag=True):
     for t,lean,tilt,az in scan:
         key(throat,'rotation_euler',t,(0,lean,.14*az))
         key(neck,'rotation_euler',t,(.045*sin(2*t),tilt-lean,az*.86))
+    # Short twitch of the chin after swallowing, distinct from the jaw cycle.
+    flex(jaw,'Swallow',lambda x,y,z:(0,0,.0047*ease((x+.31)/.257)),
+         [(0,0),(10.63,0),(10.78,1),(10.95,-.173),(11.15,0),(12.76,.31),(12.93,0)])
     for t in ([1.42,6.31,10.87,15.73,19.18,21.66,27.31,30.8] if stag else
               [2.11,4.63,8.46,9.55,12.61,17.12,21.7,25.22,28.45,31.65]):
         for dt,v in [(-.18,0),(0,.86),(.17,.19),(.31,.62),(.58,0)]:
