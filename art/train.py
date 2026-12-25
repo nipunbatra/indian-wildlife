@@ -3,10 +3,10 @@ The ocellus pigmentation is shared but its contour and barbs vary per feather.
 """
 group('02   /   Peacock • train')
 random.seed(101)
-bronze=palette('Rachis','9e8759 c0ae79 c7b179',.32,.43,.035)
+bronze=palette('Rachis','8e805c a79d70 b4a475',.214,.397,.024)
 jade=palette('Filaments • shade','172918 27381f 163521 293921 213424 143a2b 244335',.28,.52,.018)
 vane=palette('Vanes • green','174b2d 295735 4e7042 496124 616c2d 116341 1b6852 3a6d41 456638 5c6830',.43,.46,.014,0,361)
-tips=palette('Filaments • light','81984b 70a34e 4d8b43 52936c 6d9540 067b64 b6aa65 6e8a36',.43,.48,.009,0,319)
+tips=palette('Filaments • light','758c5b 648d56 387e53 427968 617741 277c71 a99763 638049',.29,.51,.006,0,286)
 hair=palette('Awns','775e31 94723a 508145 6e6c2f 6e843e 877a3e',.35,.48,.02)
 def eye_pigment():
     img=atlas('ocellus.png')
@@ -19,14 +19,14 @@ def eye_pigment():
     fres=nt.nodes.new('ShaderNodeLayerWeight');fres.location=(-1130,-100)
     fres.inputs['Blend'].default_value=.41
     offset=nt.nodes.new('ShaderNodeMath');offset.operation='MULTIPLY_ADD';offset.location=(-825,-95)
-    nt.links.new(fres.outputs['Facing'],offset.inputs[0]);offset.inputs[1].default_value=.028;offset.inputs[2].default_value=.502
+    nt.links.new(fres.outputs['Facing'],offset.inputs[0]);offset.inputs[1].default_value=.043;offset.inputs[2].default_value=.502
     hue=nt.nodes.new('ShaderNodeHueSaturation');hue.location=(-545,219)
     nt.links.new(offset.outputs[0],hue.inputs['Hue'])
     nt.links.new(image.outputs[0],hue.inputs['Color'])
-    hue.inputs['Saturation'].default_value=.936
+    hue.inputs['Saturation'].default_value=1.085
     groove=nt.nodes.new('ShaderNodeBump');groove.location=(-347,-150)
     groove.inputs['Strength'].default_value=.23
-    groove.inputs['Distance'].default_value=.00164
+    groove.inputs['Distance'].default_value=.00098
     nt.links.new(image.outputs['Color'],groove.inputs['Height'])
     nt.links.new(groove.outputs['Normal'],shader.inputs['Normal'])
     for ch in ('Base Color','Emission Color'):nt.links.new(hue.outputs[0],shader.inputs[ch])
@@ -48,6 +48,8 @@ def feather(theta,L,level,k):
     def at(s):
         f=s/length
         return V((bend*f*f,curve*f*f+.096*sin(f*pi),s))
+    # Give each vane a coherent sweep, preserving its own colour and tone.
+    groom=random.Random(4717+293*level+k)
     # Fine, discontinuous vanes. A little under-down only near the root.
     for h in [-1,1]:
         rows=[]
@@ -65,26 +67,41 @@ def feather(theta,L,level,k):
             height=R(.169,.365)*(1-.048*level)
             shade=pick(jade+vane if rand()<.56 else vane+tips)
             wobble=R(-.038,.036)
-            radius=R(.0012,.0039)*(.75+.27*sin(pi*f))
-            ts=(0,.27,.52,.77,1)
-            pts=[at(s+height*t)+V((h*wd*(1-(1-t)**1.72),.031*t*t+wobble*t,.037*t*t)) for t in ts]
+            radius=R(.00086,.00217)*(.75+.27*sin(pi*f))
+            ts=(0,.13,.25,.367,.49,.63,.775,.9,1)
+            curl=.017*sin(f*12+twine)+.008*sin(41*f)+groom.uniform(-.004,.004)
+            pts=[at(s+height*t)+V((h*(wd*(1-(1-t)**1.72)+curl*t*t),
+                 .031*t*t+wobble*t,.037*t*t+curl*sin(t*pi))) for t in ts]
             ribbon(pts,[(Z*(.9-.86*t)-X*h*(.52+t*.5))*(radius*(1-.78*t**3)) for t in ts],shade)
         for j in range(44):
             f=j/44
             s=length-H*R(1.69,2.39)
             rise=H*R(2.67,4.3)
             w=W*(1.35+f*.69)
-            ts=(0,.23,.48,.69,.85,1)
-            pts=[at(s+rise*t)+V((h*w*(.16+sin(2.66*t)),.04*t*t-.012,0)) for t in ts]
-            ribbon(pts,[X*(.0016*(1-.92*t*t)) for t in ts],pick(hair+tips))
+            shade=pick(hair+tips)
+            ts=[v/15 for v in range(16)]
+            # These outer fibres flank the iridescent centre, with tapered
+            # split ends. The tip curls back above the pigment field.
+            arch=2.74+.39*sin(twine+f*3.66)+groom.uniform(-.108,.108)
+            for strand in range(3):
+                lean=groom.uniform(-.019,.019)
+                wave=groom.uniform(-.023,.023)
+                width=groom.uniform(.00041,.00096)
+                pts=[];widths=[]
+                for t in ts:
+                    lateral=w*(.095+sin(t*arch))+.0076*sin(t*8+f*7+twine)
+                    lateral+=lean*t+wave*t*t*t+.0011*strand
+                    pts.append(at(s+rise*t)+V((h*lateral,.026*t*t+.018+wave*t,lean*t)))
+                    widths.append((X-Z*(h*.67*cos(t*arch)))*width*(1-.96*t**3))
+                ribbon(pts,widths,shade if strand==0 else groom.choice(vane+hair+tips))
     shaft=[at((length-H*.72)*j/18)-Y*.008 for j in range(19)]
-    tube(shaft,[.0086-.007*j/18 for j in range(19)],pick(bronze),6)
+    tube(shaft,[.00586-.00484*j/18 for j in range(19)],pick(bronze),6)
     center=at(length)-Y*.022
     for j in range(36):
         a=j*2*pi/36
         start=V((W*cos(a),0,H*sin(a)))
         end=start*R(1.06,1.27)+Z*H*R(.08,.34)
-        ribbon([center+start*.94,center+end],[X*.0015,X*.00006],pick(hair+tips))
+        ribbon([center+start*.94,center+end],[X*.00076,X*.000026],pick(hair+tips))
     # Paired barbs instead of a disc. Break up their outside edges and let
     # light through narrow gaps at the tips. The central webs overlap.
     if not (abs(theta)<.157 and 1.08<L<1.91):
@@ -109,9 +126,9 @@ def feather(theta,L,level,k):
                 for t in (0,.13,.27,.43,.58,.72,.85,.94,1):
                     u=t*limit
                     y=start+(.39+drift)*u+.45*u*u+.017*sin(4*u+start*3)-.005
-                    d=.014*u*u+.008*y*y-.006*u+shift+u*y*.008
+                    d=.011*u*u+.009*y*y-.006*u+shift*.74+u*y*.011+.0019*sin(y*5+twine)
                     piers.append(center+V((h*W*u,d,H*y)))
-                    widths.append(Z*(H*taper*pace*((.506+R(-.033,.031))-.45*t**6)))
+                    widths.append(Z*(H*taper*pace*((.525+R(-.028,.03))-.45*t**6)))
                 ribbon(piers,widths,spot)
 
     o=finish('Train %02d · quill %02d'%(level+1,k+1),fan)
