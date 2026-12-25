@@ -409,19 +409,55 @@ function seek(t){
     video.currentTime=t;
   }else cue=t;
 }
-function loadCut(version,time,resume){
+let loadingMix=null, restored=null;
+function cancelMix(){
+  loadingMix?.abort();
+  loadingMix=null;
+  if(restored)URL.revokeObjectURL(restored);
+  restored=null;
+}
+async function loadCut(version,time,resume){
+  cancelMix();
   cut.value=version;
   const prefix=media[version];
   $('[data-score="first-light"]').textContent=version>=18?'Field mix':'Ripples';
   $('[data-score="dawn"]').textContent=version>=18?'Pond only':'Still water';
-  const source=prefix+score+'.mp4';
+  let source=prefix+score+'.mp4';
   $('.notice').textContent='';
   $('.chapters').replaceChildren();
   for(const [t,name] of chapters[version]){
     const jump=document.createElement('button');
     jump.innerHTML='<small>00:'+fmt(t)+'</small>'+name;
-    jump.onclick=()=>{seek(t);filmRoute(t);playFilm()};
+    jump.onclick=()=>{
+      if(loadingMix){cue=t;resume=true}
+      else{seek(t);playFilm()}
+      filmRoute(t);
+    };
     $('.chapters').append(jump);
+  }
+  if(version<=24&&score==='dawn'){
+    const task=loadingMix=new AbortController();
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    cue=time;
+    $('.notice').textContent='Loading the alternate soundtrack…';
+    try{
+      const blob=await alternateMix(prefix,task.signal);
+      if(task.signal.aborted)return;
+      restored=source=URL.createObjectURL(blob);
+      time=cue??time;
+    }catch(e){
+      if(task.signal.aborted)return;
+      loadingMix=null;
+      score='first-light';
+      pressed('[data-score]',el=>el.dataset.score===score);
+      loadCut(version,cue??time,resume);
+      $('.notice').textContent='Alternate soundtrack unavailable. Playing the main mix.';
+      return;
+    }
+    loadingMix=null;
+    $('.notice').textContent='';
   }
   video.preload='auto';
   if(!time)video.poster=prefix+'cover.webp';
@@ -458,7 +494,7 @@ video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or d
 $('#watch').onclick=()=>openFilm();
 $('#in-film').onclick=()=>openFilm(latest,16);
 cut.onchange=()=>switchCut(+cut.value);
-film.onclose=()=>{video.pause();cue=null;setRoute('')};
+film.onclose=()=>{video.pause();cancelMix();cue=null;setRoute('')};
 all('[data-score]').forEach(b=>b.onclick=()=>{
   if(score===b.dataset.score)return;
   score=b.dataset.score;
