@@ -214,6 +214,7 @@ fur_tan=palette('Hairs • fawn','b9784c 9e673d 7c3e22 c89b5c',0,.65)
 milk=mat('Cream spots','ead2ae',.05,.56,.06)
 muzzle=mat('Sienna','62311d',0,.65)
 antler=mat('Antler','856848',.01,.77,0,87)
+source('cervical')
 def deer(loc,size,ang,stag=True):
     root=rig('Stag' if stag else 'Hind',loc)
     root.scale=(size,)*3
@@ -229,7 +230,8 @@ def deer(loc,size,ang,stag=True):
                 tube([(.433,y*.83,1.29),(.476,y,1.026),(.377+dx*.27,y,.809),(.513+dx*.53,y,.66),(.619+dx*.61,y,.531),(.543+dx*.91,y,.236),(.546+dx,y,.151),(.511+dx,y,.071)],[.152,.149,.102,.069,.044,.025,.033,.031],coat,20,5,1.25,Y)
             else:
                 tube([(-.469,y,1.266),(-.463,y,.985),(-.466+dx*.32,y,.741),(-.491+dx*.53,y,.506),(-.494+dx*.57,y,.456),(-.483+dx,y,.15),(-.508+dx,y,.086)],[.125,.112,.052,.033,.042,.027,.034],coat,20,5,1.08,Y)
-    body_obj=sculpt('Dappled coat',root,.0075)
+    add_scruff()
+    body_obj=sculpt('Dappled coat',root,.0062)
     guard=deer_coat(body_obj)
     for part in (body_obj,guard):
         flex(part,'Breathing',lambda x,y,z:(0,.059*y*np.exp(-11*x**2-8*(z-1.08)**2),
@@ -260,15 +262,10 @@ def deer(loc,size,ang,stag=True):
         w=ease((.42-x)/.74)*ease((z-.17)/.72)
         return -.039*w,.026*w,-.032*w
     for part in (body_obj,guard):flex(part,'Balance',shoulders,load)
-    # Low shoulder hinge keeps the lower end of the neck inside the chest.
-    anchor=V((-.505,0,1.132))
+    anchor=withers
     throat=rig('Cervical hinge',anchor,root)
     for t,val in load:key(throat,'location',t,anchor+V((-.039,.026,-.032))*val)
-    path=[(-.419,0,1.059),(-.544,0,1.207),(-.61,0,1.377),(-.718,0,1.588),(-.795,0,1.804)]
-    radii=[.082,.126,.151,.118,.112]
-    tube(path,radii,coat.copy(),80,34,1.11,Y)
-    shaft=finish('Neck • guard coat',throat,origin=anchor)
-    deer_coat(shaft,True)
+    for part in (body_obj,guard):cervical_skin(part,throat)
     pivot=V((-.776,0,1.712))
     neck=rig('Listening',pivot-anchor,throat)
     facecoat=pigmented('Chital • short facial fur','profiles.png',.69,.79,.00168,0,.91)

@@ -49,7 +49,7 @@ def weathered(m):
     connect(tint.outputs[0],p.inputs[0])
 
 
-def deer_coat(obj,is_neck=False):
+def deer_coat(obj):
     # A separate UV channel places the spots across the flanks. A wash
     # blends the two channels below the belly, along the spine and at the legs.
     xyz=vertex_array(obj)
@@ -65,31 +65,30 @@ def deer_coat(obj,is_neck=False):
     back=ease((z-1.17)/.26)
     rump=np.clip((x-.41)*6,0,1)
     cream=ease((.981-z+.018*np.sin(13*x))/.091)*ease((.41-np.abs(x))/.125)
-    if is_neck:
-        cream=ease((.106-np.abs(y))/.083)*ease((-x-.53)/.12)
-        back=.43*ease((x+.73)/.17)
-    else:
-        u=mirror((x-.367)*1.604+.044*np.cos(13*z+4*x)+y*.237+.022*np.sin(19*x+15*z))
-        v=mirror((z-.91)*1.972-.054*np.sin(x*6)-.121*y+.031*np.cos(17*x+.9))
-        hand=np.stack([633+615*u,805+442*v],axis=1)
-        order=np.empty(len(mesh.loops),np.int32);mesh.loops.foreach_get('vertex_index',order)
-        coords=hand[order]/1254.
-        coords[:,1]=1-coords[:,1]
-        mesh.uv_layers.new(name='Dapple').data.foreach_set('uv',coords.astype(np.float32).ravel())
-        mesh.uv_layers[0].active_render=True
-        mask=ease((z-.929-.027*np.sin(x*11))/.093)*ease((x+.732)/.13)*ease((.663-x)/.076)
-        edge=mesh.color_attributes.new(name='Belly',type='FLOAT_COLOR',domain='POINT')
-        edge.data.foreach_set('color',np.repeat(mask.astype(np.float32),4))
-        uv=nt.nodes.new('ShaderNodeUVMap');uv.uv_map='Dapple';uv.location=(-1260,725)
-        col=nt.nodes.new('ShaderNodeVertexColor');col.layer_name='Belly';col.location=(-1280,423)
-        dapples=nt.nodes.new('ShaderNodeTexImage');dapples.image=atlas('hide.png');dapples.location=(-964,682)
-        mix=nt.nodes.new('ShaderNodeMixRGB');mix.location=(-716,505)
-        base=nt.nodes['Image Texture']
-        for link in list(base.outputs[0].links):
-            nt.links.new(mix.outputs[0],link.to_socket)
-        nt.links.new(uv.outputs[0],dapples.inputs[0]);nt.links.new(col.outputs[0],mix.inputs[0])
-        nt.links.new(base.outputs[0],mix.inputs[1]);nt.links.new(dapples.outputs[0],mix.inputs[2])
-        cream=np.maximum(cream,.77*rump*ease((.163-np.abs(y))/.087))
+    mane=ease((-x-.51)/.344)
+    cream=np.maximum(cream,mane*ease((1.204-.17*(x+.87)-z)/.126)*ease((.144-np.abs(y))/.116))
+    back=back*(1-mane)+mane*.56*ease((z-1.261)/.151)
+    u=mirror((x-.367)*1.604+.044*np.cos(13*z+4*x)+y*.237+.022*np.sin(19*x+15*z))
+    v=mirror((z-.91)*1.972-.054*np.sin(x*6)-.121*y+.031*np.cos(17*x+.9))
+    hand=np.stack([633+615*u,805+442*v],axis=1)
+    order=np.empty(len(mesh.loops),np.int32);mesh.loops.foreach_get('vertex_index',order)
+    coords=hand[order]/1254.
+    coords[:,1]=1-coords[:,1]
+    mesh.uv_layers.new(name='Dapple').data.foreach_set('uv',coords.astype(np.float32).ravel())
+    mesh.uv_layers[0].active_render=True
+    mask=ease((z-.929-.027*np.sin(x*11))/.093)*ease((x+.732)/.13)*ease((.663-x)/.076)
+    edge=mesh.color_attributes.new(name='Belly',type='FLOAT_COLOR',domain='POINT')
+    edge.data.foreach_set('color',np.repeat(mask.astype(np.float32),4))
+    uv=nt.nodes.new('ShaderNodeUVMap');uv.uv_map='Dapple';uv.location=(-1260,725)
+    col=nt.nodes.new('ShaderNodeVertexColor');col.layer_name='Belly';col.location=(-1280,423)
+    dapples=nt.nodes.new('ShaderNodeTexImage');dapples.image=atlas('hide.png');dapples.location=(-964,682)
+    mix=nt.nodes.new('ShaderNodeMixRGB');mix.location=(-716,505)
+    base=nt.nodes['Image Texture']
+    for link in list(base.outputs[0].links):
+        nt.links.new(mix.outputs[0],link.to_socket)
+    nt.links.new(uv.outputs[0],dapples.inputs[0]);nt.links.new(col.outputs[0],mix.inputs[0])
+    nt.links.new(base.outputs[0],mix.inputs[1]);nt.links.new(dapples.outputs[0],mix.inputs[2])
+    cream=np.maximum(cream,.77*rump*ease((.163-np.abs(y))/.087))
     tonelevel=(.79-.61*back-.25*ease((.69-z)/.61))*(1-.4*ease((.22-z)/.126))
     wash=np.stack([tonelevel+cream*1.02,tonelevel+cream*2.16,tonelevel+cream*3.45,
                    np.ones_like(x)],axis=1)
@@ -104,8 +103,9 @@ def deer_coat(obj,is_neck=False):
         tangent=V((.78,0,-.51)) if o.z>.88 else -Z
         u=tangent.cross(n).normalized()
         d=(tangent-n*tangent.dot(n))*R(.01,.027)
-        if is_neck and o.z<1.39:
-            d=V((.019,-.002,-.044))*R(.56,1.4)
+        if o.x<-.588 and o.z>.94:
+            d=V((.029,-.002,-.008))*R(.51,1.11)
+            d-=n*d.dot(n)
             u=d.cross(n).normalized()
         col=milk if cream[k]>.6 else (pick(fur_dark) if tonelevel[k]<.48 else pick(fur_tan))
         ribbon([o-n*.001,o+.65*d+n*.003,o+d+n*R(.002,.0065)],
