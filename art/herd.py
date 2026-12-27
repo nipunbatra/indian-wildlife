@@ -15,7 +15,7 @@ random.seed(374)
 group('04   /   Elephants • western shallows')
 hide=mat('Warm slate','54514e',0,.72,0,78)
 splash_points=[]
-bead=mat('Water on trunk','c6cfcd',.22,.13,.11,0,0,.43)
+source('runoff')
 earmat=mat('Folded ears','59504a',0,.7,0,49)
 fold=mat('Wrinkles','473638',0,.74)
 nail=mat('Toenails','6f6054',.02,.71,0,68)
@@ -160,6 +160,7 @@ def elephant(loc,size,ang,baby=False):
         angle=1.47*j+1.7*sin(.217*j)+.049*j*sin(.083*j)
         return .032*(.5+.5*sin(angle))**4
     tube([q.xyz for q in p],[q.w*(1-fold_depth(j)) for j,q in enumerate(p)],hide,44)
+    trunk_tip(p)
     organ=finish('Trunk • ridges',trunk,origin=pt)
     nose_pigment(organ,p,baby)
     # The elephant hangs the trunk into the water, then rolls it upwards
@@ -194,32 +195,13 @@ def elephant(loc,size,ang,baby=False):
         for u in np.arange(0,1,1/max(1,round((t1-t0)*7))):
             expanded.append((t0+(t1-t0)*u,v0+(v1-v0)*u*u*(3-2*u)))
     expanded.append(cycle[-1])
-    tipindex=int(np.argmin(np.sum((co-pts[-1])**2,axis=1)))
     for index,f in enumerate([.2,.4,.6,.8,1.]):
         flex(organ,'Roll %d'%(index+1),lambda x,y,z:roll(x,y,z,f),
              [(t,max(0,1-abs(5*v-(index+1)))) for t,v in expanded])
     for t,val in cycle:
         key(trunk,'rotation_euler',t,(-.049*val,.072*val,(-.19 if baby else .24)*val))
     drinking_posture(root,skin,bristles,baby)
-    # Little water beads detach as the trunk clears the surface.
-    for i in range(12):
-        start=(7.56 if baby else 5.79)+i*.041
-        S.frame_set(round(start*24)+1)
-        point=V(p[-1].xyz)
-        for k,v in enumerate(organ.data.shape_keys.key_blocks[1:]):
-            point+=V(tuple(arr[tipindex] for arr in roll(*co.T,(k+1)/5)))*v.value
-        point=organ.matrix_world@point
-        point.z-=size*.038
-        if point.z<.02:continue
-        point+=V((R(-.02,.02),R(-.02,.02),0))
-        ball((0,0,0),R(.002,.006),bead,9)
-        drop=finish('Bead • gravity')
-        dt=sqrt(2*point.z/9.81)
-        splash_points.append((point.x+.04,point.y-.012,start+dt,.00263))
-        for u in (0,.5,1):
-            key(drop,'location',start+dt*u,point+V((.04*u,-.012*u,-point.z*u*u)))
-        for t,k in [(start-.048,0),(start,1),(start+dt,.9),(start+dt+.045,0)]:
-            key(drop,'scale',t,(k,k,1.88*k))
+    discharge(organ,p,baby)
 elephant((-5.62,7.12,0),.794,-.42)
 elephant((-5.39,6.03,.014),.421,-.34,True)
 group('05   /   Chital • eastern bank')

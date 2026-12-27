@@ -73,21 +73,24 @@ for i,(length,amp,angle) in enumerate([(.96,.00332,1.21),(.675,.00231,1.87),(.46
 # Build each surface dislocation from a moving packet of alternating
 # crests, then sample in time. Only the current pair contributes in Cycles.
 pulses=[(-5.16,5.78,5.03,.006),(-4.346,6.41,4.64,.0062),
-        (-4.32,6.44,5.74,.0047),(-4.821,5.72,6.31,.0061),
-        (-4.74,5.73,7.13,.0058),(-4.74,5.73,7.44,.0082),(-4.74,5.73,7.74,.0071),
+        (-4.26,6.36,5.94,.0057),(-4.82,5.72,6.31,.0061),
+        (-4.76,5.71,7.13,.0058),(-4.723,5.68,7.44,.0082),(-4.704,5.66,7.74,.0071),
         (-4.82,5.69,21.88,.004),(-4.36,6.42,28.43,.004)]
-pulses+=splash_points[::3]
+pulses+=splash_points
 near=np.where((xx<-2.78)&(xx>-6.72)&(yy>4.09)&(yy<8.12))[0]
 radii=[(np.hypot(xx[near]-x,yy[near]-y),start,amp) for x,y,start,amp in pulses]
-for f in [*range(96,248,2),*range(524,572,2),*range(682,730,2)]:
+for f in [*range(96,264,2),*range(524,572,2),*range(682,730,2)]:
     t=f/24
     rise=np.zeros_like(xx)
     for dist,start,strength in radii:
         age=t-start
         if not 0<age<1.98:continue
         lag=dist-.716*age
-        packet=np.exp(-((lag+.047)/.19)**2)*np.cos(33*lag)
-        rise[near]+=packet*strength*(min(age*14,1)*exp(-1.47*age))
+        # Faster, longer gravity waves lead a finer trailing ripple.
+        spread=.094+.051*age
+        packet=np.exp(-((lag+.02)/spread)**2)*np.cos(48*lag)
+        packet+=.41*np.sin(73*(lag+.16*age))*np.exp(-((lag+.18*age)/.111)**2)
+        rise[near]+=packet*strength*(min(age*12,1)*exp(-1.84*age)/(1+3.1*age)**.52)
     if np.max(np.abs(rise))<.00003:continue
     flex(surface,'Wake • %03d'%(f+1),lambda x,y,z:(0,0,rise),
          [((f-2)/24,0),(t,1),((f+2)/24,0)])

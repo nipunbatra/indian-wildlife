@@ -48,9 +48,9 @@ rail('III • Drinking',[
 # A grazing doe gathers herself before she straightens. Leave a little room
 # for the shoulder, then follow her eye from just below the line of sight.
 rail('IV • Surface',[
-    (7.5,(-3.07,-1.472,.638),(-4.733,5.737,.152),1.831),
-    (8.22,(-3.046,-1.46,.644),(-4.682,5.74,.174),1.782),
-    (9,(-3.013,-1.45,.652),(-4.644,5.702,.197),1.759)],5.38)
+    (7.5,(-3.07,-1.472,.638),(-4.761,5.711,.099),1.289),
+    (8.22,(-3.046,-1.46,.644),(-4.655,5.61,.123),1.168),
+    (9,(-3.013,-1.45,.652),(-4.592,5.505,.146),1.071)],10.8)
 rail('V • Alert',[
     (9,(2.478,-2.72,.911),(5.268,5.357,.58),1.856),
     (10.26,(2.503,-2.709,.914),(5.221,5.383,.63),1.76),
@@ -88,7 +88,7 @@ rail('IX • The pool',[
 
 # A longer exposure over the train smooths the fastest changes in the
 # fine fringe. Return to the shorter shutter for the final wide shot.
-for frame,shutter in [(1,.569),(598,.569),(613,.774),(683,.774),(696,.569)]:
+for frame,shutter in [(1,.569),(173,.569),(181,.317),(216,.317),(227,.569),(598,.569),(613,.774),(683,.774),(696,.569)]:
     S.render.motion_blur_shutter=shutter
     S.render.keyframe_insert(data_path='motion_blur_shutter',frame=frame)
 
