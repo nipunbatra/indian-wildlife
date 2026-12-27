@@ -13,13 +13,21 @@ def eye_pigment():
     img.name='Ocellus • pigment field'
     m=mat('Ocellus • interference','225f39',.22,.463,.017,0,0)
     nt=m.node_tree; shader=nt.nodes.get('Principled BSDF')
-    shader.inputs['Specular IOR Level'].default_value=.18
-    shader.inputs['Anisotropic'].default_value=.39
+    shader.inputs['Specular IOR Level'].default_value=.114
+    shader.inputs['Anisotropic'].default_value=.55
+    shader.inputs['Roughness'].default_value=.451
+    shader.inputs['Thin Film Thickness'].default_value=354
+    shader.inputs['Thin Film IOR'].default_value=1.16
     image=nt.nodes.new('ShaderNodeTexImage');image.image=img;image.extension='EXTEND';image.location=(-1010,200)
     fres=nt.nodes.new('ShaderNodeLayerWeight');fres.location=(-1130,-100)
     fres.inputs['Blend'].default_value=.41
     offset=nt.nodes.new('ShaderNodeMath');offset.operation='MULTIPLY_ADD';offset.location=(-825,-95)
-    nt.links.new(fres.outputs['Facing'],offset.inputs[0]);offset.inputs[1].default_value=.028;offset.inputs[2].default_value=.502
+    nt.links.new(fres.outputs['Facing'],offset.inputs[0]);offset.inputs[1].default_value=.078
+    # Each ocellus has a slightly different shift. An inclined part of
+    # the web presents a different interference colour to the same lens.
+    dye=nt.nodes.new('ShaderNodeAttribute');dye.attribute_name='Web hue'
+    dye.location=(-1170,-426)
+    nt.links.new(dye.outputs['Fac'],offset.inputs[2])
     hue=nt.nodes.new('ShaderNodeHueSaturation');hue.location=(-545,219)
     nt.links.new(offset.outputs[0],hue.inputs['Hue'])
     nt.links.new(image.outputs[0],hue.inputs['Color'])
@@ -49,8 +57,8 @@ for sec,val in [(0,-1.735),(15.96,-1.735),(16.83,-1.594),(18.52,-.736),(19.86,-.
     key(fan,'rotation_euler',sec,(val,.008*sin(4*val),.008*cos(sec)))
 def feather(theta,L,level,k):
     twine=R(-pi,pi)
-    W=R(.079,.110)*(1-.047*level)
-    H=W*R(1.17,1.41)
+    W=R(.078,.114)*(1-.047*level)
+    H=W*R(1.09,1.49)
     length=L+H*.45
     bend=R(-.091,.092)
     curve=R(-.06,.045)-.264*sin(theta)**2
@@ -60,6 +68,8 @@ def feather(theta,L,level,k):
         return V((bend*f*f,curve*f*f+.096*sin(f*pi),s))
     # Give each vane a coherent sweep, preserving its own colour and tone.
     groom=random.Random(4717+293*level+k)
+    micro=random.Random(66719+1147*level+117*k)
+    near=abs(theta)<.482 and level<=3
     # Fine, discontinuous vanes. A little under-down only near the root.
     for h in [-1,1]:
         rows=[]
@@ -77,12 +87,28 @@ def feather(theta,L,level,k):
             height=R(.169,.365)*(1-.048*level)
             shade=pick(jade+vane if rand()<.56 else vane+tips)
             wobble=R(-.038,.036)
-            radius=R(.00112,.00232)*(.75+.27*sin(pi*f))
+            radius=R(.00092,.00201)*(.75+.27*sin(pi*f))
             ts=(0,.13,.25,.367,.49,.63,.775,.9,1)
             curl=.017*sin(f*12+twine)+.008*sin(41*f)+groom.uniform(-.004,.004)
             pts=[at(s+height*t)+V((h*(wd*(1-(1-t)**1.72)+curl*t*t),
                  .031*t*t+wobble*t,.037*t*t+curl*sin(t*pi))) for t in ts]
-            ribbon(pts,[(Z*(.9-.86*t)-X*h*(.52+t*.5))*(radius*(1-.63*t**3)) for t in ts],shade)
+            across=[(Z*(.9-.86*t)-X*h*(.52+t*.5))*(radius*(1-.842*t**3)) for t in ts]
+            ribbon(pts,across,shade)
+            if near and pts[-1].z>1.73:
+                # The paired fringe is only resolvable in the macro shot.
+                # Grow uneven, overlapping hooks from the two vane edges.
+                for r in range(21):
+                    q=micro.uniform(.12,7.85)
+                    l=int(q); u=q-l
+                    p=pts[l].lerp(pts[l+1],u)
+                    tangent=(pts[l+1]-pts[l]).normalized()
+                    edge=across[l].lerp(across[l+1],u)*(-1 if r%2 else 1)
+                    p+=edge*.6
+                    width=tangent*micro.uniform(.00012,.00037)
+                    fin=edge*micro.uniform(1.84,4.35)
+                    end=p+tangent*micro.uniform(.004,.013)+fin
+                    ribbon([p,p.lerp(end,.42)+fin*.25,end],
+                           [width,width*.69,width*.022],micro.choice((shade,shade,micro.choice(tips))))
         for j in range(44):
             f=j/44
             s=length-H*R(1.69,2.39)
@@ -96,7 +122,7 @@ def feather(theta,L,level,k):
             for strand in range(3):
                 lean=groom.uniform(-.019,.019)
                 wave=groom.uniform(-.023,.023)
-                width=groom.uniform(.00059,.00108)
+                width=groom.uniform(.00041,.00095)
                 pts=[];widths=[]
                 for t in ts:
                     lateral=w*(.095+sin(t*arch))+.0076*sin(t*8+f*7+twine)
@@ -153,7 +179,7 @@ def feather(theta,L,level,k):
                     y=start+(.39+drift)*u+.45*u*u+.017*sin(4*u+start*3)-.005
                     d=.011*u*u+.009*y*y-.006*u+u*y*.011+.0019*sin(y*5+twine)
                     piers.append(center+V((h*W*u,d+shift+.00096*(1-t),H*y)))
-                    w=(.54+R(-.028,.03))-.433*t**4
+                    w=(.547+R(-.045,.036))-.442*t**3
                     if open_base:w*=.29+.61*(j/26)**2
                     widths.append(Z*(H*taper*pace*w))
                 if not open_base:web.append(spine)
@@ -168,7 +194,14 @@ def feather(theta,L,level,k):
     xyz=np.empty(len(mesh.vertices)*3,np.float32);mesh.vertices.foreach_get('co',xyz)
     local=xyz.reshape(-1,3)[:,[0,2]]
     uv=(local-np.array([center.x,center.z]))/np.array([2.53*W,2.32*H])+.5
-    uv[:,0]+=.011*np.sin(twine+11*uv[:,1])
+    # A slow skew and an irregular notch in the blue centre distinguish
+    # individual ocelli. Keep pigment continuous across the two halves.
+    u,v=uv[:,0]-.5,uv[:,1]-.5
+    uv[:,0]+=.019*np.sin(twine+8*v)+.052*v*sin(2.73*twine)
+    uv[:,1]+=.028*np.sin(7*u+twine)+.022*np.cos(twine+13*v)*np.exp(-64*u*u)
+    hue=mesh.attributes.new('Web hue','FLOAT','POINT')
+    shade=.492+.016*sin(twine*1.6)+.013*np.sin(7.8*u+4*v+twine)
+    hue.data.foreach_set('value',shade.astype(np.float32))
     uv[:,1]+=.058*cos(twine)*uv[:,0]-.027
     density=ease((uv[:,1]+.029)/.092)*ease((1.063-uv[:,1])/.159)
     density*=ease((.555-np.abs(uv[:,0]-.5))/.126)
@@ -232,8 +265,10 @@ def feather(theta,L,level,k):
         cross=x-bend*(z/length)**2
         # Keep the heavy eyespot steadier than the loose lateral filaments.
         rim=ease((np.abs(cross)-.49*W)/(.94*W))
-        amp=.112*(.42+.58*s)*(.21+.79*rim)
-        return cross*.006*s,amp*cross+.0044*L*s*s*np.sin(3.54*s),cross*.013*s*rim
+        amp=.143*(.42+.58*s)*(.21+.79*rim)
+        local=.45+.55*np.cos(22*s+twine+16*cross)
+        return (cross*.013*s*local,amp*cross+.0044*L*s*s*np.sin(3.54*s)
+                +.0041*s*rim*local, cross*.017*s*rim)
     flex(o,'Elastic return',return_spring,flutter)
     flex(o,'Vane flutter',vane_torsion,twirl)
     # Shafts sag as the bird raises the train. Inertia carries the tips

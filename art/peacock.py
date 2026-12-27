@@ -188,6 +188,24 @@ for _ in range(3950):
     tint=tufts.choice(indigo+breast+flank[:2])
     ribbon([root,centre,tip],[side*width*.42,side*width,side*width*.031],tint)
 headpart('Nape • trailing down')
+# Rounded tips along the back of the skull. Keep the white mask clear.
+sections=smooth(cranium,12)
+for _ in range(3550):
+    j=tufts.randint(6,53)
+    x,b,t,r,*_=sections[j]
+    a=tufts.uniform(1.374,4.222)
+    if j>29 and 2.23<a<4.143:continue
+    n=V((-.43*max(0,1-j/37),cos(a),sin(a))).normalized()
+    p=V((x,-.55+r*cos(a),.5*(t+b+(t-b)*sin(a))))
+    p+=n*tufts.uniform(-.0007,.0012)
+    tangent=V((-.93,tufts.uniform(-.12,.09),-.31-.017*(43-j)))
+    tangent=(tangent-n*n.dot(tangent)).normalized()
+    d=tangent*tufts.uniform(.005,.021)
+    tip=p+d+n*tufts.uniform(.0011,.005)
+    u=n.cross(tangent)*tufts.uniform(.00023,.00086)
+    curve=p.lerp(tip,.63)+n*.002
+    ribbon([p,curve,tip],[u*.42,u,u*.033],tufts.choice(breast+flank[:3]+indigo[:3]))
+headpart('Hindcrown • blue fringe')
 bird_skin('Culmen • nostrils and hook',[
     (.24,2.35,2.386,.058,784,280,368),(.281,2.353,2.405,.053,854,223,355),
     (.321,2.356,2.391,.054,945,254,352),(.367,2.351,2.376,.037,1051,303,369),
