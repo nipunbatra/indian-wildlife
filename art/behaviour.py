@@ -1,6 +1,6 @@
 """Compare behaviour from a locked viewpoint at the same frame in each scene.
 
-Pass a scratch folder and the scenes from studies 33 and 35.
+Pass a scratch folder and the scenes from studies 35 and 39.
 The --reference option renders the first half for a later paired encode.
 """
 from pathlib import Path
@@ -12,8 +12,8 @@ from mathutils import Vector
 
 
 studies = {
-    'chital': (249,306,(2.04,-1.13,1.314),(5.14,5.411,1.334),4.65),
-    'jaw': (283,324,(6.87,1.04,1.362),(5.243,5.41,1.407),.61),
+    'visitor': (54,94,(-1.96,-2.68,1.126),(-2.202,-1.198,.381),.396),
+    'drops': (181,216,(-3.04,-1.47,.644),(-4.648,5.64,.133),.714),
     'lotus': (49,96,(-1.92,-2.95,.946),(-2.18,-1.16,.351),.94),
     'water': (169,216,(-2.89,-1.96,.65),(-4.729,5.84,.084),2.172),
     'gaze': (283,324,(6.29,2.09,1.51),(5.303,5.4,1.503),.355),
@@ -23,7 +23,7 @@ studies = {
     'feathers': (613,684,(.42,-4.36,3.56),(.43,.37,3.45),1.24)
 }
 args = sys.argv[sys.argv.index('--')+1:]
-versions = ('33','35')
+versions = ('35','39')
 reference = args[0] == '--reference'
 if reference:
     work, older = args[1:]
@@ -32,7 +32,7 @@ else:
     work, *sources = args
     assert len(sources) == len(versions)
 work = Path(work).resolve()
-destination = Path(__file__).resolve().parents[1]/'docs/media/vii/movement'
+destination = Path(__file__).resolve().parents[1]/'docs/media/viii/movement'
 destination.mkdir(exist_ok=True, parents=True)
 for study, source in zip(versions, sources):
     bpy.ops.wm.open_mainfile(filepath=str(Path(source).resolve()))
@@ -51,12 +51,12 @@ for study, source in zip(versions, sources):
         for device in pref.devices:
             device.use = device.type == 'METAL'
     for name, (first, last, eye, aim, width) in studies.items():
-        scene.cycles.samples = 12 if name in ('feathers','dawn','blink','peacock','gaze','water','lotus') else (9 if name=='jaw' else 10)
+        scene.cycles.samples = 12
         camera.location = eye
         direction = Vector(aim)-camera.location
         camera.rotation_euler = direction.to_track_quat('-Z','Y').to_euler()
         camera.data.dof.focus_distance = direction.length
-        camera.data.dof.aperture_fstop = {'jaw':7.8,'lotus':6.7,'water':6.95,'gaze':12,'peacock':12,'blink':15,'dawn':3.18}.get(name,5.2)
+        camera.data.dof.aperture_fstop = {'visitor':14,'drops':13,'lotus':6.7,'water':6.95,'gaze':12,'peacock':12,'blink':15,'dawn':3.18}.get(name,5.2)
         camera.data.lens = direction.length*36/width
         scene.frame_start = first
         scene.frame_end = last
@@ -80,5 +80,9 @@ for study, source in zip(versions, sources):
                 '-an','-vcodec','libx264','-crf','21','-preset','veryslow','-g','24','-movflags','+faststart',
                 str(destination/f'{name}-{orient}.mp4')],check=True)
             poster = name + ('-mobile' if orient=='v' else '') + '.jpg'
-            subprocess.run(base + ['-filter_complex',layout,'-frames:v','1',
+            # Show the moment of contact before playback in each layout.
+            frame = {'visitor':76,'lotus':76,'drops':202,'water':202,
+                     'blink':31,'gaze':305}.get(name,first)
+            still = [str(frame) if arg == str(first) else arg for arg in base]
+            subprocess.run(still + ['-filter_complex',layout,'-frames:v','1',
                            '-q:v','2',str(destination/poster)],check=True)

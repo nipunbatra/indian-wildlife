@@ -16,7 +16,12 @@ inserts = {
     'lotus': (74, (-1.92,-2.95,.946), (-2.18,-1.16,.351), .94, 6.7),
     'water': (184, (-2.89,-1.96,.65), (-4.729,5.84,.084), 2.172, 6.95),
 }
+macros = {
+    'visitor': (76, (-1.96,-2.68,1.126), (-2.202,-1.198,.381), .317, 14),
+    'drops': (202, (-3.04,-1.47,.644), (-4.648,5.64,.133), .714, 13),
+}
 inserts.update(eyes)
+inserts.update(macros)
 studies = [(name,*data[1:4]) for name,data in inserts.items()] + [
     ('peacock', (.66,-5.72,2.525), (.076,-.562,2.387), 2.07),
     ('elephants', (-5.74,-1.28,1.52), (-5.36,6.391,.987), 3.953),
@@ -28,7 +33,9 @@ studies = [(name,*data[1:4]) for name,data in inserts.items()] + [
     ('chital-shoulder',(5.19,-2.75,1.293),(5.429,5.48,1.118),1.679),
     ('elephants-shoulder',(-5.45,-1.21,1.15),(-5.215,5.85,.592),1.528)
 ]
-start, *paths=sys.argv[sys.argv.index('--')+1:]
+args=sys.argv[sys.argv.index('--')+1:]
+missing=args[0]=='--missing'
+start, *paths=args[1:] if missing else args
 for rev, path in enumerate(paths, start=int(start)):
     bpy.ops.wm.open_mainfile(filepath=str(Path(path).resolve()))
     s = bpy.context.scene
@@ -51,6 +58,8 @@ for rev, path in enumerate(paths, start=int(start)):
         for d in p.devices:
             d.use = d.type == 'METAL'
     for name, position, target, width in studies:
+        if (rev < 35 and name in macros) or (missing and (root / f'{rev:02d}-{name}.webp').is_file()):
+            continue
         if (rev<33 and name in eyes) or (rev==33 and name not in eyes):
             continue
         if (rev<30 and name in inserts) or (rev==30 and name not in inserts):

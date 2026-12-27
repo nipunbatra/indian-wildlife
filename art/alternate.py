@@ -37,7 +37,7 @@ def pack(main, alternate, target):
 
 if __name__ == '__main__':
     root = Path(__file__).resolve().parents[1]
-    for folder in ('', 'ii', 'iii', 'iv'):
+    for folder in ('', 'ii', 'iii', 'iv', 'v', 'vi', 'vii'):
         media = root / 'docs/media' / folder
         alt = root / 'archive/media' / folder / 'dawn.mp4'
         pack(media / 'first-light.mp4', alt, media / 'dawn.bin')

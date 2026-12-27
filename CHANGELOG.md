@@ -1,6 +1,19 @@
 # First Light · Visual changelog
 
-[Compare 33 and 35](https://nipunbatra.github.io/indian-wildlife/#compare=33-35) · [The doe’s head lift](https://nipunbatra.github.io/indian-wildlife/#movement=chital,33-35) · [All 35 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
+[Compare 35 and 39](https://nipunbatra.github.io/indian-wildlife/#compare=35-39) · [Watch the landing](https://nipunbatra.github.io/indian-wildlife/#movement=visitor,35-39) · [Follow the drops](https://nipunbatra.github.io/indian-wildlife/#movement=drops,35-39) · [All 39 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
+
+## Studies 36–39 · A brief landing
+
+| Study | Changes | Look closer |
+| --- | --- | --- |
+| 36 · Under the lashes | Rebuilt the lids around the curved eyes of the elephants, chital and peacock. The lashes travel with the upper lid and a thin film of moisture catches light along the lower lid. | [Elephant](https://nipunbatra.github.io/indian-wildlife/#compare=35-36,elephants-eye) · [Doe](https://nipunbatra.github.io/indian-wildlife/#compare=35-36,chital-eye) · [Peacock](https://nipunbatra.github.io/indian-wildlife/#compare=35-36,peacock-eye) |
+| 37 · Threads of bronze | Varied the shape and colour of the eyespots. Added tiny curved hooks to the barbs and let the outer fringe lag behind each shiver. Short blue feathers break up the rear edge of the crown. | [Eyespots](https://nipunbatra.github.io/indian-wildlife/#compare=36-37,feathers) · [Crown](https://nipunbatra.github.io/indian-wildlife/#compare=36-37,peacock-face) |
+| 38 · Falling water | Modelled the soft wet rims of the two trunk tips. Twenty drops pull free and accelerate under gravity. Their impact times and positions drive small crowns, returning droplets, bubbles and spreading rings. The camera follows the calf’s trunk. | [Trunk tip](https://nipunbatra.github.io/indian-wildlife/#compare=37-38,drops) · [Ripples](https://nipunbatra.github.io/indian-wildlife/#compare=37-38,water) |
+| 39 · A brief landing | A red dragonfly flares its four wings, lands on a swaying lotus and takes off. All six feet stay on the moving seed cup. Added pollen, shaped the tips of the seeds and placed pebbles and grasses on the peacock’s rocky perch. | [Dragonfly](https://nipunbatra.github.io/indian-wildlife/#compare=38-39,visitor) · [Flower](https://nipunbatra.github.io/indian-wildlife/#compare=38-39,lotus) · [Bank](https://nipunbatra.github.io/indian-wildlife/#compare=38-39) |
+
+Nine pairs of synchronized clips compare studies 35 and 39. Try [the first blink](https://nipunbatra.github.io/indian-wildlife/#movement=blink,35-39,31), [the landing](https://nipunbatra.github.io/indian-wildlife/#movement=visitor,35-39,23), [the wet trunk](https://nipunbatra.github.io/indian-wildlife/#movement=drops,35-39,22) or [the feather shiver](https://nipunbatra.github.io/indian-wildlife/#movement=feathers,35-39). Use the speed control for half or quarter speed. The new dragonfly and drop views start at study 35, bringing the gallery to 3,953 matched still comparisons.
+
+Editions I–VII now share the picture between the two audio options. The web player reconstructs the original alternate movies from the main video and a small file of audio and MP4 headers. The [archive](archive/media) retains the original files.
 
 ## Release 7.0 · A glint of sky
 

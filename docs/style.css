@@ -345,15 +345,15 @@ button:disabled{opacity:.4;cursor:default}
  .portraits button{font-size:13px}
 }
 @media(max-width:600px){
- .subjects:is([data-version="33"],[data-version="35"]){display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}
- .subjects:is([data-version="33"],[data-version="35"]) button{justify-self:center}
+ .subjects:is([data-version="33"],[data-version="35"],[data-version="39"]){display:grid;grid-template-columns:repeat(3,1fr);gap:4px 12px}
+ .subjects:is([data-version="33"],[data-version="35"],[data-version="39"]) button{justify-self:center}
 }
 
 /* Edition VII */
 .lenses:has(#eye:not([hidden])){flex-wrap:wrap;gap:2px clamp(10px,1.32vw,25px)}
 @media(max-width:580px){
-  .portraits button:nth-child(3){grid-column:span 2}
-  .portraits button:nth-child(3) span{aspect-ratio:2.12}
+  .portraits button:is(:first-child,:nth-child(6)){grid-column:span 2}
+  .portraits button:is(:first-child,:nth-child(6)) span{aspect-ratio:2.12}
 }
 @media(max-height:520px) and (max-width:1150px){
   .bench .lenses:has([data-detail=lotus]:not([hidden])){gap:1px clamp(6px,1.3vw,14px)}
@@ -363,4 +363,23 @@ button:disabled{opacity:.4;cursor:default}
 @media(max-height:520px) and (max-width:540px){
   .bench .lenses:has([data-detail=lotus]:not([hidden])) button{font-size:11px}
   .bench .lenses:has([data-detail=lotus]:not([hidden])) #portrait span{display:none}
+}
+
+/* Keep the two macro lenses within the comparison bar. */
+.bench .lenses:has([data-detail=visitor]:not([hidden])){max-width:100%;flex-wrap:wrap;row-gap:1px}
+@media(max-width:1024px){
+  .bench .lenses:has([data-detail=visitor]:not([hidden])){column-gap:clamp(8px,1.35vw,14px)}
+}
+@media(max-height:520px) and (min-width:761px) and (max-width:1150px){
+  .bench .lenses:has([data-detail=visitor]:not([hidden])){position:static;height:auto;padding:0 0 4px}
+}
+
+#moments:not([hidden]){display:flex;justify-content:center;gap:clamp(12px,4vw,56px);margin-top:6px}
+#moments button{color:var(--muted);display:flex;gap:8px;align-items:baseline;padding:9px 0;font-size:14px}
+#moments small{color:var(--gold);font-variant-numeric:tabular-nums;font-size:.84em}
+#moments button:hover,#moments button[aria-pressed=true]{color:var(--paper);box-shadow:inset 0 -1px var(--gold)}
+#moments:not([hidden])+.fieldnote{margin-top:10px}
+@media(max-width:480px){
+  #moments:not([hidden]){justify-content:space-between;gap:2px;margin:0}
+  #moments button{font-size:clamp(12px,3.3vw,14px);gap:4px}
 }
