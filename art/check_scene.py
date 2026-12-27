@@ -21,6 +21,12 @@ for species in ('Elephant','Chital','Peafowl'):
         assert not any(n.type=='TEX_IMAGE' for n in cup.active_material.node_tree.nodes)
 assert not scene.objects['Far bank • reflected canopy'].visible_camera
 assert len([o for o in scene.objects if o.name.startswith('Ground mist')])==3
+lids=[o for o in scene.objects if ' • sliding lid' in o.name]
+assert len(lids)==20
+poses_lid=['Closure %d%%'%n for n in (25,50,75,100)]
+for o in lids:
+    assert all(key in o.data.shape_keys.key_blocks for key in poses_lid)
+    assert len(o.data.vertices)>17*65  # The moist edge is part of the same rig.
 glances=[]
 for name in ('Hide • calf','Dappled coat.001'):
     assert 'Flex knee' in scene.objects[name].data.shape_keys.key_blocks
@@ -76,12 +82,12 @@ try:
         if 613 <= frame < 685:
             angles = [q.data.shape_keys.key_blocks['Vane flutter'].value for q in quills]
             tremor.append(max(angles)-min(angles))
-        if frame in (27, 31, 35):
+        if frame in (27, 29, 31, 33, 36):
             for lid in ('Elephant • sliding lid', 'Elephant • sliding lid.001',
                         'Elephant • sliding lid.002', 'Elephant • sliding lid.003'):
                 keys = scene.objects[lid].data.shape_keys.key_blocks
-                assert abs(keys['Under the fold'].value - int(frame==31)) < .001
-                assert keys['Blink'].value < .001
+                travel=sum((n+1)*keys[name].value*.25 for n,name in enumerate(poses_lid))
+                assert abs(travel-{27:0,29:.382,31:1,33:.614,36:0}[frame])<.001
         if frame in cuts:
             camera = cuts[frame]
             peak = motion[camera.name] = [0, 0, 0]
