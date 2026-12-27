@@ -224,6 +224,8 @@ source('lake')
 source('breeze')
 source('shots')
 source('morning')
+source('visitor')
+source('bank')
 S.frame_set(768)
 for a in bpy.context.screen.areas:
     if a.type=='VIEW_3D':

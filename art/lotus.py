@@ -127,14 +127,24 @@ def bloom(x,y,size,opened,tilt,hero):
     att=flower.data.color_attributes.new(name='Blush',type='FLOAT_COLOR',domain='POINT')
     att.data.foreach_set('color',np.asarray(dyes,dtype=np.float32).ravel())
     center=origin+up*size*.448
+    if root.name=='Lotus • nod':
+        global landing_parent,landing_point,landing_orientation
+        landing_parent=root
+        landing_point=center-foot+up*.0017
+        landing_orientation=tilt
     tube([origin,origin+up*size*.24,center-up*size*.026,center],
          [size*.076,size*.087,size*.147,size*.143],disk,46,5)
     tangent=frame@X;normal=frame@Y
     for j in range(21):
         a=j*2.39996
         q=center+(tangent*cos(a)+normal*sin(a))*sqrt(j)*size*.0271
-        ball(q+up*.002*size,size*.0142,ochre,10)
-        ball(q+up*.009*size,size*.0091,stigma,9)
+        ball(q+up*.002*size,size*.0142,ochre,16)
+        ball(q+up*.0149*size,(size*.0076,size*.0081,size*.0026),stigma,14,tilt)
+        if hero:
+            for l in range(8):
+                alpha=l*pi*.25
+                ball(q+up*size*.0149+(tangent*cos(alpha)+normal*sin(alpha))*size*.0069,
+                     size*.00243,ochre,6)
     for i in range(148 if hero else 68):
         a=i*2.39996
         d=frame@V((cos(a),sin(a),0))
@@ -143,6 +153,18 @@ def bloom(x,y,size,opened,tilt,hero):
         tube([pos,pos.lerp(end,.65)-up*.023*size,end],[size*.007,size*.005,size*.003],ochre,5,3)
         tube([end,end+size*(up*.032+d*R(.018,.042)),end+size*(up*.053+d*.033)],
              [size*.006,size*.012,size*.004],pick(pollen_tip),7,2)
+        if hero:
+            # Fine grains sit on the anther and spill onto the seed cup.
+            rng=random.Random(5789+i)
+            for j in range(22):
+                a=rng.uniform(0,2*pi)
+                o=tangent*cos(a)+normal*sin(a)
+                if j<15:
+                    f=rng.uniform(.13,.89)
+                    spot=end+size*(up*(.027+.026*f)+d*(.011+.019*f)+o*.0105)
+                else:
+                    spot=center+o*size*rng.uniform(.008,.14)+up*.0003
+                ball(spot,size*rng.uniform(.0008,.00249),rng.choice(pollen_tip),5)
     finish('Yellow filaments • seed cup',root,origin=foot)
     nod(root,R(0,6.28),.054 if hero else .079)
 

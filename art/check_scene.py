@@ -27,6 +27,25 @@ poses_lid=['Closure %d%%'%n for n in (25,50,75,100)]
 for o in lids:
     assert all(key in o.data.shape_keys.key_blocks for key in poses_lid)
     assert len(o.data.vertices)>17*65  # The moist edge is part of the same rig.
+assert all('Web hue' in q.data.attributes for q in quills)
+assert 'Hindcrown • blue fringe' in scene.objects
+drops=[o for o in scene.objects if o.name.startswith('Runoff • separation')]
+assert len(drops)==20
+assert len([o for o in scene.objects if o.name.startswith('Splash • expanding rim')])==8
+for drop in drops:
+    frame=drop['impact_frame']
+    scene.frame_set(int(frame),subframe=frame-int(frame))
+    target=(drop['impact_x'],drop['impact_y'],0)
+    assert max(abs(i-j) for i,j in zip(drop.location,target))<.0001
+scene.frame_set(768)
+fly=scene.objects['Dragonfly • flight']
+assert fly.parent.parent==scene.objects['Lotus • nod']
+wings=[o for o in fly.children if 'wing' in o.name]
+feet=[o for o in fly.children if 'foot' in o.name]
+assert len(wings)==4 and len(feet)==6
+assert all(w.animation_data and w.cycles.motion_steps>=3 for w in wings)
+landing=[]
+flight=[]
 glances=[]
 for name in ('Hide • calf','Dappled coat.001'):
     assert 'Flex knee' in scene.objects[name].data.shape_keys.key_blocks
@@ -67,6 +86,14 @@ try:
         glances.append(keys['Right glance'].value-keys['Left glance'].value)
         if 49 <= frame < 97:
             stalk.append(flower.rotation_euler.x)
+            if 70<=frame<=84:
+                landing.append(fly.location.length)
+                assert all(leg.rotation_euler.to_matrix().to_quaternion().angle<.001 for leg in feet)
+            if 50<=frame<=62:
+                flight.append(wings[0].rotation_euler.x)
+            if frame==76:
+                assert .99<=fly.scale.z<=1.01
+                assert (fly.matrix_world.translation-flower.matrix_world.translation).length<.4
         if 181 <= frame < 217:
             water.append(max(key.value for key in wake))
         if 271 <= frame < 313:
@@ -109,6 +136,8 @@ try:
 finally:
     scene.frame_set(original)
 
+assert max(landing)<.001 and max(flight)-min(flight)>1.4
+print('Verified all 20 water impacts, six feet on the seed cup and wing motion')
 assert max(glances)>.9 and min(glances)<-.9
 assert max(stalk)-min(stalk)>.018
 assert max(water)>.9 and min(water)>.01
