@@ -1,10 +1,10 @@
 # First Light · Wild India
 
-[Compare 35 and 39](https://nipunbatra.github.io/indian-wildlife/#compare=35-39) · [Watch the landing](https://nipunbatra.github.io/indian-wildlife/#movement=visitor,35-39) · [Follow the drops](https://nipunbatra.github.io/indian-wildlife/#movement=drops,35-39) · [All 39 studies](https://nipunbatra.github.io/indian-wildlife/#changelog) · [Changelog](CHANGELOG.md) · [Watch edition VII](https://nipunbatra.github.io/indian-wildlife/#film=35) · [Download the 4K film, 8K print and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v7.0)
+[Compare 35 and 39](https://nipunbatra.github.io/indian-wildlife/#compare=35-39) · [Watch the landing](https://nipunbatra.github.io/indian-wildlife/#movement=visitor,35-39) · [Follow the drops](https://nipunbatra.github.io/indian-wildlife/#movement=drops,35-39) · [All 39 studies](https://nipunbatra.github.io/indian-wildlife/#changelog) · [Changelog](CHANGELOG.md) · [Watch edition VIII](https://nipunbatra.github.io/indian-wildlife/#film=39) · [Download the 4K film, 8K print and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v8.0)
 
 ![Indian peafowl displaying at sunrise, with elephants and chital on the banks](docs/media/viii/social.jpg)
 
-*A glint of sky* follows a family of elephants, a pair of chital and an Indian peacock at a lotus pond. The 32-second Blender animation was rendered at 3840 × 2160, with 768 individual frames at 24 fps. The web player streams 1080p video. Choose **Field mix** for the score and pond sounds or **Pond only** for the soundscape.
+*A brief landing* opens on an elephant’s blink. A dragonfly settles on a lotus, the calf lifts a dripping trunk and a doe turns an ear before the peacock opens his train. The 32-second Blender animation was rendered at 3840 × 2160, with 768 individual frames at 24 fps. The web player streams 1080p video. Choose **Field mix** for the score and pond sounds or **Pond only** for the soundscape.
 
 ## Explore studies 36–39
 
@@ -35,15 +35,15 @@ The models, illumination, cameras and motion are built in Python. Three texture 
 
 | Time | Frame | Camera movement |
 | --- | --- | --- |
-| [00:00](https://nipunbatra.github.io/indian-wildlife/#film=35,0) | 1 | Follow the crease around the adult elephant’s eye. |
-| [00:02](https://nipunbatra.github.io/indian-wildlife/#film=35,2) | 49 | Move towards the flower as the stem bends. |
-| [00:04](https://nipunbatra.github.io/indian-wildlife/#film=35,4) | 97 | Follow the calf, with the adult behind it. |
-| [00:07.5](https://nipunbatra.github.io/indian-wildlife/#film=35,7.5) | 181 | Track the ripples as the calf lifts its trunk. |
-| [00:09](https://nipunbatra.github.io/indian-wildlife/#film=35,9) | 217 | Tilt up from grazing height as the doe lifts her head. |
-| [00:13](https://nipunbatra.github.io/indian-wildlife/#film=35,13) | 313 | Follow the bird’s eye through a turn. |
-| [00:16](https://nipunbatra.github.io/indian-wildlife/#film=35,16) | 385 | Pull back in an arc as the train rises and opens. |
-| [00:25.5](https://nipunbatra.github.io/indian-wildlife/#film=35,25.5) | 613 | Stay close to the eyespots as the surrounding fibres move. |
-| [00:28.5](https://nipunbatra.github.io/indian-wildlife/#film=35,28.5) | 685 | Return to the wide view of the pond. |
+| [00:00](https://nipunbatra.github.io/indian-wildlife/#film=39,0) | 1 | Follow the crease around the adult elephant’s eye. |
+| [00:02](https://nipunbatra.github.io/indian-wildlife/#film=39,2) | 49 | Move towards the lotus as a dragonfly lands on the seed cup. |
+| [00:04](https://nipunbatra.github.io/indian-wildlife/#film=39,4) | 97 | Follow the calf, with the adult behind it. |
+| [00:07.5](https://nipunbatra.github.io/indian-wildlife/#film=39,7.5) | 181 | Track the wet rim of the calf’s trunk and the drops below it. |
+| [00:09](https://nipunbatra.github.io/indian-wildlife/#film=39,9) | 217 | Tilt up from grazing height as the doe lifts her head. |
+| [00:13](https://nipunbatra.github.io/indian-wildlife/#film=39,13) | 313 | Follow the bird’s eye through a turn. |
+| [00:16](https://nipunbatra.github.io/indian-wildlife/#film=39,16) | 385 | Pull back in an arc as the train rises and opens. |
+| [00:25.5](https://nipunbatra.github.io/indian-wildlife/#film=39,25.5) | 613 | Stay close to the eyespots as the surrounding fibres move. |
+| [00:28.5](https://nipunbatra.github.io/indian-wildlife/#film=39,28.5) | 685 | Return to the wide view of the pond. |
 
 The field mix combines a pond soundscape with **Still water** at 32% gain. In the Video Sequencer, mute channel one for ambience alone. **Ripples** is packed on channel three and muted by default. All three tracks were generated with OpenAI Sound. The music comes from the first edition. The water and bird sounds come from the third edition.
 
@@ -87,7 +87,7 @@ blender -b --factory-startup --python-exit-code 1 -P art/studies.py -- 35 build/
 
 Build the intermediate scenes from [study 36](https://github.com/nipunbatra/indian-wildlife/tree/178db57), [study 37](https://github.com/nipunbatra/indian-wildlife/tree/16522b4) and [study 38](https://github.com/nipunbatra/indian-wildlife/tree/b9470cd) with the same build command and corresponding output paths. [Edition VII](https://github.com/nipunbatra/indian-wildlife/tree/v7.0) documents studies 34 and 35. Release tags retain their original media paths.
 
-The site serves all seven films, the comparison sets and 8K zoom images. To keep the site small, editions I–VII store their shared video only once. Selecting the second mix downloads the complete main cut and a small file with alternate audio and MP4 headers. [The player](docs/mixes.js) uses them to restore the original MP4 in memory. Run `python3 art/alternate.py` with Python 3.10+ and FFprobe to rebuild the seven files from [the archive](archive/media). The archive also holds superseded camera angles, display videos and scrub frames.
+The site serves all eight films, the comparison sets and 8K zoom images. To keep the site small, editions I–VII store their shared video only once. Selecting the second mix downloads the complete main cut and a small file with alternate audio and MP4 headers. [The player](docs/mixes.js) uses them to restore the original MP4 in memory. Run `python3 art/alternate.py` with Python 3.10+ and FFprobe to rebuild the seven files from [the archive](archive/media). The archive also holds superseded camera angles, display videos and scrub frames.
 
 The [original edition](https://github.com/nipunbatra/indian-wildlife/tree/v1.0) has its own build instructions. [The Blue Hour](docs/media/blue-hour.svg) is a separate vector engraving made with [standard Python](art/poster.py).
 

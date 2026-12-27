@@ -73,6 +73,7 @@ left.value=35;right.value=latest;
 const narrowSelect=matchMedia('(max-width:400px)');
 function optionNames(){
   $('#cut option[value="30"]').textContent=narrowSelect.matches?'30 · Morning':'30 · A watchful morning';
+  $('#cut option[value="39"]').textContent=narrowSelect.matches?'39 · Landing':'39 · A brief landing';
   $('#cut option[value="35"]').textContent=narrowSelect.matches?'35 · Sky':'35 · A glint of sky';
   $('#cut option[value="33"]').textContent=narrowSelect.matches?'33 · Dawn':'33 · A ripple at dawn';
   for(const menu of [left,right])for(const option of menu.options){
@@ -431,6 +432,7 @@ chapters[30]=chapters[24];
 chapters[33]=[[0,'First blink'],[2,'Lotus'],[4,'Elephants'],[7.5,'Ripples'],[9,'Chital'],
               [13,'Peacock'],[16,'Opening'],[25.5,'Feathers'],[28.5,'Full lake']];
 chapters[35]=chapters[33];
+chapters[39]=chapters[35].map(([time,name])=>[time,({Lotus:'Landing',Ripples:'Drops'})[name]||name]);
 let score='first-light', cue=null;
 function playFilm(){
   $('.notice').textContent='';
@@ -521,7 +523,7 @@ async function loadCut(version,time,resume){
   if(resume)playFilm();
   else video.pause();
 }
-function openFilm(version=35,time=0,autoplay=true){
+function openFilm(version=latest,time=0,autoplay=true){
   stopPair();fanStop();
   if(!film.open)film.showModal();
   loadCut(version,time,autoplay);
@@ -539,7 +541,7 @@ video.ontimeupdate=highlightShot;
 video.onplaying=()=>$('.notice').textContent='';
 video.onerror=()=>$('.notice').textContent='Film unavailable. Try reloading or download the 4K file.';
 $('#watch').onclick=()=>openFilm();
-$('#in-film').onclick=()=>openFilm(35,16);
+$('#in-film').onclick=()=>openFilm(latest,16);
 cut.onchange=()=>switchCut(+cut.value);
 film.onclose=()=>{video.pause();cancelMix();cue=null;setRoute('')};
 all('[data-score]').forEach(b=>b.onclick=()=>{
@@ -570,7 +572,7 @@ function followLink(){
     focusPair();
     return;
   }
-  const f=location.hash.match(/^#film(?:=(6|12|18|24|30|33|35)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
+  const f=location.hash.match(/^#film(?:=(6|12|18|24|30|33|35|39)(?:,((?:[0-9]|[12][0-9]|3[01])(?:\.5)?))?)?$/);
   const c=location.hash.match(/^#compare(?:=([1-9]|[12][0-9]|3[0-9])-([1-9]|[12][0-9]|3[0-9])(?:,((?:peacock|elephants|chital)(?:-face|-shoulder|-eye)?|feathers|jaw|lotus|water|visitor|drops))?)?$/);
   const v=location.hash.match(/^#view=([a-z]+)(?:,(-?[0-9]))?$/);
   if(c){
@@ -579,7 +581,7 @@ function followLink(){
   }else if(v&&frames.some(([name])=>name===v[1])){
     shot=v[1];openView('view');angle.value=v[2]||0;show();
   }else if(f){
-    openFilm(+(f[1]||35),+(f[2]||0),false);
+    openFilm(+(f[1]||latest),+(f[2]||0),false);
   }
 }
 viewer.onclose=()=>{

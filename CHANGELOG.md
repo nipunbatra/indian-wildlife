@@ -2,7 +2,13 @@
 
 [Compare 35 and 39](https://nipunbatra.github.io/indian-wildlife/#compare=35-39) · [Watch the landing](https://nipunbatra.github.io/indian-wildlife/#movement=visitor,35-39) · [Follow the drops](https://nipunbatra.github.io/indian-wildlife/#movement=drops,35-39) · [All 39 studies](https://nipunbatra.github.io/indian-wildlife/#changelog)
 
-## Studies 36–39 · A brief landing
+## Release 8.0 · A brief landing
+
+[Watch edition VIII](https://nipunbatra.github.io/indian-wildlife/#film=39) · [Download the 4K film, 8K print and Blender scene](https://github.com/nipunbatra/indian-wildlife/releases/tag/v8.0)
+
+Nine shots run for 32 seconds at 24 fps. Blender Cycles rendered all 768 frames at 3840 × 2160. Both 1080p streams share the same picture. Choose the field mix with music or listen to the pond alone.
+
+[First blink](https://nipunbatra.github.io/indian-wildlife/#film=39,0) · [Landing](https://nipunbatra.github.io/indian-wildlife/#film=39,2) · [Elephants](https://nipunbatra.github.io/indian-wildlife/#film=39,4) · [Drops](https://nipunbatra.github.io/indian-wildlife/#film=39,7.5) · [Chital](https://nipunbatra.github.io/indian-wildlife/#film=39,9) · [Peacock](https://nipunbatra.github.io/indian-wildlife/#film=39,13) · [Opening](https://nipunbatra.github.io/indian-wildlife/#film=39,16) · [Feathers](https://nipunbatra.github.io/indian-wildlife/#film=39,25.5) · [Full lake](https://nipunbatra.github.io/indian-wildlife/#film=39,28.5)
 
 | Study | Changes | Look closer |
 | --- | --- | --- |
